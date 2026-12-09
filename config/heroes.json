@@ -17,7 +17,7 @@
     "source": "design/main-story.md §4, design/content-index.json heroes"
   },
   "base": [
-    {"id":"hero_assassin","name_zh":"残月刺客","name_en":"Veil Dancer","archetype":"mobile-execution","base":{"maxHp":84,"atk":12,"atkSpeed":1.72,"speed":230,"range":72,"armor":1,"critChance":0.17,"radius":14},"perLevel":{"maxHp":10,"atk":1.1,"atkSpeed":0.02,"speed":1,"armor":0.2,"critChance":0},"caps":{"atkSpeed":2.8,"speed":295},"autoSkill":"skl_hero_assassin_auto","activeSkills":["skl_assassin_dash","skl_assassin_fan","skl_ult_assassin_eclipse"],"advanced":["adv_nightblade"]},
+    {"id":"hero_assassin","name_zh":"残月刺客","name_en":"Veil Dancer","archetype":"mobile-execution","base":{"maxHp":84,"atk":12,"atkSpeed":2.2,"speed":230,"range":72,"armor":1,"critChance":0.17,"radius":14},"perLevel":{"maxHp":10,"atk":1.1,"atkSpeed":0.02,"speed":1,"armor":0.2,"critChance":0},"caps":{"atkSpeed":3.4,"speed":295},"autoSkill":"skl_hero_assassin_auto","activeSkills":["skl_assassin_dash","skl_assassin_fan","skl_ult_assassin_eclipse"],"advanced":["adv_nightblade"]},
     {
       "id": "hero_warrior",
       "name_zh": "剑卫",
@@ -26,7 +26,7 @@
       "base": {
         "maxHp": 120,
         "atk": 12,
-        "atkSpeed": 1.32,
+        "atkSpeed": 1.8,
         "speed": 185,
         "range": 70,
         "armor": 3,
@@ -42,7 +42,7 @@
         "critChance": 0.0
       },
       "caps": {
-        "atkSpeed": 2.2,
+        "atkSpeed": 2.8,
         "speed": 240
       },
       "autoSkill": "skl_hero_warrior_auto",
@@ -57,7 +57,7 @@
       "base": {
         "maxHp": 85,
         "atk": 10,
-        "atkSpeed": 1.40,
+        "atkSpeed": 1.9,
         "speed": 220,
         "range": 380,
         "armor": 1,
@@ -73,7 +73,7 @@
         "critChance": 0.0
       },
       "caps": {
-        "atkSpeed": 2.4,
+        "atkSpeed": 3.0,
         "speed": 280
       },
       "autoSkill": "skl_hero_ranger_auto",
@@ -88,7 +88,7 @@
       "base": {
         "maxHp": 70,
         "atk": 14,
-        "atkSpeed": 1.15,
+        "atkSpeed": 1.6,
         "speed": 190,
         "range": 320,
         "armor": 0,
@@ -104,7 +104,7 @@
         "critChance": 0.0
       },
       "caps": {
-        "atkSpeed": 2.0,
+        "atkSpeed": 2.6,
         "speed": 240
       },
       "autoSkill": "skl_hero_mage_auto",

@@ -821,8 +821,7 @@ export class CombatSystem {
       }
     }
     const speedBuff = hero.buffs.reduce((acc, b) => b.type === 'atkSpeedMul' ? acc * b.value : acc, 1);
-    const effectiveAtkSpeed = hero.panel.atkSpeed * speedBuff * 0.5;
-    hero.attackCooldown = (1.0 / effectiveAtkSpeed) * (charged ? 1.3 : 1.0);
+    hero.attackCooldown = (0.50 / (hero.panel.atkSpeed * speedBuff)) * (charged ? 1.25 : 1.0);
   }
 
   // ----------------------------------------------------- monster AI
@@ -1314,12 +1313,12 @@ export class CombatSystem {
       }
       case "champion-artillery": {
         m.aiTimer = Number(m.aiTimer ?? 0) + ctx.dtSec;
-        if (m.aiTimer >= 0.95) {
+        if (m.aiTimer >= 2.2) {
           m.aiTimer = 0;
-          const stream = spawnMachineGunStream({ x: m.x, y: m.y }, { x: target.x, y: target.y }, 6, 480, 14);
+          const stream = spawnMachineGunStream({ x: m.x, y: m.y }, { x: target.x, y: target.y }, 5, 420, 12);
           for (const b of stream) this.emitBullet(ctx, m.id, b);
-          if (ctx.world.rng.next() < 0.40) {
-            const missiles = spawnSwarmHomingMissiles({ x: m.x, y: m.y }, { x: target.x, y: target.y }, 2, 280, 16);
+          if (ctx.world.rng.next() < 0.35) {
+            const missiles = spawnSwarmHomingMissiles({ x: m.x, y: m.y }, { x: target.x, y: target.y }, 2, 260, 14);
             for (const b of missiles) this.emitBullet(ctx, m.id, b);
           }
         }
@@ -1333,14 +1332,6 @@ export class CombatSystem {
       case "melee-aos":
       case "drift-pulse":
       case "shielded-entangler": {
-        // 近战巨刀突脸机制 (Lunge / Surge forward 140px at 700 px/s into player's face)
-        if (d <= 220 && d > m.panel.range && m.attackCooldown <= 0) {
-          m.x = Math.max(40, Math.min(2520, m.x + nx * 140));
-          m.y = Math.max(40, Math.min(1560, m.y + ny * 140));
-          this.monsterAttack(ctx, m, target, skill);
-          m.attackCooldown = 0.45;
-          break;
-        }
         if (d > m.panel.range) {
           m.stateData.moveX = nx;
           m.stateData.moveY = ny;
@@ -1351,23 +1342,25 @@ export class CombatSystem {
           m.stateData.moveY = 0;
           if (m.attackCooldown <= 0) {
             this.monsterAttack(ctx, m, target, skill);
-            m.attackCooldown = 0.45;
+            m.attackCooldown = 1.05;
           }
         }
         break;
       }
       case "ranged-kite": {
-        // 全图锁 (Global tracking) + 极速高频射击 (High fire rate)
-        if (d < 140) {
+        if (d < 160) {
           m.stateData.moveX = -nx;
           m.stateData.moveY = -ny;
+        } else if (d > 460) {
+          m.stateData.moveX = nx;
+          m.stateData.moveY = ny;
         } else {
           m.stateData.moveX = 0;
           m.stateData.moveY = 0;
         }
-        if (m.attackCooldown <= 0) {
+        if (d <= 460 && m.attackCooldown <= 0) {
           this.monsterAttack(ctx, m, target, skill);
-          m.attackCooldown = 0.55;
+          m.attackCooldown = 1.35;
         }
         break;
       }
@@ -1375,10 +1368,9 @@ export class CombatSystem {
         m.stateData.moveX = 0;
         m.stateData.moveY = 0;
         m.aiTimer = Number(m.aiTimer ?? 0) + ctx.dtSec;
-        if (m.aiTimer >= 2.8) {
+        if (m.aiTimer >= 4.5) {
           m.aiTimer = 0;
-          this.summonMinions(ctx, m, 2, "enemy_frenzy_stalker");
-          this.summonMinions(ctx, m, 4, "enemy_skeleton_swordsman");
+          this.summonMinions(ctx, m, 2, "enemy_skeleton_swordsman");
           ctx.room.emitCombat({ kind: "vfx_burst", skillId: "vfx_summon", sourceId: m.id, targetId: "", amount: 0, x: m.x, y: m.y, radius: 100 });
         }
         break;

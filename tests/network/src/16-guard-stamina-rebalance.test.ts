@@ -143,10 +143,10 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
     await waitFor(room, () => hero.stateData.isGuarding === false);
 
     // ------------------------------------------------------------------
-    // Step 4: Player attack speed is halved for deliberate, weighted feel
+    // Step 4: Player attack speed is snappy and responsive
     // ------------------------------------------------------------------
     const autoSkill = matchRoom.config.skill('skl_hero_warrior_auto');
-    const baseAtkSpeed = hero.panel.atkSpeed; // 1.32 for warrior
+    const baseAtkSpeed = hero.panel.atkSpeed; // 1.8 for warrior
     matchRoom.combat.heroAttack(
       { world: matchRoom.world, state: matchRoom.state, room: matchRoom, tick: matchRoom.state.tick, dtSec: TICK_DT_MS / 1000, config: matchRoom.config },
       hero,
@@ -156,11 +156,11 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
       false,
     );
 
-    // Expected cooldown is 1.0 / (baseAtkSpeed * 0.5) = 2.0 / 1.32 = ~1.515s
-    const expectedCooldown = 1.0 / (baseAtkSpeed * 0.5);
+    // Expected cooldown is 0.50 / baseAtkSpeed = 0.50 / 1.8 = ~0.277s
+    const expectedCooldown = 0.50 / baseAtkSpeed;
     assert.ok(
       Math.abs(hero.attackCooldown - expectedCooldown) < 0.05,
-      `attack cooldown should be ~${expectedCooldown.toFixed(2)}s for halved attack speed, got ${hero.attackCooldown.toFixed(2)}s`,
+      `attack cooldown should be ~${expectedCooldown.toFixed(2)}s for responsive attack speed, got ${hero.attackCooldown.toFixed(2)}s`,
     );
 
     // ------------------------------------------------------------------

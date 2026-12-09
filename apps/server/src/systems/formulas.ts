@@ -14,22 +14,22 @@ export function expToNext(level: number): number {
   return roundHalfUp(18 + 14 * Math.pow(level, 1.45));
 }
 
-/** HP multiplier per wave: thickened enemy HP pools so combat is substantial and deep. */
+/** HP multiplier per wave: balanced, moderate progression for smooth combat flow. */
 export function hpMulForWave(wave: number): number {
-  if (wave <= 4) return 1.8 + 0.25 * (wave - 1);
-  if (wave <= 10) return 2.6 * Math.pow(1.08, wave - 4);
-  if (wave <= 20) return 4.2 * Math.pow(1.055, wave - 10);
-  const w20 = 4.2 * Math.pow(1.055, 10);
-  return Math.min(48.5, w20 * (1 + 0.08 * (wave - 20)));
+  if (wave <= 4) return 1.1 + 0.15 * (wave - 1);
+  if (wave <= 10) return 1.8 * Math.pow(1.06, wave - 4);
+  if (wave <= 20) return 2.6 * Math.pow(1.04, wave - 10);
+  const w20 = 2.6 * Math.pow(1.04, 10);
+  return Math.min(32.0, w20 * (1 + 0.05 * (wave - 20)));
 }
 
-/** ATK multiplier per wave (steep escalation so monster attacks deal threatening damage). */
+/** ATK multiplier per wave: fair, rewarding damage scaling that respects player defense. */
 export function atkMulForWave(wave: number): number {
-  if (wave <= 4) return 1.6 + 0.35 * (wave - 1);
-  if (wave <= 10) return 2.85 * Math.pow(1.06, wave - 4);
-  if (wave <= 20) return 4.2 * Math.pow(1.035, wave - 10);
-  const w20 = 4.2 * Math.pow(1.035, 10);
-  return Math.min(8.8, w20 * (1 + 0.015 * (wave - 20)));
+  if (wave <= 4) return 1.0 + 0.15 * (wave - 1);
+  if (wave <= 10) return 1.6 * Math.pow(1.05, wave - 4);
+  if (wave <= 20) return 2.2 * Math.pow(1.03, wave - 10);
+  const w20 = 2.2 * Math.pow(1.03, 10);
+  return Math.min(5.0, w20 * (1 + 0.015 * (wave - 20)));
 }
 
 /** Exp multiplier per wave, capped at 4.0. */
@@ -48,14 +48,14 @@ export function bossHpMulForWave(wave: number): number {
   return 1.9 * (1 + 0.15 * (wave - 10));
 }
 
-/** Count budget for a wave: steep linear scaling so waves 2, 3, 4, 5 strictly grow in monster horde numbers. */
+/** Count budget for a wave: balanced steady horde growth. */
 export function countBudget(wave: number, countFactor: number): number {
-  return roundHalfUp((35 + 12.0 * (wave - 1)) * countFactor);
+  return roundHalfUp((25 + 7.5 * (wave - 1)) * countFactor);
 }
 
 /** Concurrent monster cap, scaled by wave progression up to 140. */
 export function concurrentCap(wave: number, countFactor: number): number {
-  return Math.min(140, roundHalfUp((38 + 6.0 * (wave - 1)) * Math.pow(countFactor, 0.75)));
+  return Math.min(140, roundHalfUp((28 + 6.0 * (wave - 1)) * Math.pow(countFactor, 0.75)));
 }
 
 /** Spawn interval seconds, bounded to [0.25, 1.4]. */
