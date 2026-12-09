@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c3728283a22d85489c4db1cc0021034, type: 3}
+  m_Name: DropItem_DamageBoost
+  m_EditorClassIdentifier: 
+  itemName: Damage Boost
+  icon: {fileID: 21300000, guid: 34d112ff41eb84e3ebd36da7f077726a, type: 3}
+  dropType: 3
+  effectValue: 2
+  effectDuration: 10
+  pickupEffectPrefab: {fileID: 0}
+  glowColor: {r: 1, g: 0, b: 0, a: 1}

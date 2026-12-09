@@ -1,0 +1,2569 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2026-12-08T14:54:17.959Z",
+  "engine": "Phaser 3.90.0",
+  "canvas": {
+    "width": 1280,
+    "height": 720
+  },
+  "conventions": {
+    "pathBase": "assets/",
+    "format": "PNG (runtime) / source PNG retained under assets/art/",
+    "pixelGrid": "16x16 gameplay grid; characters 16x28/32x36 per 0x72 frames",
+    "note": "All runtime URLs are local relative paths; no remote URL is loaded at runtime."
+  },
+  "categoryCounts": {
+    "scenes": 2,
+    "heroes": 9,
+    "commanders": 1,
+    "bosses": 4,
+    "biomes": 6,
+    "enemies": 28,
+    "tiles": 5,
+    "sprites": 2,
+    "ui": 38,
+    "vfx": 17
+  },
+  "assets": [
+    {
+      "key": "menu_main",
+      "id": "scene_main_menu",
+      "category": "scenes",
+      "type": "image",
+      "url": "art/runtime/menu_main.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 598494,
+      "hash": "738d45fb8c6392b068736e175aeea1113fd4fb64ef9e3b75be4d8fdb41122fef",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/pT2i3O2Mjm",
+        "sourceFile": "art/menu_main.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "主菜单背景；标题文字由引擎后期排版，图内不含文字",
+      "status": "final"
+    },
+    {
+      "key": "camp_rest",
+      "id": "scene_camp_rest",
+      "category": "scenes",
+      "type": "image",
+      "url": "art/runtime/camp_rest.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 1067891,
+      "hash": "adab251d2ebde342c7b2f05abeb50a2bd4619fd0066278cbf8b7b9f8ea0aab7a",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/Lvju2pwQsZ",
+        "sourceFile": "art/camp_rest.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "两轮回显之间的休息营地背景；篝火光圈为安全边界视觉",
+      "status": "final"
+    },
+    {
+      "key": "hero_warrior",
+      "id": "hero_warrior",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/hero_warrior.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 243013,
+      "hash": "a6eef029e29a5dee8a3d6171b06cae1a3ab88c55850e5fc3fdb8912d74ca6bf7",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/By12qmsRen",
+        "sourceFile": "art/heroes/hero_warrior.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "剑卫 Bladewarden 选人/营地肖像；盾+剑轮廓可映射俯视角单位",
+      "status": "final"
+    },
+    {
+      "key": "hero_ranger",
+      "id": "hero_ranger",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/hero_ranger.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 297732,
+      "hash": "9fd658577b1c225b585d243f6dfb12999b7e06e7b14461cc29c831b3b5f4d130",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/7M5fiYxkjp",
+        "sourceFile": "art/heroes/hero_ranger.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "游猎 Wildstrider 选人/营地肖像；弓与箭袋轮廓可映射俯视角单位",
+      "status": "final"
+    },
+    {
+      "key": "hero_mage",
+      "id": "hero_mage",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/hero_mage.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 219035,
+      "hash": "e5536d835e6016a459ffec5137439a67e6a6ff7e98ddb08f7be480a298578cb7",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/qMWhmdlCYC",
+        "sourceFile": "art/heroes/hero_mage.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "符法师 Runeweaver 选人/营地肖像；铭文纹路与残页袋为身份线索",
+      "status": "final"
+    },
+    {
+      "key": "commander_vicar",
+      "id": "commander_vicar",
+      "category": "commanders",
+      "type": "portrait",
+      "url": "art/runtime/commanders/commander_vicar.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 294668,
+      "hash": "50007c5aa4ed09af29e590918a26b9fdcd2df17b4208397cda2d83e9a7b986c8",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/i9uGKjQnjI",
+        "sourceFile": "art/commanders/commander_vicar.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "三人对抗模式指挥官肖像；腐化影子为阵营视觉线索",
+      "status": "unused"
+    },
+    {
+      "key": "boss_dark_fairy",
+      "id": "boss_dark_fairy",
+      "category": "bosses",
+      "type": "portrait",
+      "url": "art/runtime/bosses/boss_dark_fairy.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 388085,
+      "hash": "1f3db61fdc627e94e76edc4cd18b1321e6c661666a6a8e7be603de6fdb300ac0",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/kgv2VDv9UX",
+        "sourceFile": "art/bosses/boss_dark_fairy.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "Boss 战预告与结算肖像；荆棘翅膀/花冠对应荆棘祭坛荒野",
+      "status": "final"
+    },
+    {
+      "key": "boss_abyssal_colossus",
+      "id": "boss_abyssal_colossus",
+      "category": "bosses",
+      "type": "portrait",
+      "url": "art/runtime/bosses/boss_abyssal_colossus.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 421909,
+      "hash": "9a404fcb2b0d805997bd6d643e462bc839dab52a88b42f6c9d9f4be7c0227473",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/g5UpFrQCGG",
+        "sourceFile": "art/bosses/boss_abyssal_colossus.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "Boss 战预告与结算肖像；甲片拼合空架+核心微光",
+      "status": "final"
+    },
+    {
+      "key": "boss_king_of_bones",
+      "id": "boss_king_of_bones",
+      "category": "bosses",
+      "type": "portrait",
+      "url": "art/runtime/bosses/boss_king_of_bones.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 403812,
+      "hash": "351ae0c79b009c5067ff29c468fc90dcad215ffbe4c12d2dbcaa1fd78ef01005",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/Xen7qlrttd",
+        "sourceFile": "art/bosses/boss_king_of_bones.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "Boss 战预告与结算肖像；骨冠+断裂佩剑对应守誓主将",
+      "status": "final"
+    },
+    {
+      "key": "boss_echo_matriarch",
+      "id": "boss_echo_matriarch",
+      "category": "bosses",
+      "type": "portrait",
+      "url": "art/runtime/bosses/boss_echo_matriarch.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 372871,
+      "hash": "45fee467023f15c1ceeb37c0894e2cfd7f5fec8a9096b237219b9d18954ecaa8",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/wUK9VvQx8j",
+        "sourceFile": "art/bosses/boss_echo_matriarch.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "深层 Boss 预告与结算肖像；多重叠面+胸口余辉丝线",
+      "status": "final"
+    },
+    {
+      "key": "biome_drowned_necropolis",
+      "id": "biome_drowned_necropolis",
+      "category": "biomes",
+      "type": "background",
+      "url": "art/runtime/biomes/biome_drowned_necropolis.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 1419571,
+      "hash": "8f12b49800bb9f6aa3760048e0aa57731d4630d4b1781ef23f187dc4514b5490",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/FktVQWWmRY",
+        "sourceFile": "art/biomes/biome_drowned_necropolis.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "区域背景/转场插画；齐踝黑水、斜碑浮棺、慢半拍倒影",
+      "status": "final"
+    },
+    {
+      "key": "biome_briar_wilds",
+      "id": "biome_briar_wilds",
+      "category": "biomes",
+      "type": "background",
+      "url": "art/runtime/biomes/biome_briar_wilds.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 1536743,
+      "hash": "ff404a9ec83fbddccf36045d80e4f73437e1543a570166ab651902603ea20b28",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/7mU3ebmIf8",
+        "sourceFile": "art/biomes/biome_briar_wilds.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "区域背景/转场插画；血色荆棘、旧教石台、残幡",
+      "status": "final"
+    },
+    {
+      "key": "biome_bone_forge",
+      "id": "biome_bone_forge",
+      "category": "biomes",
+      "type": "background",
+      "url": "art/runtime/biomes/biome_bone_forge.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 1480291,
+      "hash": "ae6db41fcbbd1e2979dd8510b79f4369713274dc409cf508ba41eacf6e8b9c30",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/PirIkxjnIm",
+        "sourceFile": "art/biomes/biome_bone_forge.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "区域背景/转场插画；赤红熔沟、骸骨构件、悬锤风箱",
+      "status": "final"
+    },
+    {
+      "key": "biome_echo_corridor",
+      "id": "biome_echo_corridor",
+      "category": "biomes",
+      "type": "background",
+      "url": "art/runtime/biomes/biome_echo_corridor.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 908463,
+      "hash": "19740580ac6006170463cebe0c16cd81391ef857efd45e660bb0dafcdd53b86b",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/q58JiOcyCl",
+        "sourceFile": "art/biomes/biome_echo_corridor.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "区域背景/转场插画；重复拱门、墙面残像、雾状波纹、熄灯",
+      "status": "final"
+    },
+    {
+      "key": "biome_tidal_caverns",
+      "id": "biome_tidal_caverns",
+      "category": "biomes",
+      "type": "background",
+      "url": "art/runtime/biomes/biome_tidal_caverns.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 1241802,
+      "hash": "dd2e66563e1e0c631a4f295005423f7cc41d72beefa3bd267de60882a0b0dcf3",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/Guia2bz0uF",
+        "sourceFile": "art/biomes/biome_tidal_caverns.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "区域背景/转场插画；钟乳石、暗河反光、萤光水母",
+      "status": "final"
+    },
+    {
+      "key": "biome_spire_ruins",
+      "id": "biome_spire_ruins",
+      "category": "biomes",
+      "type": "background",
+      "url": "art/runtime/biomes/biome_spire_ruins.png",
+      "width": 1280,
+      "height": 720,
+      "sizeBytes": 740887,
+      "hash": "4e18d7354b4ab3a93f7c1aa55a1a0d3f8f0ddc776635305ea74a87c16902f093",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/Ve84nX3tB6",
+        "sourceFile": "art/biomes/biome_spire_ruins.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "深层区域背景/转场插画；倾倒高塔、巨链、破裂望星窗、下沉石阶",
+      "status": "final"
+    },
+    {
+      "key": "adv_paladin",
+      "id": "adv_paladin",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/advanced/adv_paladin.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 327036,
+      "hash": "bb24e885b9670e834d476b5ac77a397c416af0a1f205932abb2d569493b87a6e",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/ipZWCGkVbP",
+        "sourceFile": "art/heroes/advanced/adv_paladin.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "剑卫进阶（余辉/光明）选人/转职/营地肖像",
+      "status": "final"
+    },
+    {
+      "key": "adv_berserker",
+      "id": "adv_berserker",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/advanced/adv_berserker.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 497553,
+      "hash": "dffa5b97320e95738c610b318fadeb4f22eba292041b0fdc79ead918148fcdf7",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/j07ImEUwHY",
+        "sourceFile": "art/heroes/advanced/adv_berserker.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "剑卫进阶（侵蚀边缘）选人/转职/营地肖像",
+      "status": "final"
+    },
+    {
+      "key": "adv_windwalker",
+      "id": "adv_windwalker",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/advanced/adv_windwalker.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 271304,
+      "hash": "d6de67ffc47864185fc1da38870098fe01505c4009bd8344ced7a07fb5964d40",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/7bbG4XAtFs",
+        "sourceFile": "art/heroes/advanced/adv_windwalker.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "游猎进阶（余辉/协作）选人/转职/营地肖像",
+      "status": "final"
+    },
+    {
+      "key": "adv_starfall",
+      "id": "adv_starfall",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/advanced/adv_starfall.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 368484,
+      "hash": "f0635b72ac6a5ff47c2f1deba77244cd0d81394b0bf56347997d20e053ce915f",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/OEzJ4T56ST",
+        "sourceFile": "art/heroes/advanced/adv_starfall.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "游猎进阶（余辉/执念）选人/转职/营地肖像",
+      "status": "final"
+    },
+    {
+      "key": "adv_lunar_priest",
+      "id": "adv_lunar_priest",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/advanced/adv_lunar_priest.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 285595,
+      "hash": "fd832aa12fae74b97dc63f2df314ad261c85241ba42ba259541c6da4fbd161a8",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/BX74zkFQfe",
+        "sourceFile": "art/heroes/advanced/adv_lunar_priest.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "符法师进阶（余辉/慈悲）选人/转职/营地肖像",
+      "status": "final"
+    },
+    {
+      "key": "adv_abyssal_warlock",
+      "id": "adv_abyssal_warlock",
+      "category": "heroes",
+      "type": "portrait",
+      "url": "art/runtime/heroes/advanced/adv_abyssal_warlock.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 285270,
+      "hash": "de1b93f3ea4347c32576f0f90017152d78e897d7195fc557dbc4ec2b30b5bf6d",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/I6xmdM0vpc",
+        "sourceFile": "art/heroes/advanced/adv_abyssal_warlock.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "符法师进阶（深渊/风险）选人/转职/营地肖像",
+      "status": "final"
+    },
+    {
+      "key": "enemy_skeleton_swordsman",
+      "id": "enemy_skeleton_swordsman",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_skeleton_swordsman.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 536572,
+      "hash": "579149588a201be45e5059e71a6b07c3a883a79ce584205a221235d6185a9415",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/Q6CnwVbqe5",
+        "sourceFile": "art/enemies/enemy_skeleton_swordsman.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_putrid_archer",
+      "id": "enemy_putrid_archer",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_putrid_archer.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 531592,
+      "hash": "26c3f77fdb52ad165396d94a40ea522215caa5455f7f10a0d723138604f0f3b6",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/GwM96gF9ht",
+        "sourceFile": "art/enemies/enemy_putrid_archer.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_bone_shieldguard",
+      "id": "enemy_bone_shieldguard",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_bone_shieldguard.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 421411,
+      "hash": "13d9c454bbb0a1bb89d8edeeae3030e3599662f83de1aa830fc02296c8eb2e60",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/AnoviVmxYI",
+        "sourceFile": "art/enemies/enemy_bone_shieldguard.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_charger_brute",
+      "id": "enemy_charger_brute",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_charger_brute.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 434818,
+      "hash": "635ec301e2c74e6fbd2e8532adf27bc20fac2a75abfbc98f33d4dd058853670f",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/XX34Q4gB5o",
+        "sourceFile": "art/enemies/enemy_charger_brute.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_burst_spore_bug",
+      "id": "enemy_burst_spore_bug",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_burst_spore_bug.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 385574,
+      "hash": "6be0c0ea5e34602f5803602e0e2b883df2f1ae4fe652180cac1bf08f916b2a36",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/e0JITzJUBm",
+        "sourceFile": "art/enemies/enemy_burst_spore_bug.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_proliferate_slime",
+      "id": "enemy_proliferate_slime",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_proliferate_slime.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 312910,
+      "hash": "be5c28792c79114a42cf255aa7d739ba2ee383df22644be56da9814592b787ce",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/5Pu1hlUvZr",
+        "sourceFile": "art/enemies/enemy_proliferate_slime.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_priest_healer",
+      "id": "enemy_priest_healer",
+      "category": "enemies",
+      "type": "portrait",
+      "url": "art/runtime/enemies/enemy_priest_healer.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 322247,
+      "hash": "b68e6144671c6d1f618f05ad9292e5e334bcb0a27795d3e506454d1a1d54475a",
+      "source": {
+        "kind": "ai-generated",
+        "model": "seedream_5.0_pro",
+        "cdnUrl": "https://aka.doubaocdn.com/s/tVLTQx1nVt",
+        "sourceFile": "art/enemies/enemy_priest_healer.png"
+      },
+      "license": "Project-internal generated asset (no third-party license)",
+      "purpose": "普通怪独立立绘（图鉴/预告/UI头像）",
+      "status": "final"
+    },
+    {
+      "key": "tiles_0x72_atlas_floor-16x16",
+      "id": "tileset_0x72_atlas_floor-16x16",
+      "category": "tiles",
+      "type": "tileset",
+      "url": "tiles/0x72_dungeontileset-ii/atlas_floor-16x16.png",
+      "width": 112,
+      "height": 112,
+      "sizeBytes": 3023,
+      "hash": "0f12a514fa61cd82db9cd9f61371c22f715cd3d34de28fb488cfe1f76a49fbe1",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "0x72 地面图集 16x16",
+      "status": "final"
+    },
+    {
+      "key": "tiles_0x72_atlas_walls_low-16x16",
+      "id": "tileset_0x72_atlas_walls_low-16x16",
+      "category": "tiles",
+      "type": "tileset",
+      "url": "tiles/0x72_dungeontileset-ii/atlas_walls_low-16x16.png",
+      "width": 192,
+      "height": 64,
+      "sizeBytes": 2119,
+      "hash": "3326eec4c0eba7ddfa606918becc75ab30a45fc09ca6b87432db2ca60b33c52e",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "0x72 低墙图集 16x16",
+      "status": "final"
+    },
+    {
+      "key": "tiles_0x72_atlas_walls_high-16x32",
+      "id": "tileset_0x72_atlas_walls_high-16x32",
+      "category": "tiles",
+      "type": "tileset",
+      "url": "tiles/0x72_dungeontileset-ii/atlas_walls_high-16x32.png",
+      "width": 384,
+      "height": 128,
+      "sizeBytes": 7258,
+      "hash": "fb95c702be578609c4715a988d79618cfa281531d50ba9cb3e31e795c75a7780",
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "0x72 高墙图集 16x32",
+      "status": "final"
+    },
+    {
+      "key": "tiles_kenney_td_packed",
+      "id": "tileset_kenney_tiny_dungeon",
+      "category": "tiles",
+      "type": "tileset",
+      "url": "tiles/kenney_tiny-dungeon/tilemap_packed.png",
+      "width": 192,
+      "height": 176,
+      "sizeBytes": 5294,
+      "hash": "d24e60a41e4ac7a745c0304dfde121143688557f40215f23221c29cfe683825f",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "source": {
+        "pack": "Kenney Tiny Dungeon 1.0",
+        "author": "Kenney (www.kenney.nl)",
+        "officialUrl": "https://kenney.nl/assets/tiny-dungeon",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Kenney Tiny Dungeon 打包图集（16x16）",
+      "status": "final"
+    },
+    {
+      "key": "tiles_kenney_td_individual",
+      "id": "tileset_kenney_tiny_dungeon_tiles",
+      "category": "tiles",
+      "type": "tileset-folder",
+      "url": "tiles/kenney_tiny-dungeon/tiles/",
+      "frameWidth": 16,
+      "frameHeight": 16,
+      "frames": [
+        "tile_0000.png",
+        "tile_0001.png",
+        "tile_0002.png",
+        "tile_0003.png",
+        "tile_0004.png",
+        "tile_0005.png",
+        "tile_0006.png",
+        "tile_0007.png",
+        "tile_0008.png",
+        "tile_0009.png",
+        "tile_0010.png",
+        "tile_0011.png",
+        "tile_0012.png",
+        "tile_0013.png",
+        "tile_0014.png",
+        "tile_0015.png",
+        "tile_0016.png",
+        "tile_0017.png",
+        "tile_0018.png",
+        "tile_0019.png",
+        "tile_0020.png",
+        "tile_0021.png",
+        "tile_0022.png",
+        "tile_0023.png",
+        "tile_0024.png",
+        "tile_0025.png",
+        "tile_0026.png",
+        "tile_0027.png",
+        "tile_0028.png",
+        "tile_0029.png",
+        "tile_0030.png",
+        "tile_0031.png",
+        "tile_0032.png",
+        "tile_0033.png",
+        "tile_0034.png",
+        "tile_0035.png",
+        "tile_0036.png",
+        "tile_0037.png",
+        "tile_0038.png",
+        "tile_0039.png",
+        "tile_0040.png",
+        "tile_0041.png",
+        "tile_0042.png",
+        "tile_0043.png",
+        "tile_0044.png",
+        "tile_0045.png",
+        "tile_0046.png",
+        "tile_0047.png",
+        "tile_0048.png",
+        "tile_0049.png",
+        "tile_0050.png",
+        "tile_0051.png",
+        "tile_0052.png",
+        "tile_0053.png",
+        "tile_0054.png",
+        "tile_0055.png",
+        "tile_0056.png",
+        "tile_0057.png",
+        "tile_0058.png",
+        "tile_0059.png",
+        "tile_0060.png",
+        "tile_0061.png",
+        "tile_0062.png",
+        "tile_0063.png",
+        "tile_0064.png",
+        "tile_0065.png",
+        "tile_0066.png",
+        "tile_0067.png",
+        "tile_0068.png",
+        "tile_0069.png",
+        "tile_0070.png",
+        "tile_0071.png",
+        "tile_0072.png",
+        "tile_0073.png",
+        "tile_0074.png",
+        "tile_0075.png",
+        "tile_0076.png",
+        "tile_0077.png",
+        "tile_0078.png",
+        "tile_0079.png",
+        "tile_0080.png",
+        "tile_0081.png",
+        "tile_0082.png",
+        "tile_0083.png",
+        "tile_0084.png",
+        "tile_0085.png",
+        "tile_0086.png",
+        "tile_0087.png",
+        "tile_0088.png",
+        "tile_0089.png",
+        "tile_0090.png",
+        "tile_0091.png",
+        "tile_0092.png",
+        "tile_0093.png",
+        "tile_0094.png",
+        "tile_0095.png",
+        "tile_0096.png",
+        "tile_0097.png",
+        "tile_0098.png",
+        "tile_0099.png",
+        "tile_0100.png",
+        "tile_0101.png",
+        "tile_0102.png",
+        "tile_0103.png",
+        "tile_0104.png",
+        "tile_0105.png",
+        "tile_0106.png",
+        "tile_0107.png",
+        "tile_0108.png",
+        "tile_0109.png",
+        "tile_0110.png",
+        "tile_0111.png",
+        "tile_0112.png",
+        "tile_0113.png",
+        "tile_0114.png",
+        "tile_0115.png",
+        "tile_0116.png",
+        "tile_0117.png",
+        "tile_0118.png",
+        "tile_0119.png",
+        "tile_0120.png",
+        "tile_0121.png",
+        "tile_0122.png",
+        "tile_0123.png",
+        "tile_0124.png",
+        "tile_0125.png",
+        "tile_0126.png",
+        "tile_0127.png",
+        "tile_0128.png",
+        "tile_0129.png",
+        "tile_0130.png",
+        "tile_0131.png"
+      ],
+      "frameCount": 132,
+      "source": {
+        "pack": "Kenney Tiny Dungeon 1.0",
+        "author": "Kenney (www.kenney.nl)",
+        "officialUrl": "https://kenney.nl/assets/tiny-dungeon",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Kenney Tiny Dungeon 单块 16x16 瓦片（可逐块选用/调色）",
+      "status": "final"
+    },
+    {
+      "key": "sprites_0x72_master",
+      "id": "spritesheet_0x72_master",
+      "category": "sprites",
+      "type": "spritesheet",
+      "url": "sprites/0x72_dungeontileset-ii/0x72_DungeonTilesetII_v1.7.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 39623,
+      "hash": "b222e563f9006e609cb0a5ec99878b7ef9a92953de3abf4cf2ae9d2aff1355d2",
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "0x72 原始整表（含角色/武器/道具，便于二次切图）",
+      "status": "final"
+    },
+    {
+      "key": "sprites_0x72_frames",
+      "id": "spritesheet_0x72_frames",
+      "category": "sprites",
+      "type": "sprite-folder",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frameCount": 370,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "0x72 已拆分单帧（角色待机动画/跑动/受击、武器、道具、门、宝箱）",
+      "status": "final"
+    },
+    {
+      "key": "enemy_enemy_skeleton_swordsman",
+      "id": "enemy_skeleton_swordsman",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/skelet_idle_anim_f0.png",
+          "frames/skelet_idle_anim_f1.png",
+          "frames/skelet_idle_anim_f2.png",
+          "frames/skelet_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/skelet_run_anim_f0.png",
+          "frames/skelet_run_anim_f1.png",
+          "frames/skelet_run_anim_f2.png",
+          "frames/skelet_run_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "骷髅刀兵（0x72 骷髅占位，待定制）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_putrid_archer",
+      "id": "enemy_putrid_archer",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/elf_m_idle_anim_f0.png",
+          "frames/elf_m_idle_anim_f1.png",
+          "frames/elf_m_idle_anim_f2.png",
+          "frames/elf_m_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/elf_m_run_anim_f0.png",
+          "frames/elf_m_run_anim_f1.png",
+          "frames/elf_m_run_anim_f2.png",
+          "frames/elf_m_run_anim_f3.png"
+        ],
+        "hit": [
+          "frames/elf_m_hit_anim_f0.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "腐骨弓手（0x72 精灵男占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_bone_shieldguard",
+      "id": "enemy_bone_shieldguard",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/knight_m_idle_anim_f0.png",
+          "frames/knight_m_idle_anim_f1.png",
+          "frames/knight_m_idle_anim_f2.png",
+          "frames/knight_m_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/knight_m_run_anim_f0.png",
+          "frames/knight_m_run_anim_f1.png",
+          "frames/knight_m_run_anim_f2.png",
+          "frames/knight_m_run_anim_f3.png"
+        ],
+        "hit": [
+          "frames/knight_m_hit_anim_f0.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "骨盾盾卫（0x72 骑士占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_charger_brute",
+      "id": "enemy_charger_brute",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/ogre_idle_anim_f0.png",
+          "frames/ogre_idle_anim_f1.png",
+          "frames/ogre_idle_anim_f2.png",
+          "frames/ogre_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/ogre_run_anim_f0.png",
+          "frames/ogre_run_anim_f1.png",
+          "frames/ogre_run_anim_f2.png",
+          "frames/ogre_run_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "冲锋獠兽（0x72 食人魔占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_burst_spore_bug",
+      "id": "enemy_burst_spore_bug",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "anim": [
+          "frames/tiny_slug_anim_f0.png",
+          "frames/tiny_slug_anim_f1.png",
+          "frames/tiny_slug_anim_f2.png",
+          "frames/tiny_slug_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "裂爆孢子虫（0x72 小蛞蝓占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_proliferate_slime",
+      "id": "enemy_proliferate_slime",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "anim": [
+          "frames/muddy_anim_f0.png",
+          "frames/muddy_anim_f1.png",
+          "frames/muddy_anim_f2.png",
+          "frames/muddy_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "增殖泥（0x72 泥怪占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_priest_healer",
+      "id": "enemy_priest_healer",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "anim": [
+          "frames/necromancer_anim_f0.png",
+          "frames/necromancer_anim_f1.png",
+          "frames/necromancer_anim_f2.png",
+          "frames/necromancer_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "祷愈祭司（0x72 死灵法师占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_summon_weaver",
+      "id": "enemy_summon_weaver",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/wizzard_m_idle_anim_f0.png",
+          "frames/wizzard_m_idle_anim_f1.png",
+          "frames/wizzard_m_idle_anim_f2.png",
+          "frames/wizzard_m_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/wizzard_m_run_anim_f0.png",
+          "frames/wizzard_m_run_anim_f1.png",
+          "frames/wizzard_m_run_anim_f2.png",
+          "frames/wizzard_m_run_anim_f3.png"
+        ],
+        "hit": [
+          "frames/wizzard_m_hit_anim_f0.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "召影巫师（0x72 男法师占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_sniping_wraith",
+      "id": "enemy_sniping_wraith",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/angel_idle_anim_f0.png",
+          "frames/angel_idle_anim_f1.png",
+          "frames/angel_idle_anim_f2.png",
+          "frames/angel_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/angel_run_anim_f0.png",
+          "frames/angel_run_anim_f1.png",
+          "frames/angel_run_anim_f2.png",
+          "frames/angel_run_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "索命幽灵（0x72 天使占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_berserk_wolf",
+      "id": "enemy_berserk_wolf",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/wogol_idle_anim_f0.png",
+          "frames/wogol_idle_anim_f1.png",
+          "frames/wogol_idle_anim_f2.png",
+          "frames/wogol_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/wogol_run_anim_f0.png",
+          "frames/wogol_run_anim_f1.png",
+          "frames/wogol_run_anim_f2.png",
+          "frames/wogol_run_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "鬃毛狂狼（0x72 wogol 占位，包内无狼型）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_molten_forgeling",
+      "id": "enemy_molten_forgeling",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/masked_orc_idle_anim_f0.png",
+          "frames/masked_orc_idle_anim_f1.png",
+          "frames/masked_orc_idle_anim_f2.png",
+          "frames/masked_orc_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/masked_orc_run_anim_f0.png",
+          "frames/masked_orc_run_anim_f1.png",
+          "frames/masked_orc_run_anim_f2.png",
+          "frames/masked_orc_run_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "熔骨锻徒（0x72 面具兽人占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_sting_jelly",
+      "id": "enemy_sting_jelly",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "anim": [
+          "frames/swampy_anim_f0.png",
+          "frames/swampy_anim_f1.png",
+          "frames/swampy_anim_f2.png",
+          "frames/swampy_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "潮鸣蛰水母（0x72 沼泽怪占位，包内无水母型）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_briar_maiden",
+      "id": "enemy_briar_maiden",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/elf_f_idle_anim_f0.png",
+          "frames/elf_f_idle_anim_f1.png",
+          "frames/elf_f_idle_anim_f2.png",
+          "frames/elf_f_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/elf_f_run_anim_f0.png",
+          "frames/elf_f_run_anim_f1.png",
+          "frames/elf_f_run_anim_f2.png",
+          "frames/elf_f_run_anim_f3.png"
+        ],
+        "hit": [
+          "frames/elf_f_hit_anim_f0.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "荆棘侍女（0x72 精灵女占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "enemy_enemy_shadow_lurker",
+      "id": "enemy_shadow_lurker",
+      "category": "enemies",
+      "type": "sprite",
+      "url": "sprites/0x72_dungeontileset-ii/frames/",
+      "frames": {
+        "idle": [
+          "frames/imp_idle_anim_f0.png",
+          "frames/imp_idle_anim_f1.png",
+          "frames/imp_idle_anim_f2.png",
+          "frames/imp_idle_anim_f3.png"
+        ],
+        "run": [
+          "frames/imp_run_anim_f0.png",
+          "frames/imp_run_anim_f1.png",
+          "frames/imp_run_anim_f2.png",
+          "frames/imp_run_anim_f3.png"
+        ]
+      },
+      "frameWidth": 16,
+      "frameHeight": 28,
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "影蚀潜伏者（0x72 小恶魔占位）",
+      "status": "cc0-placeholder"
+    },
+    {
+      "key": "ui_kenney_png",
+      "id": "ui_kenney_ui_pack",
+      "category": "ui",
+      "type": "ui-folder",
+      "url": "ui/kenney_ui-pack/png/",
+      "frameCount": 868,
+      "source": {
+        "pack": "Kenney UI Pack 2.0",
+        "author": "Kenney (www.kenney.nl)",
+        "officialUrl": "https://kenney.nl/assets/ui-pack",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Kenney UI Pack 按钮/箭头/面板/图标（Blue/Grey/Red/Green/Yellow/Extra，Default/Double 两套）",
+      "status": "final"
+    },
+    {
+      "key": "ui_font_kenney_future_narrow",
+      "id": "font_kenney_future_narrow",
+      "category": "ui",
+      "type": "font",
+      "url": "ui/kenney_ui-pack/font/Kenney Future Narrow.ttf",
+      "sizeBytes": 34180,
+      "source": {
+        "pack": "Kenney UI Pack 2.0",
+        "author": "Kenney (www.kenney.nl)",
+        "officialUrl": "https://kenney.nl/assets/ui-pack",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI 像素字体备用（标题/数字）；游戏主字体以 art-bible 字体规范为准",
+      "status": "final"
+    },
+    {
+      "key": "ui_font_kenney_future",
+      "id": "font_kenney_future",
+      "category": "ui",
+      "type": "font",
+      "url": "ui/kenney_ui-pack/font/Kenney Future.ttf",
+      "sizeBytes": 34160,
+      "source": {
+        "pack": "Kenney UI Pack 2.0",
+        "author": "Kenney (www.kenney.nl)",
+        "officialUrl": "https://kenney.nl/assets/ui-pack",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI 像素字体备用（标题/数字）；游戏主字体以 art-bible 字体规范为准",
+      "status": "final"
+    },
+    {
+      "key": "ui_0x72_ui_heart_empty",
+      "id": "ui_heart_empty",
+      "category": "ui",
+      "type": "ui-icon",
+      "url": "sprites/0x72_dungeontileset-ii/frames/ui_heart_empty.png",
+      "width": 13,
+      "height": 12,
+      "sizeBytes": 201,
+      "hash": "4bac97628ae2e68c5990860e559e915a11adc8ae31151fa9d8a5e75dedfe0e56",
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "生命条心形图标占位",
+      "status": "final"
+    },
+    {
+      "key": "ui_0x72_ui_heart_full",
+      "id": "ui_heart_full",
+      "category": "ui",
+      "type": "ui-icon",
+      "url": "sprites/0x72_dungeontileset-ii/frames/ui_heart_full.png",
+      "width": 13,
+      "height": 12,
+      "sizeBytes": 210,
+      "hash": "a53c2bf6a224a64a08010c73e19edbcb1f8099e9979180d912b476f7b29ad78d",
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "生命条心形图标占位",
+      "status": "final"
+    },
+    {
+      "key": "ui_0x72_ui_heart_half",
+      "id": "ui_heart_half",
+      "category": "ui",
+      "type": "ui-icon",
+      "url": "sprites/0x72_dungeontileset-ii/frames/ui_heart_half.png",
+      "width": 13,
+      "height": 12,
+      "sizeBytes": 213,
+      "hash": "b919523b9757f5aeda8628e36ccc98bcb881d5771e82f24286c5ced43eb11f4c",
+      "source": {
+        "pack": "0x72 DungeonTileset II v1.7",
+        "author": "0x72 (Robert)",
+        "officialUrl": "https://0x72.itch.io/dungeontileset-ii",
+        "license": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "license": "CC0-1.0",
+      "purpose": "生命条心形图标占位",
+      "status": "final"
+    },
+    {
+      "key": "vfx_eletric_a-sheet",
+      "id": "vfx_eletric_a-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Eletric A-Sheet.png",
+      "width": 288,
+      "height": 288,
+      "sizeBytes": 1679,
+      "hash": "1ef21ac039d23a3e9ab41db270870ba02cab0f06c19acd29a9ced98b56554e5e",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "电弧序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_fire_sparks-sheet",
+      "id": "vfx_fire_sparks-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Fire+Sparks-Sheet.png",
+      "width": 384,
+      "height": 480,
+      "sizeBytes": 24608,
+      "hash": "adf4ec65a7f26c2e9e02e9668a6d1e10fbb19b36b695bfde71eb7d3c6757f351",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "火焰+火花序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_flamethrower-sheet",
+      "id": "vfx_flamethrower-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Flamethrower-Sheet.png",
+      "width": 288,
+      "height": 192,
+      "sizeBytes": 4476,
+      "hash": "e27145983738fa27a19df75db91f97d7fefa0d6596f5576832d5e0123bd7e5af",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "喷射火焰序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_gravity-sheet",
+      "id": "vfx_gravity-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Gravity-Sheet.png",
+      "width": 384,
+      "height": 400,
+      "sizeBytes": 13574,
+      "hash": "9311f81fbda0874ceba1c1796d40d0291f8619e859628fcce0c2ea4dc8a3ff80",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "聚能/法阵引力序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_leaves-sheet",
+      "id": "vfx_leaves-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Leaves-Sheet.png",
+      "width": 600,
+      "height": 750,
+      "sizeBytes": 2261,
+      "hash": "525484f91eea5d4193ee08e8b95b72e7eda7cafe72b1a5176a5b25824c0cdb48",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "叶片序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_poison_cloud-sheet",
+      "id": "vfx_poison_cloud-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Poison Cloud-Sheet.png",
+      "width": 576,
+      "height": 720,
+      "sizeBytes": 29581,
+      "hash": "630a34f88c61c7b04986ed59c28f5a901436c59c752def1e9f75b4008163498d",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "毒云序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_rocket_fire_2-sheet",
+      "id": "vfx_rocket_fire_2-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Rocket Fire 2-Sheet.png",
+      "width": 750,
+      "height": 750,
+      "sizeBytes": 5348,
+      "hash": "bf0a0c6ae4c89eb9c1c30e0d923bb4dda67d94e4f398b4e1bb674ccb93686d1f",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "尾焰序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_smoke-sheet",
+      "id": "vfx_smoke-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Smoke-Sheet.png",
+      "width": 320,
+      "height": 400,
+      "sizeBytes": 5237,
+      "hash": "6e5c224a01b5cd6db9ea659961021423afcae7f37fc87079eae7d4944eb0156e",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "烟雾序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_smoke2-sheet",
+      "id": "vfx_smoke2-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Smoke2-Sheet.png",
+      "width": 750,
+      "height": 1200,
+      "sizeBytes": 37499,
+      "hash": "b0c89de3b23eb0684b847e61cbb9bb46202a2dce08e58786fa3dc541a15502c0",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "浓烟序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_spark1-sheet",
+      "id": "vfx_spark1-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Spark1-Sheet.png",
+      "width": 750,
+      "height": 900,
+      "sizeBytes": 2688,
+      "hash": "7ac4a59ef85c254a115d4223e664c6f96df3740f67230d5b1d6f97e52dbd7eb0",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "单点火花序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_sparks-sheet",
+      "id": "vfx_sparks-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Sparks-Sheet.png",
+      "width": 288,
+      "height": 288,
+      "sizeBytes": 4030,
+      "hash": "68e12455522db42f9722cc7435d94662241600b352a156b3f3aae67279f12ff2",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "火花序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_splatter-sheet",
+      "id": "vfx_splatter-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Splatter-Sheet.png",
+      "width": 750,
+      "height": 900,
+      "sizeBytes": 3129,
+      "hash": "5fbedb09a395c1660ec3e7418f445a2a3db34f5d7a8df11ea9482302108223eb",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "溅射序列帧",
+      "status": "final"
+    },
+    {
+      "key": "vfx_water_vortex_splash-sheet",
+      "id": "vfx_water_vortex_splash-sheet",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "vfx/ragnapixel_particle_fx/spritesheets/Water Vortex Splash-Sheet.png",
+      "width": 750,
+      "height": 900,
+      "sizeBytes": 7594,
+      "hash": "9e145225f7c71ec6f13629b9547a1b3e730a95bbff3135ee099280f91ce02248",
+      "source": {
+        "pack": "Particle FX 1.2 Free (RagnaPixel Studio)",
+        "author": "Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio",
+        "officialUrl": "https://ragnapixel.itch.io/",
+        "license": "CC-BY-4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)"
+      },
+      "license": "CC-BY-4.0",
+      "credit": "Raphael Hatencia / RagnaPixel Studio — Particle FX 1.2 Free (CC BY 4.0)",
+      "purpose": "水涡飞溅序列帧",
+      "status": "final"
+    },
+    {
+      "key": "icon_atk",
+      "id": "icon_atk",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_atk.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2242,
+      "hash": "30553ec52cbd2a7aa8c6a9db951369c68fcc49aad9a3f5a665f566f7b7f03649",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_bomb",
+      "id": "icon_bomb",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_bomb.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1869,
+      "hash": "461691daf816136082ed1f723e2ac8660d40294e0adf465d16dce145ca888d8e",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_boomerang",
+      "id": "icon_boomerang",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_boomerang.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1999,
+      "hash": "77424a5c1cfd09fbfffd763c510444475271181ab6c4a6d89cace6ce4a59342d",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_bounce",
+      "id": "icon_bounce",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_bounce.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2217,
+      "hash": "cfdc254c706fad6d6c249502969ae0b7890046fe3f5801cfa0f756def109be38",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_campfire",
+      "id": "icon_campfire",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_campfire.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1883,
+      "hash": "f67ab68b102176671c77828e990f95a457919834acefe8b0baddf6f5ebf2159e",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_crit",
+      "id": "icon_crit",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_crit.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2197,
+      "hash": "d91d186b2c2b3125b4748658da44c37acecd4a4e96efcdd6c371835e44cf71ac",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_ember",
+      "id": "icon_ember",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_ember.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1930,
+      "hash": "62c846fe2a9ae66c20e7ad0eabb3724a51eaa44d78498b89876bb326820904f1",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_exp",
+      "id": "icon_exp",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_exp.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1919,
+      "hash": "b0bbcf4cd66db3f2ee6a2a4c6c778aba001d191eec485683fb435bdcd1a0e9ba",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_gold",
+      "id": "icon_gold",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_gold.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1369,
+      "hash": "a0a72770b10532d25418436beecfd0ae104a411bbaa8d59f546f3154997b4864",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_heal",
+      "id": "icon_heal",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_heal.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1657,
+      "hash": "cb8a561d99e22776b322c6dfb48a18124f846d18c5ab726348d9709852a77bd3",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_hp",
+      "id": "icon_hp",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_hp.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1668,
+      "hash": "60255493bef929dadb6f55b22952fbc8ddbf4b622a97d0d1c6158f53766c5823",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_lifesteal",
+      "id": "icon_lifesteal",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_lifesteal.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1753,
+      "hash": "17b4645c337788334942cf6043aa58a6bb40877d7cfa6e0bed97133d1c731c4f",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_magic",
+      "id": "icon_magic",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_magic.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2171,
+      "hash": "4eb7ace9fd87019b2672e2e7f40f005ce5aa5425a39a7fc83fd589dd1c8c0781",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_oathstone",
+      "id": "icon_oathstone",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_oathstone.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2315,
+      "hash": "d69bf2eded9438f7ec1fb00f8d84c04a313a4fd536b4efc71b7f90814a6ad4be",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_shield",
+      "id": "icon_shield",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_shield.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1492,
+      "hash": "1137cfdcc0a8bf7aae7192db811ef0d604226eef0d2f6b55f0c1bc5e3a73486b",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_smithy",
+      "id": "icon_smithy",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_smithy.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2068,
+      "hash": "d5ec4a106f47cf577a2e64a08b7a93f7294cd3e8a6bd7a526ce150f3f5668866",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_speed",
+      "id": "icon_speed",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_speed.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1901,
+      "hash": "14337c79c62e7109df6093fe0a54bf433a2e6c04f52e067907dbe8f85c1e698d",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_thorns",
+      "id": "icon_thorns",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_thorns.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1800,
+      "hash": "15bf780579258fee7cfe9275d1a70fce6310a3a9950211e185422ab337601fce",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "vfx_boss_corruption",
+      "id": "vfx_boss_corruption",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "art/vfx/vfx_boss_corruption.png",
+      "sizeBytes": 29581,
+      "hash": "630a34f88c61c7b04986ed59c28f5a901436c59c752def1e9f75b4008163498d",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "RagnaPixel Particle FX",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Boss & hit VFX spritesheet",
+      "status": "final"
+    },
+    {
+      "key": "vfx_boss_echo",
+      "id": "vfx_boss_echo",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "art/vfx/vfx_boss_echo.png",
+      "sizeBytes": 7594,
+      "hash": "9e145225f7c71ec6f13629b9547a1b3e730a95bbff3135ee099280f91ce02248",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "RagnaPixel Particle FX",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Boss & hit VFX spritesheet",
+      "status": "final"
+    },
+    {
+      "key": "vfx_boss_ember",
+      "id": "vfx_boss_ember",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "art/vfx/vfx_boss_ember.png",
+      "sizeBytes": 24608,
+      "hash": "adf4ec65a7f26c2e9e02e9668a6d1e10fbb19b36b695bfde71eb7d3c6757f351",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "RagnaPixel Particle FX",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Boss & hit VFX spritesheet",
+      "status": "final"
+    },
+    {
+      "key": "vfx_hit_spark",
+      "id": "vfx_hit_spark",
+      "category": "vfx",
+      "type": "spritesheet",
+      "url": "art/vfx/vfx_hit_spark.png",
+      "sizeBytes": 2688,
+      "hash": "7ac4a59ef85c254a115d4223e664c6f96df3740f67230d5b1d6f97e52dbd7eb0",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "RagnaPixel Particle FX",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "Boss & hit VFX spritesheet",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_summon_weaver",
+      "id": "enemy_summon_weaver",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_summon_weaver.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 34434,
+      "hash": "a0431b923dc3a728646ee30fb558900f031a1f8d149cc037746bb667fc322047",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_sniping_wraith",
+      "id": "enemy_sniping_wraith",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_sniping_wraith.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 36353,
+      "hash": "99bab745b66936f4d96a07691d9d15f7a6fedc832a5ac318a34d461ad2f5c592",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_berserk_wolf",
+      "id": "enemy_berserk_wolf",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_berserk_wolf.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 36348,
+      "hash": "04ed737a2bf808062de4a4e7473abadbb7bec988f4d8577ffd1496595ebbde40",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_molten_forgeling",
+      "id": "enemy_molten_forgeling",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_molten_forgeling.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 38064,
+      "hash": "6599533d81561f7501f8917bd66ee85819b953b8b4c0f6ee1003ba977bbdd02b",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_sting_jelly",
+      "id": "enemy_sting_jelly",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_sting_jelly.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 31944,
+      "hash": "e8d744fb76ca5a0d5b0f1ccc7d1c0e661623ab60f71810d2d4c090e9ff21ff07",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_briar_maiden",
+      "id": "enemy_briar_maiden",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_briar_maiden.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 36476,
+      "hash": "d9e4a67c63b26a4226dbc7aa619e8f7211aa5d3bcca8dd801151af9ea588cddc",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "card_enemy_shadow_lurker",
+      "id": "enemy_shadow_lurker",
+      "category": "enemies",
+      "type": "image",
+      "url": "art/runtime/enemies/enemy_shadow_lurker.png",
+      "width": 512,
+      "height": 512,
+      "sizeBytes": 34131,
+      "hash": "6a4cdef570b227c85106ed3e833051a89c75acaf037870120187f4576d04fa8b",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "CC0 像素重绘怪物卡",
+      "status": "final"
+    },
+    {
+      "key": "icon_cdr",
+      "id": "icon_cdr",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_cdr.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1969,
+      "hash": "217e2509a5a2cbb18d7d3adf91be82552ae02bf86eff16d1c6c40821d7cd0af7",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_cloak",
+      "id": "icon_cloak",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_cloak.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1643,
+      "hash": "74be6530153a126f5d7167a7064cedd32c26d1f2fb31102de6f419187b12a677",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_crossbow",
+      "id": "icon_crossbow",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_crossbow.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2107,
+      "hash": "6810cb663566cacead44ba963f3b54cb61a8c86308622e72d0f8edee0662070b",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_execute",
+      "id": "icon_execute",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_execute.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1643,
+      "hash": "3ae72fcc4e17be15012405597296677b1ec70790dd68435c534300f71b485397",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_explode",
+      "id": "icon_explode",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_explode.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2242,
+      "hash": "f2d3986eee154bcf7c4c43a2747474a0abd830c3a62877cbf04e9f117fcaab9d",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_fire",
+      "id": "icon_fire",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_fire.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1982,
+      "hash": "196306fb7c580bc394e0ea7da3987f13ebc8ac5371f4f745a9de89765c92529d",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_frost",
+      "id": "icon_frost",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_frost.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1972,
+      "hash": "185ad8fb4287cf2a2107cf8be1af7b09731bbabcfe6078b2bf08fb4e0eb50145",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_haste",
+      "id": "icon_haste",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_haste.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2162,
+      "hash": "a24030dfaab81bd4bed0c437ed264951807228434e0b347beadd23b925bdcdbe",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_meteor",
+      "id": "icon_meteor",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_meteor.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1873,
+      "hash": "df6f005465cf568817a7de8eb6dad5fd5e6335844f792728f01585b80c46666f",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_multishot",
+      "id": "icon_multishot",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_multishot.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2156,
+      "hash": "80294daeaff41863b5a1ade532be9ce6d19c032b6da94e541c9ff1f4efd0bf8a",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_pierce",
+      "id": "icon_pierce",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_pierce.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2194,
+      "hash": "54d79c6f043e94f7a5168271b97e1b708f6a71b7da299ea295c4c257a00c496f",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_potion",
+      "id": "icon_potion",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_potion.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 1767,
+      "hash": "d3f8d54780d722939766789ff1d34494ca8178535342a264631c09dc478692d2",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_thunder",
+      "id": "icon_thunder",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_thunder.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2152,
+      "hash": "f188bf2b4489a966f96c11273cc1b0655c0491e9690d3f2bf81648b6b012dc23",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    },
+    {
+      "key": "icon_turret",
+      "id": "icon_turret",
+      "category": "ui",
+      "type": "image",
+      "url": "art/icons/icon_turret.png",
+      "width": 64,
+      "height": 64,
+      "sizeBytes": 2214,
+      "hash": "215c5dc4635faa6204ca40edc4f1db96277d36111aa094adc9575b8ac1c9cbb3",
+      "source": {
+        "kind": "cc0-composite",
+        "pack": "0x72 DungeonTileset II v1.7",
+        "license": "CC0-1.0"
+      },
+      "license": "CC0-1.0",
+      "purpose": "UI/Shop/Skill pixel icon",
+      "status": "final"
+    }
+  ]
+}

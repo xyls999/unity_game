@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "units": { "time": "second", "distance": "pixel", "probability": "0..1", "currency": "gold" },
+    "tick": { "tickRateHz": 20, "tickDtSec": 0.05, "snapshotRateHz": 20, "snapshotBufferMax": 3, "interpolationDelayMs": 50 }
+  },
+  "damageModel": {
+    "formula": "raw = srcAtk * skillCoef * (crit ? critMult : 1.0); final = max(1, round(raw * armorK / (armorK + targetArmor)))",
+    "armorK": 60,
+    "critMult": 2.0,
+    "healFormula": "heal = round(srcAtk * healCoef)，不受护甲减免",
+    "atkMultiplierPool": "finalAtk = baseAtk * (1 + sumPercentAdds) + flatAdds；百分比同类加法叠加，跨类相乘",
+    "rounding": "伤害/治疗/护盾结算终点 round-half-up；金币/经验内部累积 3 位小数，入账时 round-half-up"
+  },
+  "experience": {
+    "levelCap": 40,
+    "expToNextFormula": "round(24 * n^1.30)",
+    "note": "n = 当前等级；L1→2 需 24 经验。"
+  },
+  "economy": {
+    "heroGold": {
+      "duoSharing": "individual",
+      "duoExpRule": "shared：击杀全额经验两名英雄各得",
+      "duoGoldRule": "独立：拾取归拾取者，击杀金币归最后一击者；波次清空奖励均分",
+      "pickupRadiusPx": 60,
+      "dropLifeSec": 20.0,
+      "specialDropChance": 0.10
+    },
+    "commanderGold": {
+      "starting": 100,
+      "damageIncomeRatio": 0.35,
+      "killBountyPerHero": 180,
+      "passiveRegenPerSec": 3.0,
+      "bossWaveRegenMul": 1.5,
+      "possessKillCompensation": 100,
+      "cap": 999,
+      "note": "伤害返金按累积器结算，入账时取整；仅 playing 阶段自然回聚。"
+    }
+  },
+  "downAndRevive": {
+    "downState": "HP=0 进入倒地（solo 无倒地直接判负）",
+    "downTimeSec": 20.0,
+    "reviveChannelSec": 3.0,
+    "reviveInterruptedBy": ["stun", "knockback"],
+    "reviveCharges": { "solo": 0, "duo": 3, "commander": 2 },
+    "hearthfireBonusCharge": 1,
+    "reviveHpRatio": 0.5,
+    "reviveInvulnSec": 2.0,
+    "defeatRule": "所有英雄 HP=0；倒地计时归零算阵亡，倒地中不计死。"
+  },
+  "victory": {
+    "modes": {
+      "solo": { "endless": true, "winCondition": null, "defeatCondition": "唯一英雄阵亡", "endReason": "all_heroes_dead" },
+      "duo": { "endless": true, "winCondition": null, "defeatCondition": "两名英雄均阵亡", "endReason": "all_heroes_dead" },
+      "commander": {
+        "targetWave": 10,
+        "heroesWinCondition": "存活并清空第 targetWave 波",
+        "heroesEndReason": "survived_target_wave",
+        "commanderWinCondition": "全部英雄阵亡",
+        "commanderEndReason": "all_heroes_dead",
+        "continueEndlessAfterWin": true,
+        "postWinNote": "英雄胜利后可继续无限波次，纪录存活波数与击杀。"
+      }
+    }
+  },
+  "phases": {
+    "intermissionSecBeforeWave5": 25.0,
+    "intermissionSecFromWave5": 35.0,
+    "phaseOrder": ["lobby", "playing", "intermission", "upgrade", "shop", "gameover"]
+  },
+  "commanderPopulation": {
+    "formula": "min(90, 25 + 2*(wave-1))",
+    "note": "远低于 300 同屏硬顶；对抗压力靠质量与波次倍率。"
+  },
+  "rng": {
+    "type": "lcg",
+    "params": { "a": 1664525, "c": 1013904223, "modulus": 2147483648 },
+    "uFormula": "s = (s*a + c) mod 2^31; u = s / 2^31",
+    "seed": "每日种子决定初始 s；仅在固定系统顺序内推进，保证同种子可复现。",
+    "probabilityCheck": "hit = u < p"
+  },
+  "reconnect": { "graceMs": 30000 },
+  "performance": { "monsterHardCap": 140, "serverTickBudgetMs": 15, "aiDecideBucket": 3, "note": "每 tick 只完整决策 1/3 怪物，位置每 tick 积分。" }
+}

@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "units": {
+      "distance": "pixel",
+      "time": "second",
+      "speed": "pixel/second",
+      "probability": "0..1",
+      "hp/atk/gold": "integer"
+    },
+    "tickDtSec": 0.05,
+    "levelCap": 40,
+    "ascensionLevelRequirement": 5,
+    "ascensionWaveRequirement": 4,
+    "statNote": "面板 = base + perLevel*(level-1)，受 caps 钳制；攻击力乘区见 balance.json.damageModel。",
+    "source": "design/main-story.md §4, design/content-index.json heroes"
+  },
+  "base": [
+    {"id":"hero_assassin","name_zh":"残月刺客","name_en":"Veil Dancer","archetype":"mobile-execution","base":{"maxHp":84,"atk":12,"atkSpeed":1.72,"speed":230,"range":72,"armor":1,"critChance":0.17,"radius":14},"perLevel":{"maxHp":10,"atk":1.1,"atkSpeed":0.02,"speed":1,"armor":0.2,"critChance":0},"caps":{"atkSpeed":2.8,"speed":295},"autoSkill":"skl_hero_assassin_auto","activeSkills":["skl_assassin_dash","skl_assassin_fan","skl_ult_assassin_eclipse"],"advanced":["adv_nightblade"]},
+    {
+      "id": "hero_warrior",
+      "name_zh": "剑卫",
+      "name_en": "Bladewarden",
+      "archetype": "tank-melee",
+      "base": {
+        "maxHp": 120,
+        "atk": 12,
+        "atkSpeed": 1.32,
+        "speed": 185,
+        "range": 70,
+        "armor": 3,
+        "critChance": 0.05,
+        "radius": 16
+      },
+      "perLevel": {
+        "maxHp": 16,
+        "atk": 1.1,
+        "atkSpeed": 0.02,
+        "speed": 1.0,
+        "armor": 0.3,
+        "critChance": 0.0
+      },
+      "caps": {
+        "atkSpeed": 2.2,
+        "speed": 240
+      },
+      "autoSkill": "skl_hero_warrior_auto",
+      "activeSkills": ["skl_hero_warrior_shield_bash", "skl_hero_warrior_bulwark", "skl_ult_warrior_sword_tempest"],
+      "advanced": ["adv_paladin", "adv_berserker"]
+    },
+    {
+      "id": "hero_ranger",
+      "name_zh": "游猎",
+      "name_en": "Wildstrider",
+      "archetype": "ranged-mobile",
+      "base": {
+        "maxHp": 85,
+        "atk": 10,
+        "atkSpeed": 1.40,
+        "speed": 220,
+        "range": 380,
+        "armor": 1,
+        "critChance": 0.10,
+        "radius": 16
+      },
+      "perLevel": {
+        "maxHp": 11,
+        "atk": 0.9,
+        "atkSpeed": 0.02,
+        "speed": 1.2,
+        "armor": 0.2,
+        "critChance": 0.0
+      },
+      "caps": {
+        "atkSpeed": 2.4,
+        "speed": 280
+      },
+      "autoSkill": "skl_hero_ranger_auto",
+      "activeSkills": ["skl_hero_ranger_dodge_roll", "skl_hero_ranger_briar_trap", "skl_ult_ranger_star_barrage"],
+      "advanced": ["adv_windwalker", "adv_starfall"]
+    },
+    {
+      "id": "hero_mage",
+      "name_zh": "符法师",
+      "name_en": "Runeweaver",
+      "archetype": "aoe-caster",
+      "base": {
+        "maxHp": 70,
+        "atk": 14,
+        "atkSpeed": 1.15,
+        "speed": 190,
+        "range": 320,
+        "armor": 0,
+        "critChance": 0.05,
+        "radius": 16
+      },
+      "perLevel": {
+        "maxHp": 9,
+        "atk": 1.4,
+        "atkSpeed": 0.015,
+        "speed": 1.0,
+        "armor": 0.15,
+        "critChance": 0.0
+      },
+      "caps": {
+        "atkSpeed": 2.0,
+        "speed": 240
+      },
+      "autoSkill": "skl_hero_mage_auto",
+      "activeSkills": ["skl_hero_mage_echo_blast", "skl_hero_mage_sigil", "skl_ult_mage_arcane_nova"],
+      "advanced": ["adv_lunar_priest", "adv_abyssal_warlock"]
+    }
+  ],
+  "advanced": [
+    {"id":"adv_nightblade","name_zh":"夜行判官","name_en":"Dusk Arbiter","from":"hero_assassin","alignment":"残月","linked_biomes":["biome_echo_corridor"],"statModifiers":{"maxHpMul":1,"atkMul":1.16,"speedMul":1.12,"atkSpeedMul":1.12,"armorAdd":0,"critAdd":0.08},"autoSkill":"skl_hero_warrior_auto","activeSkills":["skl_assassin_dash","skl_adv_starfall_charged_shot","skl_ult_night_verdict"]},
+    {
+      "id": "adv_paladin",
+      "name_zh": "圣誓骑士",
+      "name_en": "Oathwarden Paladin",
+      "from": "hero_warrior",
+      "alignment": "余辉/光明",
+      "linked_biomes": ["biome_drowned_necropolis"],
+      "statModifiers": {
+        "maxHpMul": 1.25,
+        "atkMul": 1.05,
+        "speedMul": 0.95,
+        "atkSpeedMul": 1.0,
+        "armorAdd": 3,
+        "critAdd": 0.0
+      },
+      "autoSkill": "skl_hero_warrior_auto",
+      "activeSkills": ["skl_adv_paladin_oath_shield", "skl_adv_paladin_sanctuary", "skl_ult_paladin_bastion"]
+    },
+    {
+      "id": "adv_berserker",
+      "name_zh": "荒血战狂",
+      "name_en": "War-Blood Berserker",
+      "from": "hero_warrior",
+      "alignment": "侵蚀边缘",
+      "linked_biomes": ["biome_bone_forge"],
+      "statModifiers": {
+        "maxHpMul": 1.10,
+        "atkMul": 1.20,
+        "speedMul": 1.05,
+        "atkSpeedMul": 1.0,
+        "armorAdd": -1,
+        "critAdd": 0.05
+      },
+      "autoSkill": "skl_hero_warrior_auto",
+      "activeSkills": ["skl_adv_berserker_rampage_charge", "skl_adv_berserker_bloodrage", "skl_ult_berserker_stampede"]
+    },
+    {
+      "id": "adv_windwalker",
+      "name_zh": "风行者",
+      "name_en": "Windstrider",
+      "from": "hero_ranger",
+      "alignment": "余辉/协作",
+      "linked_biomes": ["biome_briar_wilds"],
+      "statModifiers": {
+        "maxHpMul": 0.95,
+        "atkMul": 1.00,
+        "speedMul": 1.15,
+        "atkSpeedMul": 1.10,
+        "armorAdd": 0,
+        "critAdd": 0.05
+      },
+      "autoSkill": "skl_hero_ranger_auto",
+      "activeSkills": ["skl_adv_windwalker_wind_step", "skl_adv_windwalker_gale_web", "skl_ult_windwalker_gale"]
+    },
+    {
+      "id": "adv_starfall",
+      "name_zh": "陨星弓手",
+      "name_en": "Starfall Archer",
+      "from": "hero_ranger",
+      "alignment": "余辉/执念",
+      "linked_biomes": ["biome_echo_corridor"],
+      "statModifiers": {
+        "maxHpMul": 1.00,
+        "atkMul": 1.25,
+        "speedMul": 1.00,
+        "atkSpeedMul": 0.90,
+        "armorAdd": 0,
+        "critAdd": 0.05
+      },
+      "autoSkill": "skl_hero_ranger_auto",
+      "activeSkills": ["skl_adv_starfall_charged_shot", "skl_adv_starfall_meteor_rain", "skl_ult_starfall_comet"]
+    },
+    {
+      "id": "adv_lunar_priest",
+      "name_zh": "月轮祭司",
+      "name_en": "Lunar Priest",
+      "from": "hero_mage",
+      "alignment": "余辉/慈悲",
+      "linked_biomes": ["biome_tidal_caverns"],
+      "statModifiers": {
+        "maxHpMul": 1.15,
+        "atkMul": 1.00,
+        "speedMul": 1.00,
+        "atkSpeedMul": 1.05,
+        "armorAdd": 1,
+        "critAdd": 0.0
+      },
+      "autoSkill": "skl_hero_mage_auto",
+      "activeSkills": ["skl_adv_lunar_priest_moon_slash", "skl_adv_lunar_priest_moonwell", "skl_ult_lunar_refuge"]
+    },
+    {
+      "id": "adv_abyssal_warlock",
+      "name_zh": "渊触术士",
+      "name_en": "Abyssal Warlock",
+      "from": "hero_mage",
+      "alignment": "深渊/风险",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "statModifiers": {
+        "maxHpMul": 0.90,
+        "atkMul": 1.35,
+        "speedMul": 1.00,
+        "atkSpeedMul": 1.0,
+        "armorAdd": 0,
+        "critAdd": 0.05
+      },
+      "extras": {
+        "selfCastHpCost": "round(2 * skillCoef), 不致死，最低留 1 HP"
+      },
+      "autoSkill": "skl_hero_mage_auto",
+      "activeSkills": ["skl_adv_abyssal_warlock_corruption_torrent", "skl_adv_abyssal_warlock_summon_shade", "skl_ult_abyssal_rift"]
+    }
+  ]
+}

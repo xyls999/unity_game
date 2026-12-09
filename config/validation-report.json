@@ -1,0 +1,8278 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "validatedAt": "2026-12-09T21:09:40.146Z",
+    "tickRateHz": 20,
+    "note": "校验：JSON 解析、ID 与 content-index 交叉引用、必填字段、数量、概率/数值范围。"
+  },
+  "glmCliCall": {
+    "model": "person-glm-5-3-261111",
+    "effort": "high",
+    "requested": true,
+    "success": true,
+    "exitCode": 0,
+    "sessionId": "38459204091998722",
+    "responseFile": "config/_work/glm-response.md",
+    "errorFile": "config/_work/glm-error.txt",
+    "note": "CLI 退出码 0；stderr 仅含会话 JSON 行，无业务错误。"
+  },
+  "files": [
+    {
+      "file": "config/heroes.json",
+      "parseOk": true,
+      "bytes": 7211
+    },
+    {
+      "file": "config/monsters.json",
+      "parseOk": true,
+      "bytes": 25769
+    },
+    {
+      "file": "config/skills.json",
+      "parseOk": true,
+      "bytes": 47668
+    },
+    {
+      "file": "config/upgrades.json",
+      "parseOk": true,
+      "bytes": 4824
+    },
+    {
+      "file": "config/shop.json",
+      "parseOk": true,
+      "bytes": 13505
+    },
+    {
+      "file": "config/waves.json",
+      "parseOk": true,
+      "bytes": 4928
+    },
+    {
+      "file": "config/balance.json",
+      "parseOk": true,
+      "bytes": 3127
+    },
+    {
+      "file": "config/biomes.json",
+      "parseOk": true,
+      "bytes": 4812
+    },
+    {
+      "file": "config/geometry.json",
+      "parseOk": true,
+      "bytes": 2776
+    },
+    {
+      "file": "config/commander.json",
+      "parseOk": true,
+      "bytes": 3123
+    }
+  ],
+  "checks": [
+    {
+      "name": "基础英雄 ID 一致",
+      "ok": false,
+      "detail": " 多余: hero_assassin"
+    },
+    {
+      "name": "进阶转职 ID 一致",
+      "ok": false,
+      "detail": " 多余: adv_nightblade"
+    },
+    {
+      "name": "进阶 adv_nightblade 来源有效",
+      "ok": true,
+      "detail": "from=hero_assassin"
+    },
+    {
+      "name": "进阶 adv_paladin 来源有效",
+      "ok": true,
+      "detail": "from=hero_warrior"
+    },
+    {
+      "name": "进阶 adv_berserker 来源有效",
+      "ok": true,
+      "detail": "from=hero_warrior"
+    },
+    {
+      "name": "进阶 adv_windwalker 来源有效",
+      "ok": true,
+      "detail": "from=hero_ranger"
+    },
+    {
+      "name": "进阶 adv_starfall 来源有效",
+      "ok": true,
+      "detail": "from=hero_ranger"
+    },
+    {
+      "name": "进阶 adv_lunar_priest 来源有效",
+      "ok": true,
+      "detail": "from=hero_mage"
+    },
+    {
+      "name": "进阶 adv_abyssal_warlock 来源有效",
+      "ok": true,
+      "detail": "from=hero_mage"
+    },
+    {
+      "name": "基础 hero_assassin 链接进阶 adv_nightblade",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基础 hero_warrior 链接进阶 adv_paladin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基础 hero_warrior 链接进阶 adv_berserker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基础 hero_ranger 链接进阶 adv_windwalker",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基础 hero_ranger 链接进阶 adv_starfall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基础 hero_mage 链接进阶 adv_lunar_priest",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基础 hero_mage 链接进阶 adv_abyssal_warlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "普通怪物 ID 一致",
+      "ok": false,
+      "detail": " 多余: enemy_cinder_imp,enemy_frost_zombie,enemy_void_crawler,enemy_gargoyle,enemy_frenzy_stalker,enemy_frenzy_hound,enemy_iron_juggernaut,enemy_elite_champion"
+    },
+    {
+      "name": "Boss ID 一致",
+      "ok": false,
+      "detail": " 多余: boss_cinder_overlord,boss_bone_emperor"
+    },
+    {
+      "name": "英雄 hero_assassin 技能 skl_hero_assassin_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin 技能 skl_assassin_dash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin 技能 skl_assassin_fan 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin 技能 skl_ult_assassin_eclipse 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior 技能 skl_hero_warrior_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior 技能 skl_hero_warrior_shield_bash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior 技能 skl_hero_warrior_bulwark 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior 技能 skl_ult_warrior_sword_tempest 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger 技能 skl_hero_ranger_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger 技能 skl_hero_ranger_dodge_roll 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger 技能 skl_hero_ranger_briar_trap 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger 技能 skl_ult_ranger_star_barrage 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage 技能 skl_hero_mage_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage 技能 skl_hero_mage_echo_blast 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage 技能 skl_hero_mage_sigil 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage 技能 skl_ult_mage_arcane_nova 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_nightblade 技能 skl_hero_warrior_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_nightblade 技能 skl_assassin_dash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_nightblade 技能 skl_adv_starfall_charged_shot 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_nightblade 技能 skl_ult_night_verdict 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_paladin 技能 skl_hero_warrior_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_paladin 技能 skl_adv_paladin_oath_shield 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_paladin 技能 skl_adv_paladin_sanctuary 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_paladin 技能 skl_ult_paladin_bastion 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_berserker 技能 skl_hero_warrior_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_berserker 技能 skl_adv_berserker_rampage_charge 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_berserker 技能 skl_adv_berserker_bloodrage 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_berserker 技能 skl_ult_berserker_stampede 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_windwalker 技能 skl_hero_ranger_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_windwalker 技能 skl_adv_windwalker_wind_step 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_windwalker 技能 skl_adv_windwalker_gale_web 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_windwalker 技能 skl_ult_windwalker_gale 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_starfall 技能 skl_hero_ranger_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_starfall 技能 skl_adv_starfall_charged_shot 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_starfall 技能 skl_adv_starfall_meteor_rain 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_starfall 技能 skl_ult_starfall_comet 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_lunar_priest 技能 skl_hero_mage_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_lunar_priest 技能 skl_adv_lunar_priest_moon_slash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_lunar_priest 技能 skl_adv_lunar_priest_moonwell 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_lunar_priest 技能 skl_ult_lunar_refuge 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_abyssal_warlock 技能 skl_hero_mage_auto 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_abyssal_warlock 技能 skl_adv_abyssal_warlock_corruption_torrent 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_abyssal_warlock 技能 skl_adv_abyssal_warlock_summon_shade 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 adv_abyssal_warlock 技能 skl_ult_abyssal_rift 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_skeleton_swordsman 技能 skl_enemy_skeleton_swordsman_slash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_putrid_archer 技能 skl_enemy_putrid_archer_arrow 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_bone_shieldguard 技能 skl_enemy_bone_shieldguard_block 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_charger_brute 技能 skl_enemy_charger_brute_charge 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_burst_spore_bug 技能 skl_enemy_burst_spore_bug_burst 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_proliferate_slime 技能 skl_enemy_proliferate_slime_split 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_priest_healer 技能 skl_enemy_priest_healer_heal_aura 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_summon_weaver 技能 skl_enemy_summon_weaver_summon 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sniping_wraith 技能 skl_enemy_sniping_wraith_snipe 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_berserk_wolf 技能 skl_enemy_berserk_wolf_rage 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_molten_forgeling 技能 skl_enemy_molten_forgeling_smash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sting_jelly 技能 skl_enemy_sting_jelly_pulse 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_briar_maiden 技能 skl_enemy_briar_maiden_entangle 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_shadow_lurker 技能 skl_enemy_shadow_lurker_backstab 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_cinder_imp 技能 skl_enemy_imp_slash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frost_zombie 技能 skl_enemy_frost_claw 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_void_crawler 技能 skl_enemy_shadow_lurker_backstab 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_gargoyle 技能 skl_enemy_putrid_archer_arrow 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_stalker 技能 skl_enemy_skeleton_swordsman_slash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_hound 技能 skl_enemy_skeleton_swordsman_slash 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_iron_juggernaut 技能 skl_boss_abyssal_colossus_earthshatter 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_elite_champion 技能 skl_enemy_putrid_archer_arrow 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_guillotine_executioner 技能 skl_enemy_executioner_guillotine_strike 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_armored_shock_trooper 技能 skl_enemy_shock_trooper_ram 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer 技能 skl_enemy_geomancer_magnetic_vortex 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer 技能 skl_enemy_geomancer_lodestone_bolt 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker 技能 skl_enemy_evoker_cross_beams 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker 技能 skl_enemy_evoker_homing_plasma 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker 技能 skl_enemy_evoker_comet_cascade 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_dark_fairy 技能 skl_boss_dark_fairy_spore_volley 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_dark_fairy 技能 skl_boss_dark_fairy_light_rain 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_dark_fairy 技能 skl_boss_dark_fairy_thicket_wall 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_abyssal_colossus 技能 skl_boss_abyssal_colossus_earthshatter 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_abyssal_colossus 技能 skl_boss_abyssal_colossus_shield_wall 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_abyssal_colossus 技能 skl_boss_abyssal_colossus_reassemble 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_king_of_bones 技能 skl_boss_king_of_bones_bone_tide 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_king_of_bones 技能 skl_boss_king_of_bones_spear_wall 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_king_of_bones 技能 skl_boss_king_of_bones_oath_call 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_echo_matriarch 技能 skl_boss_echo_matriarch_mirror 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_echo_matriarch 技能 skl_boss_echo_matriarch_layer 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_echo_matriarch 技能 skl_boss_echo_matriarch_true_name 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_cinder_overlord 技能 skl_boss_abyssal_colossus_earthshatter 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_cinder_overlord 技能 skl_boss_king_of_bones_collapse 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_bone_emperor 技能 skl_boss_king_of_bones_bone_tide 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_bone_emperor 技能 skl_boss_king_of_bones_spear_wall 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss boss_bone_emperor 技能 skl_boss_king_of_bones_collapse 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "主动道具 ID 一致",
+      "ok": false,
+      "detail": " 多余: skl_hero_warrior_shield_bash,skl_hero_warrior_bulwark,skl_ult_warrior_sword_tempest,item_shotgun_crossbow,item_thunder_staff,item_frost_nova,item_flame_bottle,item_sentry_turret,item_meteor_scroll,item_holy_potion,item_blink_cape"
+    },
+    {
+      "name": "被动道具 ID 一致",
+      "ok": false,
+      "detail": " 多余: passive_multishot,passive_pierce,passive_frost_touch,passive_ember_explosion,passive_shield_regen,passive_execute"
+    },
+    {
+      "name": "属性升级 ID 一致",
+      "ok": false,
+      "detail": " 多余: passive_attack_speed,passive_cooldown"
+    },
+    {
+      "name": "营地建筑 ID 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "转职条目 ID 一致",
+      "ok": false,
+      "detail": " 多余: adv_nightblade"
+    },
+    {
+      "name": "转职 adv_nightblade 来源一致",
+      "ok": true,
+      "detail": "from=hero_assassin"
+    },
+    {
+      "name": "转职 adv_paladin 来源一致",
+      "ok": true,
+      "detail": "from=hero_warrior"
+    },
+    {
+      "name": "转职 adv_berserker 来源一致",
+      "ok": true,
+      "detail": "from=hero_warrior"
+    },
+    {
+      "name": "转职 adv_windwalker 来源一致",
+      "ok": true,
+      "detail": "from=hero_ranger"
+    },
+    {
+      "name": "转职 adv_starfall 来源一致",
+      "ok": true,
+      "detail": "from=hero_ranger"
+    },
+    {
+      "name": "转职 adv_lunar_priest 来源一致",
+      "ok": true,
+      "detail": "from=hero_mage"
+    },
+    {
+      "name": "转职 adv_abyssal_warlock 来源一致",
+      "ok": true,
+      "detail": "from=hero_mage"
+    },
+    {
+      "name": "升级池条目 ID 一致",
+      "ok": false,
+      "detail": " 多余: passive_multishot,passive_pierce,passive_attack_speed,passive_cooldown,passive_frost_touch,passive_ember_explosion,passive_shield_regen,passive_execute"
+    },
+    {
+      "name": "生态区域 ID 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_drowned_necropolis 出场怪 enemy_skeleton_swordsman 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_drowned_necropolis 出场怪 enemy_putrid_archer 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_drowned_necropolis 出场怪 enemy_bone_shieldguard 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_drowned_necropolis 出场怪 enemy_proliferate_slime 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_drowned_necropolis 关联 Boss boss_king_of_bones 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_briar_wilds 出场怪 enemy_berserk_wolf 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_briar_wilds 出场怪 enemy_charger_brute 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_briar_wilds 出场怪 enemy_burst_spore_bug 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_briar_wilds 出场怪 enemy_priest_healer 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_briar_wilds 出场怪 enemy_briar_maiden 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_briar_wilds 关联 Boss boss_dark_fairy 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_bone_forge 出场怪 enemy_bone_shieldguard 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_bone_forge 出场怪 enemy_molten_forgeling 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_bone_forge 关联 Boss boss_abyssal_colossus 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_echo_corridor 出场怪 enemy_proliferate_slime 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_echo_corridor 出场怪 enemy_summon_weaver 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_echo_corridor 出场怪 enemy_sniping_wraith 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_echo_corridor 出场怪 enemy_shadow_lurker 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_echo_corridor 关联 Boss boss_echo_matriarch 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_tidal_caverns 出场怪 enemy_sting_jelly 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_tidal_caverns 出场怪 enemy_burst_spore_bug 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_tidal_caverns 出场怪 enemy_charger_brute 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_spire_ruins 出场怪 enemy_sniping_wraith 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_spire_ruins 出场怪 enemy_shadow_lurker 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_spire_ruins 关联 Boss boss_king_of_bones 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "区域 biome_spire_ruins 关联 Boss boss_echo_matriarch 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "波次区域权重 biome_drowned_necropolis 已知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_skeleton_swordsman 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_putrid_archer 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_bone_shieldguard 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_proliferate_slime 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "波次区域权重 biome_briar_wilds 已知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_berserk_wolf 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_charger_brute 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_burst_spore_bug 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_priest_healer 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_briar_maiden 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "波次区域权重 biome_bone_forge 已知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_bone_shieldguard 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_molten_forgeling 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_skeleton_swordsman 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "波次区域权重 biome_echo_corridor 已知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_proliferate_slime 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_summon_weaver 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_sniping_wraith 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_shadow_lurker 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "波次区域权重 biome_tidal_caverns 已知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_sting_jelly 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_burst_spore_bug 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_charger_brute 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_sniping_wraith 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "波次区域权重 biome_spire_ruins 已知",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_sniping_wraith 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_shadow_lurker 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "权重怪 enemy_bone_shieldguard 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_king_of_bones 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_dark_fairy 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_abyssal_colossus 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_king_of_bones 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_dark_fairy 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_abyssal_colossus 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_king_of_bones 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_dark_fairy 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_abyssal_colossus 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_echo_matriarch 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_echo_matriarch 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_king_of_bones 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_dark_fairy 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Boss 出场池 boss_abyssal_colossus 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_thicket_wall 召唤物 enemy_berserk_wolf 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_shield_wall 召唤物 enemy_bone_shieldguard 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_bone_tide 召唤物 enemy_skeleton_swordsman 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_bone_tide 召唤物 enemy_putrid_archer 存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "指挥官能力 ID 一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 archetype",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 base",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 perLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 autoSkill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 activeSkills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_assassin 必填 advanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.maxHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.atkSpeed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.range 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.critChance 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin base.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_assassin 暴击率 0..1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 archetype",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 base",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 perLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 autoSkill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 activeSkills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_warrior 必填 advanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.maxHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.atkSpeed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.range 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.critChance 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior base.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_warrior 暴击率 0..1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 archetype",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 base",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 perLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 autoSkill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 activeSkills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_ranger 必填 advanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.maxHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.atkSpeed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.range 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.critChance 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger base.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_ranger 暴击率 0..1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 archetype",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 base",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 perLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 autoSkill",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 activeSkills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "hero_mage 必填 advanced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.maxHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.atkSpeed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.range 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.critChance 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage base.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英雄 hero_mage 暴击率 0..1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_skeleton_swordsman 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_skeleton_swordsman stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_skeleton_swordsman stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_skeleton_swordsman stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_skeleton_swordsman stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_skeleton_swordsman stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_putrid_archer 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_putrid_archer stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_putrid_archer stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_putrid_archer stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_putrid_archer stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_putrid_archer stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_bone_shieldguard 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_bone_shieldguard stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_bone_shieldguard stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_bone_shieldguard stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_bone_shieldguard stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_bone_shieldguard stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_charger_brute 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_charger_brute stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_charger_brute stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_charger_brute stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_charger_brute stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_charger_brute stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_burst_spore_bug 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_burst_spore_bug stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_burst_spore_bug stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_burst_spore_bug stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_burst_spore_bug stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_burst_spore_bug stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_proliferate_slime 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_proliferate_slime stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_proliferate_slime stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_proliferate_slime stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_proliferate_slime stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_proliferate_slime stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_priest_healer 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_priest_healer stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_priest_healer stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_priest_healer stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_priest_healer stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_priest_healer stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_summon_weaver 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_summon_weaver stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_summon_weaver stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_summon_weaver stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_summon_weaver stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_summon_weaver stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sniping_wraith 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sniping_wraith stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sniping_wraith stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sniping_wraith stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sniping_wraith stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sniping_wraith stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_berserk_wolf 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_berserk_wolf stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_berserk_wolf stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_berserk_wolf stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_berserk_wolf stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_berserk_wolf stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_molten_forgeling 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_molten_forgeling stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_molten_forgeling stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_molten_forgeling stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_molten_forgeling stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_molten_forgeling stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_sting_jelly 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sting_jelly stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sting_jelly stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sting_jelly stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sting_jelly stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_sting_jelly stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_briar_maiden 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_briar_maiden stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_briar_maiden stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_briar_maiden stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_briar_maiden stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_briar_maiden stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_shadow_lurker 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_shadow_lurker stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_shadow_lurker stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_shadow_lurker stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_shadow_lurker stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_shadow_lurker stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_cinder_imp 必填 commander",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_cinder_imp stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_cinder_imp stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_cinder_imp stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_cinder_imp stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_cinder_imp stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frost_zombie 必填 commander",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frost_zombie stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frost_zombie stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frost_zombie stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frost_zombie stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frost_zombie stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_void_crawler 必填 commander",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_void_crawler stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_void_crawler stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_void_crawler stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_void_crawler stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_void_crawler stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_gargoyle 必填 commander",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_gargoyle stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_gargoyle stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_gargoyle stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_gargoyle stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_gargoyle stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_stalker 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_stalker stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_stalker stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_stalker stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_stalker stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_stalker stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_frenzy_hound 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_hound stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_hound stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_hound stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_hound stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_frenzy_hound stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_iron_juggernaut 必填 commander",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_iron_juggernaut stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_iron_juggernaut stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_iron_juggernaut stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_iron_juggernaut stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_iron_juggernaut stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_elite_champion 必填 commander",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_elite_champion stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_elite_champion stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_elite_champion stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_elite_champion stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_elite_champion stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_guillotine_executioner 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_guillotine_executioner stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_guillotine_executioner stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_guillotine_executioner stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_guillotine_executioner stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_guillotine_executioner stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_armored_shock_trooper 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_armored_shock_trooper stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_armored_shock_trooper stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_armored_shock_trooper stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_armored_shock_trooper stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_armored_shock_trooper stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_magnetic_geomancer 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_magnetic_geomancer stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 aiType",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 skills",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "enemy_archmage_evoker 必填 commander",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker stats.baseHp 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker stats.atk 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker stats.speed 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker stats.armor 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "怪物 enemy_archmage_evoker stats.radius 数值合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_dark_fairy 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_dark_fairy 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_dark_fairy 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_dark_fairy 必填 phases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_dark_fairy 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_abyssal_colossus 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_abyssal_colossus 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_abyssal_colossus 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_abyssal_colossus 必填 phases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_abyssal_colossus 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_king_of_bones 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_king_of_bones 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_king_of_bones 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_king_of_bones 必填 phases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_king_of_bones 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_echo_matriarch 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_echo_matriarch 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_echo_matriarch 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_echo_matriarch 必填 phases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_echo_matriarch 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_cinder_overlord 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_cinder_overlord 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_cinder_overlord 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_cinder_overlord 必填 phases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_cinder_overlord 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_bone_emperor 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_bone_emperor 必填 name_zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_bone_emperor 必填 stats",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_bone_emperor 必填 phases",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "boss_bone_emperor 必填 drops",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_dash 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_assassin_dash 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_assassin_dash 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_assassin_fan 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_assassin_fan 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_assassin_fan 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_assassin_eclipse 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_assassin_eclipse 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_assassin_eclipse 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_assassin_auto 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_assassin_auto 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_assassin_auto 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_auto 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_warrior_auto 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_warrior_auto 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_warrior_shield_bash 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_warrior_shield_bash 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_warrior_bulwark 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_warrior_bulwark 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_auto 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_ranger_auto 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_ranger_auto 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_dodge_roll 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_ranger_dodge_roll 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_ranger_dodge_roll 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_ranger_briar_trap 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_ranger_briar_trap 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_ranger_briar_trap 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_auto 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_mage_auto 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_mage_auto 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_echo_blast 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_mage_echo_blast 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_mage_echo_blast 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_mage_sigil 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_mage_sigil 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_hero_mage_sigil 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_warrior_sword_tempest 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_warrior_sword_tempest 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_ranger_star_barrage 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_ranger_star_barrage 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_ranger_star_barrage 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_mage_arcane_nova 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_mage_arcane_nova 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_mage_arcane_nova 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_paladin_bastion 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_paladin_bastion 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_paladin_bastion 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_berserker_stampede 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_berserker_stampede 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_berserker_stampede 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_windwalker_gale 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_windwalker_gale 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_windwalker_gale 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_starfall_comet 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_starfall_comet 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_starfall_comet 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_lunar_refuge 必填 damage",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_lunar_refuge 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_lunar_refuge 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_abyssal_rift 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_abyssal_rift 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_abyssal_rift 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 windupSec",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_night_verdict 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_night_verdict 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_ult_night_verdict 前摇 ≥0",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_oath_shield 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_paladin_oath_shield 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_paladin_oath_shield 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_paladin_sanctuary 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_paladin_sanctuary 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_paladin_sanctuary 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_rampage_charge 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_berserker_rampage_charge 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_berserker_rampage_charge 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_berserker_bloodrage 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_berserker_bloodrage 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_berserker_bloodrage 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_wind_step 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_windwalker_wind_step 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_windwalker_wind_step 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_windwalker_gale_web 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_windwalker_gale_web 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_windwalker_gale_web 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_charged_shot 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_starfall_charged_shot 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_starfall_charged_shot 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_starfall_meteor_rain 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_starfall_meteor_rain 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_starfall_meteor_rain 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moon_slash 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_lunar_priest_moon_slash 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_lunar_priest_moon_slash 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_lunar_priest_moonwell 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_lunar_priest_moonwell 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_lunar_priest_moonwell 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_corruption_torrent 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_abyssal_warlock_corruption_torrent 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_abyssal_warlock_corruption_torrent 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_adv_abyssal_warlock_summon_shade 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_abyssal_warlock_summon_shade 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_adv_abyssal_warlock_summon_shade 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_imp_slash 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_imp_slash 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_imp_slash 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_frost_claw 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_frost_claw 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_frost_claw 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_mire_bite 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_mire_bite 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_mire_bite 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_mage_hex 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_bone_mage_hex 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_bone_mage_hex 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_skeleton_swordsman_slash 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_skeleton_swordsman_slash 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_skeleton_swordsman_slash 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_putrid_archer_arrow 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_putrid_archer_arrow 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_putrid_archer_arrow 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_bone_shieldguard_block 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_bone_shieldguard_block 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_bone_shieldguard_block 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_charger_brute_charge 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_charger_brute_charge 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_charger_brute_charge 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_burst_spore_bug_burst 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_burst_spore_bug_burst 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_burst_spore_bug_burst 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_proliferate_slime_split 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_proliferate_slime_split 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_proliferate_slime_split 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_priest_healer_heal_aura 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_priest_healer_heal_aura 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_priest_healer_heal_aura 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_summon_weaver_summon 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_summon_weaver_summon 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_summon_weaver_summon 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sniping_wraith_snipe 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_sniping_wraith_snipe 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_sniping_wraith_snipe 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_berserk_wolf_rage 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_berserk_wolf_rage 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_berserk_wolf_rage 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_molten_forgeling_smash 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_molten_forgeling_smash 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_molten_forgeling_smash 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_sting_jelly_pulse 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_sting_jelly_pulse 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_sting_jelly_pulse 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_briar_maiden_entangle 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_briar_maiden_entangle 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_briar_maiden_entangle 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shadow_lurker_backstab 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_shadow_lurker_backstab 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_shadow_lurker_backstab 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_executioner_guillotine_strike 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_executioner_guillotine_strike 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_executioner_guillotine_strike 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_shock_trooper_ram 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_shock_trooper_ram 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_shock_trooper_ram 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_magnetic_vortex 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_geomancer_magnetic_vortex 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_geomancer_magnetic_vortex 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_geomancer_lodestone_bolt 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_geomancer_lodestone_bolt 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_geomancer_lodestone_bolt 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_cross_beams 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_evoker_cross_beams 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_evoker_cross_beams 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_homing_plasma 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_evoker_homing_plasma 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_evoker_homing_plasma 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_enemy_evoker_comet_cascade 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_evoker_comet_cascade 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_enemy_evoker_comet_cascade 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_collapse 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_collapse 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_collapse 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_sweep 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_sweep 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_sweep 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_spore_volley 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_spore_volley 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_spore_volley 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_light_rain 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_light_rain 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_light_rain 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_dark_fairy_thicket_wall 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_thicket_wall 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_dark_fairy_thicket_wall 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_earthshatter 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_earthshatter 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_earthshatter 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_shield_wall 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_shield_wall 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_shield_wall 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_abyssal_colossus_reassemble 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_reassemble 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_abyssal_colossus_reassemble 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_bone_tide 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_bone_tide 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_bone_tide 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_spear_wall 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_spear_wall 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_spear_wall 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_king_of_bones_oath_call 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_oath_call 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_king_of_bones_oath_call 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_mirror 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_echo_matriarch_mirror 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_echo_matriarch_mirror 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_layer 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_echo_matriarch_layer 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_echo_matriarch_layer 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_boss_echo_matriarch_true_name 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_echo_matriarch_true_name 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_boss_echo_matriarch_true_name 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_boomerang 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_boomerang 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_boomerang 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_mine 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_mine 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_mine 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_heal_totem 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_heal_totem 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_heal_totem 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_hourglass 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_hourglass 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_hourglass 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_shotgun_crossbow 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_shotgun_crossbow 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_shotgun_crossbow 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_thunder_staff 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_thunder_staff 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_thunder_staff 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_frost_nova 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_frost_nova 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_frost_nova 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_flame_bottle 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_flame_bottle 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_flame_bottle 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_sentry_turret 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_sentry_turret 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_sentry_turret 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_meteor_scroll 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_meteor_scroll 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_meteor_scroll 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_holy_potion 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_holy_potion 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_holy_potion 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 ownerId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 category",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 cooldownSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 windupSec",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 range",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_item_blink_cape 必填 damage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_blink_cape 冷却 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "技能 skl_item_blink_cape 前摇 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_attack 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_attack 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_attack 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_attack 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_attack 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_attack 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_attack 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_vigor 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_vigor 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_vigor 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_vigor 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_vigor 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_vigor 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_vigor 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_fleet_boots 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_fleet_boots 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_fleet_boots 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_fleet_boots 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_fleet_boots 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_fleet_boots 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_fleet_boots 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_ember_siphon 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_ember_siphon 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_ember_siphon 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_ember_siphon 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_ember_siphon 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_ember_siphon 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_ember_siphon 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_coin_magnet 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_coin_magnet 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_coin_magnet 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_coin_magnet 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "upgrade_coin_magnet 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_coin_magnet 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 upgrade_coin_magnet 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_lifesteal 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_lifesteal 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_crit 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_crit 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_bounce 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_bounce 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_chain_lightning 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_chain_lightning 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_thorns 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_thorns 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_multishot 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_multishot 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_pierce 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_pierce 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_attack_speed 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_attack_speed 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_attack_speed 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_attack_speed 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_attack_speed 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_attack_speed 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_attack_speed 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_cooldown 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_cooldown 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_cooldown 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_cooldown 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_cooldown 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_cooldown 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_cooldown 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_frost_touch 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_frost_touch 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_ember_explosion 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_ember_explosion 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_shield_regen 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_shield_regen 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 rarity",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 weight",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 maxStack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 modifier",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_execute 权重 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "升级 passive_execute 叠加上限 ≥1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_shield_bash 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_hero_warrior_bulwark 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "skl_ult_warrior_sword_tempest 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_boomerang 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_boomerang 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_boomerang 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_boomerang 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_mine 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_mine 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_mine 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_mine 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_heal_totem 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_heal_totem 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_heal_totem 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_heal_totem 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_hourglass 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_hourglass 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_hourglass 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_hourglass 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_shotgun_crossbow 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_shotgun_crossbow 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_shotgun_crossbow 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_shotgun_crossbow 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_thunder_staff 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_thunder_staff 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_thunder_staff 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_thunder_staff 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_frost_nova 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_frost_nova 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_frost_nova 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_frost_nova 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_flame_bottle 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_flame_bottle 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_flame_bottle 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_flame_bottle 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_sentry_turret 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_sentry_turret 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_sentry_turret 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_sentry_turret 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_meteor_scroll 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_meteor_scroll 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_meteor_scroll 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_meteor_scroll 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_holy_potion 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_holy_potion 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_holy_potion 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_holy_potion 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_blink_cape 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_blink_cape 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_blink_cape 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "item_blink_cape 必填 skillId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_lifesteal 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_crit 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_bounce 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_chain_lightning 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_thorns 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_multishot 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_pierce 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_frost_touch 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_ember_explosion 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_shield_regen 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 price",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 unlock",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "passive_execute 必填 upgradeId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_smithy 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_smithy 必填 levelPrices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_smithy 必填 maxLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_apothecary 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_apothecary 必填 levelPrices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_apothecary 必填 maxLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_watchtower 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_watchtower 必填 levelPrices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_watchtower 必填 maxLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_ember_vault 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_ember_vault 必填 levelPrices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_ember_vault 必填 maxLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_oathstone 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_oathstone 必填 levelPrices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_oathstone 必填 maxLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_hearthfire 必填 entryId",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_hearthfire 必填 levelPrices",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "building_hearthfire 必填 maxLevel",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance 等级上限 >0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance 指挥官初始金币 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance 伤害返金 0..1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance 击杀赏金 ≥0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance targetWave=10",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance 同屏硬顶 300",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "name": "geometry 路线数 = 3",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "geometry 世界尺寸合法",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "balance-notes.md 存在",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 1637,
+    "passed": 1600,
+    "failed": 37
+  },
+  "counts": {
+    "heroBase": 4,
+    "heroAdvanced": 7,
+    "monsterNormal": 26,
+    "bosses": 6,
+    "skills": 86,
+    "upgradesPool": 18,
+    "shopActive": 15,
+    "shopPassive": 11,
+    "shopAttribute": 7,
+    "shopBuildings": 6,
+    "shopClassChanges": 7,
+    "biomes": 6,
+    "commanderAbilities": 6
+  }
+}

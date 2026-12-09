@@ -1,0 +1,21 @@
+{
+  "name": "@echoes/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Authoritative Colyseus 0.16 server for Echoes of the Deep. Network/sync base only.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "npm run build && node dist/index.js",
+    "start": "node dist/index.js",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@colyseus/core": "0.16.26",
+    "@colyseus/schema": "3.0.76",
+    "@colyseus/ws-transport": "0.16.5",
+    "colyseus": "0.16.5",
+    "@echoes/shared": "*"
+  }
+}

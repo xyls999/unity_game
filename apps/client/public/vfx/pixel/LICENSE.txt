@@ -1,0 +1,5 @@
+These pixel VFX frames are sliced from "Particle FX 1.2 Free" by Raphael Hatencia (@RaphaelHatencia) / RagnaPixel Studio.
+Distributed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Original source pack archived at: assets/vfx/ragnapixel_particle_fx/
+Sliced via: scripts/slice-open-vfx.py

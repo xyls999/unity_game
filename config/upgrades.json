@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "rollRule": "升级触发时从池内不放回加权抽 3 个；已达叠加上限的条目先剔除；随机源为房间级 LCG（见 balance.json.rng），同种子可复现。",
+    "stackRule": "百分比同类加法相加后一次性乘；固定值直接累加；不同字段乘区各自独立计算。",
+    "rarityWeights": { "common": 100, "rare": 40 }
+  },
+  "pool": [
+    {
+      "id": "upgrade_attack",
+      "name_zh": "力量锻铸",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "atkPercent", "perStack": 0.12, "formula": "finalAtk = baseAtk * (1 + 0.12*stacks) + flatAdds" }
+    },
+    {
+      "id": "upgrade_vigor",
+      "name_zh": "体魄淬炼",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "maxHpPercent", "perStack": 0.12, "healDeltaOnPickup": true }
+    },
+    {
+      "id": "upgrade_armor",
+      "name_zh": "重装坚甲",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "armor", "perStack": 2 }
+    },
+    {
+      "id": "upgrade_fleet_boots",
+      "name_zh": "迅影靴",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "speedPercent", "perStack": 0.08, "clampTo": "heroes.caps.speed" }
+    },
+    {
+      "id": "upgrade_crit_chance",
+      "name_zh": "致命准星",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "critChanceAdd", "perStack": 0.025, "cap": 0.75 }
+    },
+    {
+      "id": "upgrade_crit_damage",
+      "name_zh": "暴伤裂解",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "critDamageAdd", "perStack": 0.10 }
+    },
+    {
+      "id": "upgrade_lifesteal",
+      "name_zh": "猩红汲取",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "lifesteal", "perStack": 0.015 }
+    },
+    {
+      "id": "upgrade_hp_regen",
+      "name_zh": "生命涌动",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "hpRegen", "perStack": 4 }
+    },
+    {
+      "id": "upgrade_cooldown",
+      "name_zh": "秘法急速",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 30,
+      "modifier": { "field": "cooldownReduction", "perStack": 0.02 }
+    },
+    {
+      "id": "upgrade_ember_siphon",
+      "name_zh": "余辉汲取",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 5,
+      "modifier": { "field": "expGainPercent", "perStack": 0.15 }
+    },
+    {
+      "id": "upgrade_coin_magnet",
+      "name_zh": "金币磁石",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 100,
+      "maxStack": 5,
+      "modifier": { "field": "goldGainPercent", "perStack": 0.12, "pickupRadiusAddPx": 40 }
+    },
+    {
+      "id": "passive_lifesteal",
+      "name_zh": "血噬项链",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 40,
+      "maxStack": 3,
+      "modifier": { "field": "lifesteal", "perStack": 0.06, "basis": "finalDamageDealt" }
+    },
+    {
+      "id": "passive_crit",
+      "name_zh": "鹰眼燧石",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 40,
+      "maxStack": 4,
+      "modifier": { "field": "critChanceAdd", "perStack": 0.07, "cap": 0.33 }
+    },
+    {
+      "id": "passive_bounce",
+      "name_zh": "弹射木符",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 40,
+      "maxStack": 2,
+      "modifier": { "field": "projectileBounce", "perStack": 1, "damageFalloffPerBounce": 0.65 }
+    },
+    {
+      "id": "passive_chain_lightning",
+      "name_zh": "缠雷线束",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 40,
+      "maxStack": 3,
+      "modifier": { "field": "chainLightning", "perStack": { "chance": 0.15, "targets": 1, "damageCoef": 0.60, "searchRadius": 250 }, "base": { "chance": 0.25, "targets": 2 } }
+    },
+    {
+      "id": "passive_thorns",
+      "name_zh": "荆棘甲胄",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 40,
+      "maxStack": 3,
+      "modifier": { "field": "thorns", "perStack": { "flat": 8, "ratioTaken": 0.15 }, "aoeRadius": 90 }
+    },
+    {
+      "id": "passive_multishot",
+      "name_zh": "散射增幅",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 45,
+      "maxStack": 2,
+      "modifier": { "field": "multishot", "perStack": 1 }
+    },
+    {
+      "id": "passive_pierce",
+      "name_zh": "精准穿刺",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 50,
+      "maxStack": 3,
+      "modifier": { "field": "pierceAdd", "perStack": 1 }
+    },
+    {
+      "id": "passive_attack_speed",
+      "name_zh": "狂热节拍",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 90,
+      "maxStack": 6,
+      "modifier": { "field": "atkSpeedPercent", "perStack": 0.15 }
+    },
+    {
+      "id": "passive_cooldown",
+      "name_zh": "秘法冷却",
+      "category": "attribute",
+      "rarity": "common",
+      "weight": 75,
+      "maxStack": 4,
+      "modifier": { "field": "cooldownReduction", "perStack": 0.12 }
+    },
+    {
+      "id": "passive_frost_touch",
+      "name_zh": "凛冬核心",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 45,
+      "maxStack": 3,
+      "modifier": { "field": "frostSlow", "perStack": 0.18 }
+    },
+    {
+      "id": "passive_ember_explosion",
+      "name_zh": "余辉爆破",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 45,
+      "maxStack": 3,
+      "modifier": { "field": "killExplode", "perStack": 0.45 }
+    },
+    {
+      "id": "passive_shield_regen",
+      "name_zh": "圣盾充能",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 45,
+      "maxStack": 3,
+      "modifier": { "field": "waveShield", "perStack": 25 }
+    },
+    {
+      "id": "passive_execute",
+      "name_zh": "破甲处决",
+      "category": "passive",
+      "rarity": "rare",
+      "weight": 45,
+      "maxStack": 3,
+      "modifier": { "field": "executeBonus", "perStack": 0.25 }
+    }
+  ]
+}

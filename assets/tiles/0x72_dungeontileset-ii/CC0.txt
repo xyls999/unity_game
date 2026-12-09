@@ -1,0 +1,27 @@
+CC0 1.0 Universal — Public Domain Dedication
+==============================================
+
+Pack:    0x72 DungeonTileset II v1.7
+Author:  0x72 (Robert)
+Source:  https://0x72.itch.io/dungeontileset-ii
+License: Creative Commons Zero v1.0 Universal (CC0 1.0)
+         https://creativecommons.org/publicdomain/zero/1.0/
+
+Summary (human-readable, deed governs):
+- The author has waived all copyright and related rights to the extent
+  possible under law.
+- Free for commercial and non-commercial use; modification and
+  redistribution permitted; credit is not required but appreciated.
+
+Archiving note: the itch.io download button issues a session-gated signed
+link. The shipped copy under `assets/tiles/0x72_dungeontileset-ii/` and
+`assets/sprites/0x72_dungeontileset-ii/` was archived from a public GitHub
+mirror of the original v1.7 release; file names, README and tile list
+(`tile_list_v1.7`) match the official release. Official source URL above is
+recorded for provenance.
+
+Contents shipped:
+- Tiles: atlas_floor-16x16.png, atlas_walls_low-16x16.png,
+  atlas_walls_high-16x32.png, README.txt, tile_list_v1.7
+- Sprites: master sheet `0x72_DungeonTilesetII_v1.7.png`, 370 split frames
+  under `frames/`

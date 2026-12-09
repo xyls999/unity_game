@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "units": { "distance": "pixel", "angle": "degree", "time": "second" },
+    "coordinateSystem": "2D 俯视，原点左上，x 向右，y 向下；服务器权威位置 float32。"
+  },
+  "world": {
+    "width": 2560,
+    "height": 1600,
+    "wallThickness": 40,
+    "boundingBox": { "xMin": 40, "yMin": 40, "xMax": 2520, "yMax": 1560 },
+    "note": "环形 40px 不可通行带；实体位置 clamp 到 boundingBox 内。"
+  },
+  "obstacles": {
+    "shape": "circle",
+    "countRange": [8, 14],
+    "radiusRange": [30, 80],
+    "minSpacingPx": 160,
+    "minDistanceToSpawnPx": 300,
+    "placement": "按种子在合法可通行区布点；与边界墙不重叠。",
+    "blocksProjectiles": true
+  },
+  "entityRadii": {
+    "hero": 16,
+    "normalMonster": { "default": 12, "range": [10, 14] },
+    "largeMonster": { "ids": ["enemy_bone_shieldguard", "enemy_charger_brute", "enemy_molten_forgeling"], "radiusRange": [16, 18] },
+    "boss": { "default": 48, "range": [40, 56] },
+    "drop": 8
+  },
+  "hitTests": {
+    "meleeSector": {
+      "formula": "dist(a,b) <= range + rA + rB 且 朝向角差 <= halfArc",
+      "angleConvention": "角差取 [0,180] 度"
+    },
+    "rangedProjectile": {
+      "formula": "线性飞行；命中 = dist(弹, 目标) <= rTarget + 4；出界或存活超 lifeSec 销毁；被圆形障碍遮挡即销毁",
+      "hitRadiusNote": "弹道命中半径见 skills.json projectile.hitRadius"
+    },
+    "aoeCircle": { "formula": "dist(center, target) <= radius + rTarget" },
+    "chargeSegment": { "formula": "目标到线段最短距离 <= width/2 + rTarget；线段由起点 + 方向 + 长度定义" },
+    "telegraph": {
+      "rule": "纯视觉 + 服务器同时刻结算：预警显示 telegraphSec 秒后在同一几何区域结算伤害；预警体不阻挡移动。",
+      "source": "skills.json telegraphSec 字段"
+    }
+  },
+  "lanes": [
+    { "id": 0, "yRange": [120, 280], "direction": "向左侧营地推进" },
+    { "id": 1, "yRange": [680, 920], "direction": "向左侧营地推进" },
+    { "id": 2, "yRange": [1320, 1480], "direction": "向左侧营地推进" }
+  ],
+  "spawnZones": {
+    "enemyDeploy": {
+      "description": "右侧三个 400×240 矩形，与各 lane 相交；指挥官布阵仅可放在此区。",
+      "rects": [
+        { "lane": 0, "xRange": [2120, 2520], "yRange": [120, 280] },
+        { "lane": 1, "xRange": [2120, 2520], "yRange": [680, 920] },
+        { "lane": 2, "xRange": [2120, 2520], "yRange": [1320, 1480] }
+      ]
+    },
+    "heroStart": { "xRange": [200, 600], "yRange": [640, 960] },
+    "campfire": { "x": 400, "y": 800, "note": "营地篝火位置；火光范围为回声不可踏入界线。" }
+  },
+  "antiStuck": {
+    "separation": {
+      "rule": "每 tick：两实体 dist < rA+rB 时各推开 overlap/2；单实体 0.5s 内最多解 4 对；贴墙 clamp。"
+    },
+    "unstuck": {
+      "rule": "实体 2s 内位移 < 8px 且存在目标 → 触发脱困 1s：同队碰撞半径按 ×0.2 计（可穿过队友），并沿障碍切向滑动。"
+    },
+    "spawnSafety": "出生点与障碍、墙保持 ≥ 半径+8px 间距；重叠出生在合法区内按分离规则散开。"
+  },
+  "navigation": {
+    "type": "circle-obstacle avoidance + lane steering",
+    "note": "MVP 不使用网格寻路；怪物沿 lane 推进，索敌半径 700px 内最近英雄，遇障碍切向滑动；具体 AI 状态见 monsters.json。"
+  }
+}

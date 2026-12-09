@@ -1,0 +1,16 @@
+{
+  "name": "@echoes/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Shared schema, contract constants, message names and enums for server and client.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@colyseus/schema": "3.0.76"
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>沉渊回响 · Echoes of the Deep</title>
+    <style>
+      @font-face {
+        font-family: "EchoesSans";
+        src: url("/assets/fonts/NotoSansSC-VF.ttf") format("truetype");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "EchoesSerif";
+        src: url("/assets/fonts/NotoSerifSC-VF.ttf") format("truetype");
+        font-weight: 200 900;
+        font-display: swap;
+      }
+      * {
+        box-sizing: border-box;
+        user-select: none;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #12161d;
+        color: #9db4bf;
+        font-family: "EchoesSans", "Noto Sans SC", sans-serif;
+        overflow: hidden;
+      }
+      #stage-wrap {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(circle at 50% 42%, #1d2530 0%, #12161d 72%);
+      }
+      #game-container {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        max-width: 100vw;
+        max-height: 100vh;
+        aspect-ratio: 16 / 9;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72), 0 0 0 1px #3c4a56;
+        background: #12161d;
+        overflow: hidden;
+      }
+      #game-container canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #ui-root {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        font-family: "EchoesSans", "Noto Sans SC", sans-serif;
+      }
+      .interactive {
+        pointer-events: auto;
+      }
+      input,
+      textarea {
+        user-select: text;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #3c4a56;
+        border-radius: 3px;
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 12px rgba(232, 131, 58, 0.35);
+        }
+        50% {
+          box-shadow: 0 0 22px rgba(246, 179, 86, 0.75);
+        }
+      }
+      @keyframes slideBanner {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, -14px) scale(0.95);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage-wrap">
+      <div id="game-container">
+        <div id="ui-root"></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

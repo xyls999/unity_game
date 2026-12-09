@@ -1,0 +1,591 @@
+{
+  "meta": {
+    "title": "Echoes of the Deep - Content Index",
+    "project": "echoes_of_the_deep",
+    "version": "1.0.0",
+    "lastUpdated": "2026-12-08",
+    "note": "所有 id 为下游配置稳定主键；name_zh 为显示名；function 为一句话功能/幻想；narrative_hook 为剧情钩子。区域关联字段 linked_biomes 引用 biome id。"
+  },
+  "game": {
+    "id": "echoes_of_the_deep",
+    "name_zh": "沉渊回响",
+    "name_en": "Echoes of the Deep",
+    "tagline": "你与战友深入被轮回反复吞噬的无终裂谷，在无限波次里转职、筑营、改写因果；第三人可化身深渊代理，指挥回声大军猎杀你们。",
+    "genre": "2D 俯视角动作 Roguelike",
+    "modes": [
+      { "id": "solo", "name_zh": "单人经典", "fantasy": "一名残响独自穿轮回，试炼自我抉择" },
+      { "id": "duo", "name_zh": "双人并肩", "fantasy": "两名残响互为后背，记忆与经验共享" },
+      { "id": "commander", "name_zh": "三人对抗", "fantasy": "两名英雄残响对战一名深渊代理（RTS 指挥回声）" }
+    ],
+    "tone": "暗黑奇幻，保留希望与选择；循环可被余辉改写，但不保证必胜",
+    "coreLoop": "苏醒出发 -> 波次战斗 -> 休息营地（商店/建筑/转职）-> 阵亡则记忆回沉沉积层，余辉入档"
+  },
+  "heroes": {
+    "base": [
+      {
+        "id": "hero_warrior",
+        "name_zh": "剑卫",
+        "name_en": "Bladewarden",
+        "fantasy": "近战高生命，正面承伤与盾击",
+        "archetype": "tank-melee",
+        "narrative_hook": "前生为护民断后而死，醒来只记得盾牌磕墙的声音；弧光起点是复仇与自保，回避谈论保护他人",
+        "advanced": ["adv_paladin", "adv_berserker"]
+      },
+      {
+        "id": "hero_ranger",
+        "name_zh": "游猎",
+        "name_en": "Wildstrider",
+        "fantasy": "远程高机动，游走输出与陷阱",
+        "archetype": "ranged-mobile",
+        "narrative_hook": "旧林守望者，坠渊之夜与小队失散；习惯独来独往、预留退路，篝火旁替人添柴却不坐进圈子",
+        "advanced": ["adv_windwalker", "adv_starfall"]
+      },
+      {
+        "id": "hero_mage",
+        "name_zh": "符法师",
+        "name_en": "Runeweaver",
+        "fantasy": "范围法术控场爆发，身板脆弱",
+        "archetype": "aoe-caster",
+        "narrative_hook": "研究沉渊铭文被卷入裂谷；把回声当研究对象，对精英怪会停顿观察，爱读回声残页",
+        "advanced": ["adv_lunar_priest", "adv_abyssal_warlock"]
+      }
+    ],
+    "advanced": [
+      {
+        "id": "adv_paladin",
+        "name_zh": "圣誓骑士",
+        "name_en": "Oathwarden Paladin",
+        "from": "hero_warrior",
+        "fantasy": "圣光护盾与援护祝福，团队承伤减伤",
+        "alignment": "余辉/光明",
+        "narrative_hook": "重立守护之誓，从前生没能护住的人出发选择这一次不退；关联誓约碑",
+        "linked_biomes": ["biome_drowned_necropolis"]
+      },
+      {
+        "id": "adv_berserker",
+        "name_zh": "荒血战狂",
+        "name_en": "War-Blood Berserker",
+        "from": "hero_warrior",
+        "fantasy": "低血增伤、狂暴冲刺、流血反伤，风险收益近战",
+        "alignment": "侵蚀边缘",
+        "narrative_hook": "接纳沉渊战意以伤换伤，在失控边缘守住自我；转职后出现深渊纹路，营地对话变少",
+        "linked_biomes": ["biome_bone_forge"]
+      },
+      {
+        "id": "adv_windwalker",
+        "name_zh": "风行者",
+        "name_en": "Windstrider",
+        "from": "hero_ranger",
+        "fantasy": "高频位移、陷阱网、回身射击与风筝拉扯",
+        "alignment": "余辉/协作",
+        "narrative_hook": "把机动变成队伍的斥候与牵引，学会把后背交给队友；会主动通报怪物动向",
+        "linked_biomes": ["biome_briar_wilds"]
+      },
+      {
+        "id": "adv_starfall",
+        "name_zh": "陨星弓手",
+        "name_en": "Starfall Archer",
+        "from": "hero_ranger",
+        "fantasy": "聚能狙击、穿透箭、范围箭雨与弱点暴击",
+        "alignment": "余辉/执念",
+        "narrative_hook": "把失散同伴名字逐一封进箭矢，朝追上旧队的方向射击；蓄力弓弦发旧林鸟鸣",
+        "linked_biomes": ["biome_echo_corridor"]
+      },
+      {
+        "id": "adv_lunar_priest",
+        "name_zh": "月轮祭司",
+        "name_en": "Lunar Priest",
+        "from": "hero_mage",
+        "fantasy": "治疗祝福、净化减益、超度低血回声使其消散",
+        "alignment": "余辉/慈悲",
+        "narrative_hook": "从研究沉渊转为送行死者；击杀画面更柔和，与草药妪有专属对话",
+        "linked_biomes": ["biome_tidal_caverns"]
+      },
+      {
+        "id": "adv_abyssal_warlock",
+        "name_zh": "渊触术士",
+        "name_en": "Abyssal Warlock",
+        "from": "hero_mage",
+        "fantasy": "腐化弹幕、召唤影蚀体、生命换法强，偏向敌方协同增益",
+        "alignment": "深渊/风险",
+        "narrative_hook": "反向借用腐化之力，每次施法都向代理阵营靠近；影子形状与本体不符，代理会喊话劝降",
+        "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"]
+      }
+    ]
+  },
+  "biomes": [
+    {
+      "id": "biome_drowned_necropolis",
+      "name_zh": "溺亡墓园",
+      "name_en": "Drowned Necropolis",
+      "depth": "浅层",
+      "fantasy": "齐踝黑水与歪斜墓碑浮棺，倒影比本体慢半拍",
+      "narrative_hook": "第一批坠渊死者埋骨地；回声从墓碑后起身，水面先映出不存在的人影",
+      "spawn_tendency": ["enemy_skeleton_swordsman", "enemy_putrid_archer", "enemy_bone_shieldguard", "enemy_proliferate_slime"],
+      "boss_link": ["boss_king_of_bones"]
+    },
+    {
+      "id": "biome_briar_wilds",
+      "name_zh": "荆棘祭坛荒野",
+      "name_en": "Briar Altar Wilds",
+      "depth": "浅层至中层",
+      "fantasy": "血色荆棘缠绕旧教石台，残幡与断旗随风",
+      "narrative_hook": "祭司许愿免坠渊落空后与祭坛一同回显；荆棘朝回声方向生长",
+      "spawn_tendency": ["enemy_berserk_wolf", "enemy_charger_brute", "enemy_burst_spore_bug", "enemy_priest_healer", "enemy_briar_maiden"],
+      "boss_link": ["boss_dark_fairy"]
+    },
+    {
+      "id": "biome_bone_forge",
+      "name_zh": "熔骨工坊",
+      "name_en": "Forge of Molten Bones",
+      "depth": "中层",
+      "fantasy": "赤红熔沟、骸骨构件与悬锤，热浪扭曲视线",
+      "narrative_hook": "骨甲兵器被反复重铸；回声工匠把阵亡者旧甲敲成新甲片",
+      "spawn_tendency": ["enemy_bone_shieldguard", "enemy_molten_forgeling"],
+      "boss_link": ["boss_abyssal_colossus"]
+    },
+    {
+      "id": "biome_echo_corridor",
+      "name_zh": "回声回廊",
+      "name_en": "Corridor of Echoes",
+      "depth": "中层至深层",
+      "fantasy": "重复自身的拱门廊道，脚步回声错位，雾状波纹",
+      "narrative_hook": "同一走廊被投影无数次，转角可见上一轮自己的背影；回声在此学会模仿",
+      "spawn_tendency": ["enemy_proliferate_slime", "enemy_summon_weaver", "enemy_sniping_wraith", "enemy_shadow_lurker"],
+      "boss_link": ["boss_echo_matriarch"]
+    },
+    {
+      "id": "biome_tidal_caverns",
+      "name_zh": "潮鸣石窟",
+      "name_en": "Tidal Whisper Caverns",
+      "depth": "中层",
+      "fantasy": "钟乳石与暗河反光，萤光水母漂浮，滴水与鼓点同步",
+      "narrative_hook": "声音走得很慢，远处厮杀声延迟几秒才到；水声带着濒死者低语",
+      "spawn_tendency": ["enemy_sting_jelly", "enemy_burst_spore_bug", "enemy_charger_brute"],
+      "boss_link": []
+    },
+    {
+      "id": "biome_spire_ruins",
+      "name_zh": "渊顶废墟",
+      "name_en": "Spire Ruins of the First Descent",
+      "depth": "深层",
+      "fantasy": "倾倒高塔、巨大锁链与破裂望星窗，深渊自下而上压迫",
+      "narrative_hook": "轮回源头所在；回声越接近生者原貌越记得自己是谁，代理在此最完整显形",
+      "spawn_tendency": ["enemy_sniping_wraith", "enemy_shadow_lurker"],
+      "boss_link": ["boss_king_of_bones", "boss_echo_matriarch"]
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_skeleton_swordsman",
+      "name_zh": "骷髅刀兵",
+      "name_en": "Skeletal Swordsman",
+      "fantasy": "直线逼近、近身挥砍，成群包围推进",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_bone_forge"],
+      "narrative_hook": "甲徽属七城旧记；击碎散落褪色布片而非骨屑"
+    },
+    {
+      "id": "enemy_putrid_archer",
+      "name_zh": "腐骨弓手",
+      "name_en": "Putrid Archer",
+      "fantasy": "保持中距离间断放冷箭，受逼近时后移不纠缠",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_briar_wilds"],
+      "narrative_hook": "箭杆刻着同伴名字，掉落残页可拼出旧小队名册"
+    },
+    {
+      "id": "enemy_bone_shieldguard",
+      "name_zh": "骨盾盾卫",
+      "name_en": "Bone Shield Guard",
+      "fantasy": "正面举盾推进、正面减伤，侧后为弱点需绕后",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_bone_forge"],
+      "narrative_hook": "盾面裂痕与剑卫前生断墙痕迹相似，格挡发出金属哭腔"
+    },
+    {
+      "id": "enemy_charger_brute",
+      "name_zh": "冲锋獠兽",
+      "name_en": "Charger Brute",
+      "fantasy": "低伏蓄力后沿直线撞击，撞空撞墙有短暂硬直",
+      "linked_biomes": ["biome_briar_wilds", "biome_tidal_caverns"],
+      "narrative_hook": "沿旧猎道冲锋，缰绳残段可在营地兑换金币"
+    },
+    {
+      "id": "enemy_burst_spore_bug",
+      "name_zh": "裂爆孢子虫",
+      "name_en": "Burst Spore Bug",
+      "fantasy": "缓慢靠近进入阈值后膨胀自爆，提前击杀可打断",
+      "linked_biomes": ["biome_briar_wilds", "biome_tidal_caverns"],
+      "narrative_hook": "爆裂孢子是青苔药房药草原料伏笔"
+    },
+    {
+      "id": "enemy_proliferate_slime",
+      "name_zh": "增殖泥",
+      "name_en": "Proliferate Slime",
+      "fantasy": "蠕动接触，死亡分裂两只小泥，小泥不再分裂",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_echo_corridor"],
+      "narrative_hook": "内部偶尔浮出半张人脸；被净化时显出安详轮廓"
+    },
+    {
+      "id": "enemy_priest_healer",
+      "name_zh": "祷愈祭司",
+      "name_en": "Hailing Priest",
+      "fantasy": "后排为周围怪物持续回血，自身脆弱，优先集火驱散光环",
+      "linked_biomes": ["biome_briar_wilds"],
+      "narrative_hook": "治疗光环颜色与月轮祭司祝福同系；击杀后光环转为散落余辉"
+    },
+    {
+      "id": "enemy_summon_weaver",
+      "name_zh": "召影巫师",
+      "name_en": "Summon Weavecaster",
+      "fantasy": "驻足读条召唤小型影蚀体，召唤可被打断",
+      "linked_biomes": ["biome_echo_corridor"],
+      "narrative_hook": "施法手势与符法师同源，掉落被抹除的研究笔记残页"
+    },
+    {
+      "id": "enemy_sniping_wraith",
+      "name_zh": "索命幽灵",
+      "name_en": "Sniping Wraith",
+      "fantasy": "超远距红外瞄准定点狙杀，1.5秒蓄力（1.0s amber追踪 + 0.5s red锁定）发射超音速反器材穿甲弹（2100 px/s），可被右键弹反逆转击杀",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "narrative_hook": "显形可见旧斥候徽记；红外瞄准线与反器材弹幕穿云裂石，其自毁于自己被弹回的弹片之下"
+    },
+    {
+      "id": "enemy_berserk_wolf",
+      "name_zh": "鬃毛狂狼",
+      "name_en": "Maned Berserk Wolf",
+      "fantasy": "成群包抄，低血后狂暴提速、扑咬频率上升",
+      "linked_biomes": ["biome_briar_wilds"],
+      "narrative_hook": "头狼脖系游猎前生同伴绳结；击败头狼可短暂驱散同群狂性"
+    },
+    {
+      "id": "enemy_molten_forgeling",
+      "name_zh": "熔骨锻徒",
+      "name_en": "Molten Bone Smith",
+      "fantasy": "近身重锤落地冲击波，地面留短暂熔沟地形",
+      "linked_biomes": ["biome_bone_forge"],
+      "narrative_hook": "锤柄刻匠人名；锻造甲片可在铁匠铺重铸"
+    },
+    {
+      "id": "enemy_sting_jelly",
+      "name_zh": "潮鸣蛰水母",
+      "name_en": "Sting Jelly",
+      "fantasy": "漂浮盘旋，周期释放范围电击/毒雾，地面技能可命中",
+      "linked_biomes": ["biome_tidal_caverns"],
+      "narrative_hook": "伞盖光斑随滴水节奏明灭，击破时发拉长铃音"
+    },
+    {
+      "id": "enemy_briar_maiden",
+      "name_zh": "荆棘侍女",
+      "name_en": "Briar Maiden",
+      "fantasy": "缠绕减速，外层荆棘护盾吸伤，破盾前不主动追击",
+      "linked_biomes": ["biome_briar_wilds"],
+      "narrative_hook": "花冠下露旧祭服领口；被超度时荆棘开花而后枯萎"
+    },
+    {
+      "id": "enemy_shadow_lurker",
+      "name_zh": "影蚀潜伏者",
+      "name_en": "Shadow Lurker",
+      "fantasy": "贴墙阴影移动，脱离视野后突袭背刺，正面交战弱势",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "narrative_hook": "轮廓与随机一名在场英雄相似，是上一轮自己的侧面投影"
+    },
+    {
+      "id": "enemy_guillotine_executioner",
+      "name_zh": "巨刃处决者",
+      "name_en": "Guillotine Executioner",
+      "fantasy": "沉重拖刀潜行，1.2秒收缩红圈死锁英雄，释放毁灭性处决重劈；必须在0.35s防反破韧或0.18s闪避卡刀触发子弹时间",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_bone_forge", "biome_spire_ruins"],
+      "narrative_hook": "锈铁面具下是旧王庭断头台行刑者的执念残影，断头刀刃卡入石缝时发出不甘的悲鸣"
+    },
+    {
+      "id": "enemy_armored_shock_trooper",
+      "name_zh": "碎岩铁甲冲击兵",
+      "name_en": "Armored Shock Trooper",
+      "fantasy": "践踏扬尘预警0.8秒，以600 px/s超高速重装冲锋留下一路焦痕与烟尘；玩家必须侧向滑步或迎面弹反破韧瘫痪其防线",
+      "linked_biomes": ["biome_bone_forge", "biome_briar_wilds", "biome_spire_ruins"],
+      "narrative_hook": "覆甲熔炉重步兵，背部液压蒸汽管道过热爆鸣；迎面格挡将其冲势彻底粉碎"
+    },
+    {
+      "id": "enemy_magnetic_geomancer",
+      "name_zh": "地磁塑能秘术师",
+      "name_en": "Magnetic Geomancer",
+      "fantasy": "双极磁石浮空施法，布置5秒磁极漩涡（负极220 px/s强力吸入陷阱怪群，正极240 px/s排斥震散）；弹反磁能弹可瞬间消除全场漩涡",
+      "linked_biomes": ["biome_bone_forge", "biome_echo_corridor", "biome_tidal_caverns"],
+      "narrative_hook": "浮空符文石刻着两极逆乱的禁咒，利用强引力迫使英雄踏入地刺陷阱与孢子虫群"
+    },
+    {
+      "id": "enemy_archmage_evoker",
+      "name_zh": "极渊大能魔导师",
+      "name_en": "Archmage Evoker",
+      "fantasy": "三阶段复合引导弹幕精英施法者：旋转十字奥术死光（0.65 rad/s）+ 3枚高机动等离子飞弹（可弹反打断）+ 3段星陨彗星轰炸，随后面临2.8秒法力衰竭虚弱",
+      "linked_biomes": ["biome_spire_ruins", "biome_echo_corridor", "biome_drowned_necropolis"],
+      "narrative_hook": "深渊高阶法师星盘的守秘人，长袍绣满星穹暗夜铭文；弹幕引导竭力后星辉熄灭，露出致命破绽"
+    }
+  ],
+  "bosses": [
+    {
+      "id": "boss_dark_fairy",
+      "name_zh": "暗林妖精",
+      "name_en": "Dark Fairy",
+      "wave_marker": "每 5 波 Boss 波",
+      "linked_biomes": ["biome_briar_wilds"],
+      "fantasy": "浮空巡舞撒孢子弹幕；落光扇形光雨留警戒区；半血荆棘墙压缩场地并召唤蜂群护卫",
+      "narrative_hook": "旧林守护灵被侵蚀，仍记得森林却认不出活人；与游猎同属旧林卫队，开场能叫出旧名；击败后化为安眠花瓣"
+    },
+    {
+      "id": "boss_abyssal_colossus",
+      "name_zh": "深渊巨像",
+      "name_en": "Abyssal Colossus",
+      "wave_marker": "每 5 波 Boss 波",
+      "linked_biomes": ["biome_bone_forge", "biome_drowned_necropolis"],
+      "fantasy": "捶地冲击波与踩踏改地形；召盾卫列盾墙推进；半血甲片四散重组，重组前露核心弱点",
+      "narrative_hook": "无数阵亡者甲片拼成的移动坟茔；含剑卫前生断盾；击败后甲片散落，旧盾徽朝向曙光域"
+    },
+    {
+      "id": "boss_king_of_bones",
+      "name_zh": "万骨之王",
+      "name_en": "King of Ten Thousand Bones",
+      "wave_marker": "每 5 波 Boss 波",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_spire_ruins"],
+      "fantasy": "持续召唤骨兵阵列；骨矛墙分割场地；半血报残破旧誓言使骨兵迟疑，集火可打断号令",
+      "narrative_hook": "坠渊守誓主将堕落为骨王，记得号令却忘了誓言；与代理为前生上下级，互直呼旧衔；消散前行旧式军礼"
+    },
+    {
+      "id": "boss_echo_matriarch",
+      "name_zh": "渊心回响",
+      "name_en": "Echo Matriarch",
+      "wave_marker": "深层/高轮次 Boss，余辉阈值后解锁真名阶段",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "fantasy": "镜像复制在场英雄基础技能；场地叠加前 Boss 弹幕残留；低血显多人脸轮廓，击破掉落最完整轮回残页",
+      "narrative_hook": "历代阵亡残响记忆聚合体，循环自我复制的具象；真名阶段仅高余辉轮回显露，是余辉结局线关键拼图"
+    }
+  ],
+  "commander": {
+    "id": "commander_vicar",
+    "name_zh": "深渊代理",
+    "name_en": "Vicar of the Deep",
+    "role": "三人模式 RTS 指挥官（team: commander）",
+    "fantasy": "全图俯视指挥回声大军，迷雾可控；不直接参战",
+    "origin": "万骨之王帐下第一副将，坠渊殿后幸存，目睹盟约崩坏后向沉渊低头",
+    "motivation": "相信轮回不可打破、挣扎只是反复受苦，猎杀英雄是自以为慈悲地让其安息；保留记忆与指挥才能，说话克制有理",
+    "relation_to_heroes": "与英雄残响出自同一支旧军，能认出熟悉战斗习惯，以旧衔称呼；深层轮回中立场逐渐动摇",
+    "abilities": [
+      { "id": "commander_corruption", "name_zh": "腐化值", "fantasy": "统御之力，随时间回聚，英雄受伤溢出的执念被其收走；对应账本 commanderGold" },
+      { "id": "cmd_spawn_echo", "name_zh": "布置回声", "fantasy": "将沉积记忆投放至场地，选择出场怪种" },
+      { "id": "cmd_muster_point", "name_zh": "集结点", "fantasy": "为回声指定集结与推进方向" },
+      { "id": "cmd_abyssal_fury", "name_zh": "深渊之怒", "fantasy": "消耗腐化点燃全场回声使其狂暴" },
+      { "id": "cmd_possess_boss", "name_zh": "附身首领", "fantasy": "Boss 波短暂附身上身，亲自操控首领技能" },
+      { "id": "cmd_fog_of_war", "name_zh": "战争迷雾", "fantasy": "全图俯视下可切换迷雾遮蔽英雄视野" }
+    ],
+    "victory_condition": "猎杀全部英雄残响；无限模式以延长围猎波数为目标",
+    "narrative_hook": "对话随波次逐级披露：先认战斗习惯，再叫旧衔，最后提及副将往事；附身次数与台词是其动摇刻度"
+  },
+  "npcs": [
+    {
+      "id": "npc_brann",
+      "name_zh": "老铸匠 布兰",
+      "name_en": "Brann the Remaker",
+      "location": "铁匠铺旁",
+      "fantasy": "攻击类升级与武器重铸叙事对应",
+      "narrative_hook": "曾为骨王锻甲，如今只铸守护之器；话少先看兵器；对狂战士侵蚀纹路沉默凝视",
+      "linked_buildings": ["building_smithy"]
+    },
+    {
+      "id": "npc_mother_moss",
+      "name_zh": "草药妪 苔母",
+      "name_en": "Mother Moss",
+      "location": "青苔药房内",
+      "fantasy": "回复、生命上限与净化类购买",
+      "narrative_hook": "记忆断续错乱却认得每位英雄前生气味；常把本轮英雄叫成旧名，提醒上一次在此倒下",
+      "linked_buildings": ["building_apothecary"]
+    },
+    {
+      "id": "npc_piper",
+      "name_zh": "无笛笛童",
+      "name_en": "Wordless Piper",
+      "location": "营地篝火边",
+      "fantasy": "营地休整与基础状态恢复的人格化；解锁闲聊碎片",
+      "narrative_hook": "盲童回声持无孔短笛，吹不出声却让回声绕开营地；转职后换一首无声调子",
+      "linked_buildings": ["building_hearthfire"]
+    },
+    {
+      "id": "npc_scribe_finch",
+      "name_zh": "账房雀",
+      "name_en": "Scribe Finch",
+      "location": "余辉金库内",
+      "fantasy": "金币加成与局外战绩/残页归档叙事对应",
+      "narrative_hook": "收集每轮战绩残页按波次入册；阵亡归来把新残页压进旧册，记账不取利息",
+      "linked_buildings": ["building_ember_vault"]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "building_smithy",
+      "name_zh": "铁匠铺",
+      "name_en": "Smithy",
+      "fantasy": "攻击百分比成长，武器重铸类升级；跨局保留",
+      "narrative_hook": "以旧战场残铁重铸兵器，布兰把阵亡旧甲打成守护之器",
+      "linked_npcs": ["npc_brann"],
+      "linked_enemies": ["enemy_molten_forgeling"]
+    },
+    {
+      "id": "building_apothecary",
+      "name_zh": "青苔药房",
+      "name_en": "Mossy Apothecary",
+      "fantasy": "生命回复与生命上限成长，净化类物资供应；跨局保留",
+      "narrative_hook": "采集石窟荒野药草晾串木梁；苔母记得每株草前生长的坡地",
+      "linked_npcs": ["npc_mother_moss"],
+      "linked_enemies": ["enemy_burst_spore_bug"]
+    },
+    {
+      "id": "building_watchtower",
+      "name_zh": "守望箭塔",
+      "name_en": "Watchtower",
+      "fantasy": "开局护盾，塔上自动援护射击；跨局保留",
+      "narrative_hook": "接续旧林斥候守望职责，塔灯在迷雾中标出营地边界",
+      "linked_npcs": [],
+      "linked_heroes": ["hero_ranger", "adv_windwalker"]
+    },
+    {
+      "id": "building_ember_vault",
+      "name_zh": "余辉金库",
+      "name_en": "Ember Vault",
+      "fantasy": "金币加成；局外战绩与残页归档；跨局保留",
+      "narrative_hook": "积存未被同化的余辉兑作下一轮筹码；账房雀按波次把残页入册，是余辉结局线计数点",
+      "linked_npcs": ["npc_scribe_finch"]
+    },
+    {
+      "id": "building_oathstone",
+      "name_zh": "誓约碑",
+      "name_en": "Oathstone",
+      "fantasy": "转职折扣与阵营祝福；圣誓骑士路线关键建筑",
+      "narrative_hook": "未刻完的旧誓石，英雄补全自己的誓言；碑文随转职方向显现不同字迹",
+      "linked_heroes": ["adv_paladin", "adv_lunar_priest"]
+    },
+    {
+      "id": "building_hearthfire",
+      "name_zh": "营地篝火",
+      "name_en": "Hearthfire",
+      "fantasy": "休息阶段状态回满，解锁 NPC 闲聊与营地事件",
+      "narrative_hook": "两轮之间唯一不灭的火；火光范围即回声不敢踏入的界线",
+      "linked_npcs": ["npc_piper"]
+    }
+  ],
+  "shop": {
+    "active_items": [
+      {
+        "id": "item_boomerang",
+        "name_zh": "回旋刃",
+        "name_en": "Boomerang Blade",
+        "fantasy": "掷出后回旋，往返两段伤害",
+        "narrative_hook": "旧林守望者的狩猎刃"
+      },
+      {
+        "id": "item_mine",
+        "name_zh": "裂地地雷",
+        "name_en": "Earthshaker Mine",
+        "fantasy": "布置延时爆炸陷阱",
+        "narrative_hook": "工坊工兵遗留的震雷"
+      },
+      {
+        "id": "item_heal_totem",
+        "name_zh": "治疗图腾",
+        "name_en": "Healing Totem",
+        "fantasy": "放置范围持续回复图腾",
+        "narrative_hook": "祭坛侍女的花冠木柱"
+      },
+      {
+        "id": "item_hourglass",
+        "name_zh": "时停沙漏",
+        "name_en": "Hourglass of Stilled Time",
+        "fantasy": "短暂减缓全场时间流速",
+        "narrative_hook": "回廊错位时间的一截"
+      }
+    ],
+    "passive_items": [
+      {
+        "id": "passive_lifesteal",
+        "name_zh": "血噬项链",
+        "name_en": "Bloodbite Pendant",
+        "fantasy": "攻击吸血",
+        "narrative_hook": "坠渊之夜未摘下的护身符"
+      },
+      {
+        "id": "passive_crit",
+        "name_zh": "鹰眼燧石",
+        "name_en": "Eagle-eye Flint",
+        "fantasy": "暴击率提升",
+        "narrative_hook": "旧林燧石，擦出的火像一只眼"
+      },
+      {
+        "id": "passive_bounce",
+        "name_zh": "弹射木符",
+        "name_en": "Ricochet Charm",
+        "fantasy": "弹幕弹射",
+        "narrative_hook": "洞窟木刻符牌，弹击石壁回声"
+      },
+      {
+        "id": "passive_chain_lightning",
+        "name_zh": "缠雷线束",
+        "name_en": "Chain Lightning Coil",
+        "fantasy": "命中连锁闪电",
+        "narrative_hook": "石窟水母蛰丝捻成的线束"
+      },
+      {
+        "id": "passive_thorns",
+        "name_zh": "荆棘甲胄",
+        "name_en": "Thorned Mail",
+        "fantasy": "受击反伤",
+        "narrative_hook": "荆棘侍女脱落外皮编织而成"
+      }
+    ],
+    "upgrades": [
+      {
+        "id": "upgrade_attack",
+        "name_zh": "力量锻铸",
+        "name_en": "Forged Might",
+        "fantasy": "攻击百分比提升",
+        "narrative_hook": "布兰亲手重铸的旧甲件"
+      },
+      {
+        "id": "upgrade_vigor",
+        "name_zh": "体魄淬炼",
+        "name_en": "Vigor Tempering",
+        "fantasy": "生命上限提升",
+        "narrative_hook": "苔母配给的草根药剂"
+      },
+      {
+        "id": "upgrade_fleet_boots",
+        "name_zh": "迅影靴",
+        "name_en": "Fleet Boots",
+        "fantasy": "移速提升",
+        "narrative_hook": "回廊里跑得比回声快的鞋"
+      },
+      {
+        "id": "upgrade_ember_siphon",
+        "name_zh": "余辉汲取",
+        "name_en": "Ember Siphon",
+        "fantasy": "经验获取提升",
+        "narrative_hook": "收集散落余辉的小灯"
+      },
+      {
+        "id": "upgrade_coin_magnet",
+        "name_zh": "金币磁石",
+        "name_en": "Coin Magnet",
+        "fantasy": "金币拾取范围/加成",
+        "narrative_hook": "账房雀借人的旧算盘"
+      }
+    ]
+  },
+  "glossary": [
+    { "id": "sunken_deep", "name_zh": "沉渊", "name_en": "Sunken Deep", "definition": "死者执念沉积而成的黑暗层域，游戏主舞台" },
+    { "id": "echo", "name_zh": "回声", "name_en": "Echo", "definition": "沉渊回显出的怪物记忆投影" },
+    { "id": "wisp_echo", "name_zh": "残响", "name_en": "Wisp Echo", "definition": "保留自我、重新起身迎战的阵亡者，即英雄" },
+    { "id": "ember", "name_zh": "余辉", "name_en": "Ember", "definition": "轮回中未被同化的光，结局线计数与成长资源" },
+    { "id": "descent_night", "name_zh": "坠渊之夜", "name_en": "Descent Night", "definition": "远古七城一夜沉入裂谷的事件" },
+    { "id": "first_descent", "name_zh": "第一次坠渊", "name_en": "First Descent", "definition": "循环源头，深层区域对应的年代" },
+    { "id": "echo_cycle", "name_zh": "轮回", "name_en": "Echo Cycle", "definition": "一局从苏醒到阵亡的完整重演" },
+    { "id": "sediment_layer", "name_zh": "沉积层", "name_en": "Sediment Layer", "definition": "按年代叠压的死者记忆层，区域层级依据" },
+    { "id": "oathbound", "name_zh": "守誓者", "name_en": "Oathbound", "definition": "旧军立约守护他人的武士群体" },
+    { "id": "cycle_fragment", "name_zh": "轮回残页", "name_en": "Cycle Fragment", "definition": "解锁前生剧情的记忆收集物" }
+  ]
+}

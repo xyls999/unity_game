@@ -1,0 +1,603 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "units": { "distance": "pixel", "time": "second", "speed": "pixel/second", "probability": "0..1" },
+    "statNote": "基准面板为第 1 波；实际面板 = 基准 × waves.json 波次倍率（HP/ATK/经验/金币），round 后落 int。AI 决策按 tick 分桶，300 只时每 tick 只完整决策 1/3 怪物。",
+    "aggro": { "sightRadius": 700, "losBlockedByObstacle": true },
+    "eliteAffixes": {
+      "minWave": 11,
+      "chance": 0.15,
+      "mutuallyExclusive": true,
+      "affixes": [
+        { "id": "erosion", "atkMul": 1.15 },
+        { "id": "swift", "speedMul": 1.20 },
+        { "id": "fission", "deathSplit": "2 只 50% HP 同种小体，仅一次" }
+      ]
+    },
+    "source": "design/main-story.md §6-§7, design/content-index.json enemies/bosses"
+  },
+  "normal": [
+    {
+      "id": "enemy_skeleton_swordsman",
+      "name_zh": "骷髅刀兵",
+      "name_en": "Skeletal Swordsman",
+      "aiType": "melee-chase",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_bone_forge"],
+      "stats": { "baseHp": 35, "atk": 12, "speed": 115, "armor": 1, "range": 60, "radius": 12 },
+      "behavior": {
+        "states": ["chase", "attack"],
+        "attackDist": 60,
+        "attackCooldownSec": 1.6,
+        "surrounding": { "enabled": true, "packSize": 3, "arcOffsetDeg": 35 }
+      },
+      "skills": ["skl_enemy_skeleton_swordsman_slash"],
+      "drops": { "gold": 2, "exp": 5, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 8, "upgradePrices": [6, 10], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_putrid_archer",
+      "name_zh": "腐骨弓手",
+      "name_en": "Putrid Archer",
+      "aiType": "ranged-kite",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_briar_wilds"],
+      "stats": { "baseHp": 28, "atk": 14, "speed": 100, "armor": 0, "range": 320, "radius": 12 },
+      "behavior": {
+        "states": ["keep-range", "shoot", "kite"],
+        "idealDist": 260,
+        "kiteDist": 160,
+        "kiteSpeedMul": 0.6,
+        "attackCooldownSec": 2.2
+      },
+      "skills": ["skl_enemy_putrid_archer_arrow"],
+      "drops": { "gold": 3, "exp": 6, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 12, "upgradePrices": [10, 16], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_bone_shieldguard",
+      "name_zh": "骨盾盾卫",
+      "name_en": "Bone Shield Guard",
+      "aiType": "shielded-advance",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_bone_forge"],
+      "stats": { "baseHp": 65, "atk": 12, "speed": 80, "armor": 4, "range": 60, "radius": 16 },
+      "behavior": {
+        "states": ["block-advance"],
+        "frontalAngleDeg": 60,
+        "frontalDamageMul": 0.40,
+        "backWeakpoint": true,
+        "stunLosesShieldSec": 3.0
+      },
+      "skills": ["skl_enemy_bone_shieldguard_block"],
+      "drops": { "gold": 5, "exp": 9, "specialChance": 0.10, "specialDrop": "armor_plate" },
+      "commander": { "cost": 16, "upgradePrices": [13, 21], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_charger_brute",
+      "name_zh": "林地兽人",
+      "name_en": "Charger Brute",
+      "aiType": "charger",
+      "linked_biomes": ["biome_briar_wilds", "biome_tidal_caverns"],
+      "stats": { "baseHp": 80, "atk": 24, "speed": 95, "chargeSpeed": 580, "armor": 2, "range": 480, "radius": 16 },
+      "behavior": {
+        "states": ["stalk", "windup", "charge", "recover"],
+        "triggerDist": 420,
+        "windupSec": 0.9,
+        "chargeLen": 480,
+        "chargeWidth": 44,
+        "recoverStunSec": 1.2
+      },
+      "skills": ["skl_enemy_charger_brute_charge"],
+      "drops": { "gold": 4, "exp": 8, "specialChance": 0.10, "specialDrop": "reins" },
+      "commander": { "cost": 20, "upgradePrices": [16, 26], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_burst_spore_bug",
+      "name_zh": "裂爆孢子虫",
+      "name_en": "Burst Spore Bug",
+      "aiType": "suicide-bomber",
+      "linked_biomes": ["biome_briar_wilds", "biome_tidal_caverns"],
+      "stats": { "baseHp": 16, "atk": 20, "speed": 60, "armor": 0, "range": 90, "radius": 12 },
+      "behavior": {
+        "states": ["crawl", "swell", "burst"],
+        "triggerDist": 80,
+        "swellSec": 1.2,
+        "interruptible": true
+      },
+      "skills": ["skl_enemy_burst_spore_bug_burst"],
+      "drops": { "gold": 3, "exp": 6, "specialChance": 0.10, "specialDrop": "spore_sac" },
+      "commander": { "cost": 10, "upgradePrices": [8, 13], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_proliferate_slime",
+      "name_zh": "增殖泥",
+      "name_en": "Proliferate Slime",
+      "aiType": "splitter",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_echo_corridor"],
+      "stats": { "baseHp": 36, "atk": 4, "speed": 55, "armor": 0, "range": 40, "radius": 14 },
+      "behavior": {
+        "states": ["crawl"],
+        "onDeath": "split 2 minions; cleanse/banish effect disperses directly",
+        "minion": { "hp": 10, "atk": 2, "speed": 70, "canSplit": false }
+      },
+      "skills": ["skl_enemy_proliferate_slime_split"],
+      "drops": { "gold": 3, "exp": 7, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 9, "upgradePrices": [7, 12], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_priest_healer",
+      "name_zh": "骷髅法师",
+      "name_en": "Hailing Priest",
+      "aiType": "healer-rear",
+      "linked_biomes": ["biome_briar_wilds"],
+      "stats": { "baseHp": 26, "atk": 0, "speed": 80, "armor": 0, "range": 150, "radius": 12 },
+      "behavior": {
+        "states": ["hold-rear", "heal"],
+        "standoffDist": [120, 180],
+        "auraRadius": 150,
+        "healPerSec": 8,
+        "dispelledSec": 4.0,
+        "capNote": "数量上限 1 + floor(wave/6)"
+      },
+      "skills": ["skl_enemy_priest_healer_heal_aura"],
+      "drops": { "gold": 6, "exp": 10, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 22, "upgradePrices": [18, 29], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_summon_weaver",
+      "name_zh": "召影巫师",
+      "name_en": "Summon Weavecaster",
+      "aiType": "summoner-cast",
+      "linked_biomes": ["biome_echo_corridor"],
+      "stats": { "baseHp": 40, "atk": 0, "speed": 75, "armor": 1, "range": 120, "radius": 12 },
+      "behavior": {
+        "states": ["cast-loop"],
+        "summonIntervalSec": 6.0,
+        "castSec": 3.0,
+        "interruptDamageThreshold": 15,
+        "interruptStunSec": 2.0,
+        "capNote": "场上上限 2"
+      },
+      "skills": ["skl_enemy_summon_weaver_summon"],
+      "drops": { "gold": 6, "exp": 10, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 26, "upgradePrices": [21, 34], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_sniping_wraith",
+      "name_zh": "索命幽灵",
+      "name_en": "Sniping Wraith",
+      "aiType": "stealth-sniper",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "stats": { "baseHp": 26, "atk": 16, "speed": 120, "armor": 0, "range": 550, "radius": 12 },
+      "behavior": {
+        "states": ["stealth", "track", "lock", "fire", "reposition"],
+        "stealthAlpha": 0.25,
+        "trackSec": 1.0,
+        "lockSec": 0.5,
+        "aimSec": 1.5,
+        "attackCooldownSec": 3.8,
+        "laserSight": { "trackColor": "amber", "lockColor": "red", "laserWidth": 4.5 },
+        "supersonicBolt": { "speedPxPerSec": 2100, "damageMul": 2.25, "reflectable": true, "parryKillSelf": true },
+        "obstacleBlocksShot": true
+      },
+      "skills": ["skl_enemy_sniping_wraith_snipe"],
+      "drops": { "gold": 7, "exp": 12, "specialChance": 0.12, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 26, "upgradePrices": [20, 32], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.25 }, { "hpMul": 1.60, "atkMul": 1.55 } ] }
+    },
+    {
+      "id": "enemy_berserk_wolf",
+      "name_zh": "鬃毛狂狼",
+      "name_en": "Maned Berserk Wolf",
+      "aiType": "pack-melee",
+      "linked_biomes": ["biome_briar_wilds"],
+      "stats": { "baseHp": 20, "atk": 5, "speed": 160, "armor": 0, "range": 50, "radius": 12 },
+      "behavior": {
+        "states": ["pack-chase"],
+        "enrageThresholdHpRatio": 0.40,
+        "enragedSpeed": 220,
+        "enragedCooldownSec": 0.7,
+        "alphaWolf": { "hpMul": 1.5, "onDeathDispelPackSec": 3.0 }
+      },
+      "skills": ["skl_enemy_berserk_wolf_rage"],
+      "drops": { "gold": 2, "exp": 5, "specialChance": 0.10, "specialDrop": "rope_knot" },
+      "commander": { "cost": 11, "upgradePrices": [9, 14], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_molten_forgeling",
+      "name_zh": "熔骨锻徒",
+      "name_en": "Molten Bone Smith",
+      "aiType": "melee-aos",
+      "linked_biomes": ["biome_bone_forge"],
+      "stats": { "baseHp": 55, "atk": 10, "speed": 85, "armor": 2, "range": 70, "radius": 16 },
+      "behavior": {
+        "states": ["chase", "smash"],
+        "attackCooldownSec": 3.5,
+        "aoeRadius": 80,
+        "groundZone": { "radius": 60, "dps": 8, "durationSec": 2.0, "kind": "molten" }
+      },
+      "skills": ["skl_enemy_molten_forgeling_smash"],
+      "drops": { "gold": 5, "exp": 9, "specialChance": 0.10, "specialDrop": "armor_plate" },
+      "commander": { "cost": 25, "upgradePrices": [20, 33], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_sting_jelly",
+      "name_zh": "潮鸣蛰水母",
+      "name_en": "Sting Jelly",
+      "aiType": "drift-pulse",
+      "linked_biomes": ["biome_tidal_caverns"],
+      "stats": { "baseHp": 28, "atk": 9, "speed": 70, "armor": 0, "range": 110, "radius": 14 },
+      "behavior": {
+        "states": ["drift", "pulse"],
+        "orbitRadius": 220,
+        "pulseIntervalSec": 5.0,
+        "groundTargetable": true
+      },
+      "skills": ["skl_enemy_sting_jelly_pulse"],
+      "drops": { "gold": 4, "exp": 8, "specialChance": 0.10, "specialDrop": "spore_sac" },
+      "commander": { "cost": 18, "upgradePrices": [14, 23], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_briar_maiden",
+      "name_zh": "荆棘侍女",
+      "name_en": "Briar Maiden",
+      "aiType": "shielded-entangler",
+      "linked_biomes": ["biome_briar_wilds"],
+      "stats": { "baseHp": 34, "shield": 30, "atk": 6, "speed": 65, "armor": 0, "range": 90, "radius": 14 },
+      "behavior": {
+        "states": ["shielded-hold", "entangle"],
+        "shieldAbsorb": 30,
+        "chaseAfterShieldBreak": true,
+        "entangleSlow": 0.4,
+        "entangleDps": 3
+      },
+      "skills": ["skl_enemy_briar_maiden_entangle"],
+      "drops": { "gold": 5, "exp": 9, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 20, "upgradePrices": [16, 26], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_shadow_lurker",
+      "name_zh": "夜行吸血鬼",
+      "name_en": "Shadow Lurker",
+      "aiType": "ambush-backstab",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "stats": { "baseHp": 30, "atk": 8, "backstabCoef": 2.5, "speed": 140, "armor": 0, "range": 100, "radius": 12 },
+      "behavior": {
+        "states": ["wall-hug", "mark", "backstab"],
+        "wallDist": 60,
+        "sightBreakPx": 520,
+        "markSec": 3.0,
+        "exposeAfterSec": 5.0,
+        "exposeDamageTakenMul": 1.5,
+        "capNote": "场上上限 3"
+      },
+      "skills": ["skl_enemy_shadow_lurker_backstab"],
+      "drops": { "gold": 7, "exp": 12, "specialChance": 0.10, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 28, "upgradePrices": [22, 36], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_cinder_imp",
+      "name_zh": "熔火小鬼",
+      "name_en": "Cinder Imp",
+      "aiType": "melee-chase",
+      "linked_biomes": ["biome_bone_forge"],
+      "stats": { "baseHp": 38, "atk": 9, "speed": 130, "armor": 1, "range": 45, "radius": 12 },
+      "skills": ["skl_enemy_imp_slash"],
+      "drops": { "gold": 4, "exp": 7 }
+    },
+    {
+      "id": "enemy_frost_zombie",
+      "name_zh": "寒霜死尸",
+      "name_en": "Frost Walker",
+      "aiType": "pack-melee",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_echo_corridor"],
+      "stats": { "baseHp": 80, "atk": 11, "speed": 85, "armor": 3, "range": 50, "radius": 15 },
+      "skills": ["skl_enemy_frost_claw"],
+      "drops": { "gold": 6, "exp": 10 }
+    },
+    {
+      "id": "enemy_void_crawler",
+      "name_zh": "幽邃行者",
+      "name_en": "Void Crawler",
+      "aiType": "ambush-backstab",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "stats": { "baseHp": 55, "atk": 12, "speed": 125, "armor": 2, "range": 60, "radius": 14 },
+      "skills": ["skl_enemy_shadow_lurker_backstab"],
+      "drops": { "gold": 7, "exp": 12 }
+    },
+    {
+      "id": "enemy_gargoyle",
+      "name_zh": "裂石巨蝠",
+      "name_en": "Gargoyle",
+      "aiType": "stealth-sniper",
+      "linked_biomes": ["biome_spire_ruins"],
+      "stats": { "baseHp": 95, "atk": 14, "speed": 110, "armor": 4, "range": 240, "radius": 16 },
+      "skills": ["skl_enemy_putrid_archer_arrow"],
+      "drops": { "gold": 8, "exp": 14 }
+    },
+    {
+      "id": "enemy_frenzy_stalker",
+      "name_zh": "疯狗怪",
+      "name_en": "Frenzy Hound",
+      "aiType": "leap-hunter",
+      "sprite": "beasts/wolf",
+      "model": "beasts/wolf",
+      "linked_biomes": ["biome_briar_wilds", "biome_drowned_necropolis", "biome_echo_corridor", "biome_bone_forge"],
+      "stats": { "baseHp": 32, "atk": 18, "speed": 440, "leapSpeed": 750, "armor": 0, "range": 55, "radius": 14 },
+      "behavior": {
+        "states": ["stalk", "windup", "leap", "bite"],
+        "normalSpeed": 440,
+        "leapSpeed": 750,
+        "triggerDist": 260,
+        "windupSec": 0.70
+      },
+      "skills": ["skl_enemy_skeleton_swordsman_slash"],
+      "drops": { "gold": 3, "exp": 8 },
+      "commander": { "cost": 12, "upgradePrices": [10, 16], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_frenzy_hound",
+      "name_zh": "疯狗怪",
+      "name_en": "Frenzy Hound",
+      "aiType": "leap-hunter",
+      "sprite": "beasts/wolf",
+      "model": "beasts/wolf",
+      "linked_biomes": ["biome_briar_wilds", "biome_drowned_necropolis", "biome_echo_corridor", "biome_bone_forge"],
+      "stats": { "baseHp": 32, "atk": 18, "speed": 440, "leapSpeed": 750, "armor": 0, "range": 55, "radius": 14 },
+      "behavior": {
+        "states": ["stalk", "windup", "leap", "bite"],
+        "normalSpeed": 440,
+        "leapSpeed": 750,
+        "triggerDist": 260,
+        "windupSec": 0.70
+      },
+      "skills": ["skl_enemy_skeleton_swordsman_slash"],
+      "drops": { "gold": 3, "exp": 8 },
+      "commander": { "cost": 12, "upgradePrices": [10, 16], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_iron_juggernaut",
+      "name_zh": "钢铁重装巨兽",
+      "name_en": "Iron Juggernaut",
+      "aiType": "juggernaut-advance",
+      "linked_biomes": ["biome_bone_forge", "biome_spire_ruins", "biome_drowned_necropolis"],
+      "stats": { "baseHp": 2600, "atk": 38, "speed": 85, "armor": 10, "range": 95, "radius": 32 },
+      "skills": ["skl_boss_abyssal_colossus_earthshatter"],
+      "drops": { "gold": 28, "exp": 45 }
+    },
+    {
+      "id": "enemy_elite_champion",
+      "name_zh": "回响冠军勇士",
+      "name_en": "Elite Champion",
+      "aiType": "champion-artillery",
+      "linked_biomes": ["biome_spire_ruins", "biome_bone_forge", "biome_drowned_necropolis", "biome_briar_wilds"],
+      "stats": { "baseHp": 920, "atk": 26, "speed": 130, "armor": 4, "range": 360, "radius": 20 },
+      "skills": ["skl_enemy_putrid_archer_arrow"],
+      "drops": { "gold": 18, "exp": 35 }
+    },
+    {
+      "id": "enemy_guillotine_executioner",
+      "name_zh": "巨刃处决者",
+      "name_en": "Guillotine Executioner",
+      "aiType": "delayed-executioner",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_bone_forge", "biome_spire_ruins"],
+      "stats": { "baseHp": 160, "atk": 28, "speed": 85, "armor": 4, "range": 95, "radius": 18, "poise": 100 },
+      "behavior": {
+        "states": ["stalk", "lock-on", "execute", "recover"],
+        "triggerDist": 110,
+        "reticleShrinkSec": 1.2,
+        "lockSnapSec": 1.0,
+        "parryWindowSec": 0.35,
+        "dodgeWindowSec": 0.18,
+        "parryPoiseBreakStunSec": 2.5,
+        "perfectDodgeConfuseSec": 2.2,
+        "cataclysmicDamageMul": 2.8
+      },
+      "skills": ["skl_enemy_executioner_guillotine_strike"],
+      "drops": { "gold": 12, "exp": 22, "specialChance": 0.15, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 32, "upgradePrices": [25, 40], "upgradeMul": [ { "hpMul": 1.30, "atkMul": 1.25 }, { "hpMul": 1.65, "atkMul": 1.55 } ] }
+    },
+    {
+      "id": "enemy_armored_shock_trooper",
+      "name_zh": "碎岩铁甲冲击兵",
+      "name_en": "Armored Shock Trooper",
+      "aiType": "shock-charger",
+      "linked_biomes": ["biome_bone_forge", "biome_briar_wilds", "biome_spire_ruins"],
+      "stats": { "baseHp": 115, "atk": 26, "speed": 85, "chargeSpeed": 600, "armor": 5, "range": 480, "radius": 18, "poise": 120 },
+      "behavior": {
+        "states": ["stalk", "stomp-windup", "charge-rush", "wall-rebound", "poise-break"],
+        "triggerDist": 420,
+        "stompWindupSec": 0.80,
+        "chargeLen": 480,
+        "chargeWidth": 52,
+        "chargeSpeed": 600,
+        "parryWindowSec": 0.35,
+        "parryPoiseBreakStunSec": 3.0,
+        "wallCrashStunSec": 1.8,
+        "knockbackPx": 240
+      },
+      "skills": ["skl_enemy_shock_trooper_ram"],
+      "drops": { "gold": 8, "exp": 14, "specialChance": 0.12, "specialDrop": "armor_plate" },
+      "commander": { "cost": 28, "upgradePrices": [22, 36], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_magnetic_geomancer",
+      "name_zh": "地磁塑能秘术师",
+      "name_en": "Magnetic Geomancer",
+      "aiType": "geomancer-vortex",
+      "linked_biomes": ["biome_bone_forge", "biome_echo_corridor", "biome_tidal_caverns"],
+      "stats": { "baseHp": 52, "atk": 14, "speed": 75, "armor": 1, "range": 280, "radius": 14 },
+      "behavior": {
+        "states": ["hover-kite", "cast-vortex", "fire-lodestone"],
+        "standoffDist": [220, 320],
+        "vortexRadius": 180,
+        "vortexCoreRadius": 50,
+        "vortexDurationSec": 5.0,
+        "pullSpeed": 220,
+        "repelSpeed": 240,
+        "coreDps": 8,
+        "coreSlow": 0.35,
+        "dispelOnLodestoneReflect": true
+      },
+      "skills": ["skl_enemy_geomancer_magnetic_vortex", "skl_enemy_geomancer_lodestone_bolt"],
+      "drops": { "gold": 10, "exp": 18, "specialChance": 0.15, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 30, "upgradePrices": [24, 38], "upgradeMul": [ { "hpMul": 1.25, "atkMul": 1.20 }, { "hpMul": 1.60, "atkMul": 1.50 } ] }
+    },
+    {
+      "id": "enemy_archmage_evoker",
+      "name_zh": "极渊大能魔导师",
+      "name_en": "Archmage Evoker",
+      "aiType": "evoker-barrage",
+      "linked_biomes": ["biome_spire_ruins", "biome_echo_corridor", "biome_drowned_necropolis"],
+      "stats": { "baseHp": 450, "atk": 22, "speed": 60, "armor": 3, "range": 450, "radius": 22, "poise": 200 },
+      "behavior": {
+        "states": ["channel-cross-beams", "fire-plasma-missiles", "cascade-comets", "exhaustion-recovery"],
+        "barrageCycleSec": 8.8,
+        "crossBeamDurationSec": 3.2,
+        "crossBeamRotationRadPerSec": 0.65,
+        "homingPlasmaCount": 3,
+        "homingTurnRate": 7.2,
+        "cometStrikesCount": 3,
+        "exhaustionDowntimeSec": 2.8,
+        "exhaustionArmorPenalty": 2
+      },
+      "skills": ["skl_enemy_evoker_cross_beams", "skl_enemy_evoker_homing_plasma", "skl_enemy_evoker_comet_cascade"],
+      "drops": { "gold": 24, "exp": 40, "specialChance": 0.25, "specialDrop": "cycle_fragment" },
+      "commander": { "cost": 48, "upgradePrices": [38, 60], "upgradeMul": [ { "hpMul": 1.30, "atkMul": 1.25 }, { "hpMul": 1.65, "atkMul": 1.55 } ] }
+    }
+  ],
+  "bosses": [
+    {
+      "id": "boss_dark_fairy",
+      "name_zh": "暗林妖精",
+      "name_en": "Dark Fairy",
+      "linked_biomes": ["biome_briar_wilds"],
+      "stats": { "baseHp": 2800, "atk": 32, "speed": 130, "armor": 2, "radius": 40, "floating": true },
+      "hpMulFormula": "bossHpMul(w) = 1.9^((w-5)/5)",
+      "phases": [
+        {
+          "id": "P1",
+          "hpRatioAbove": 0.70,
+          "skills": ["skl_boss_dark_fairy_spore_volley"],
+          "summon": { "intervalSec": 10.0, "minionTypeId": "enemy_burst_spore_bug", "count": 3 }
+        },
+        {
+          "id": "P2",
+          "hpRatioRange": [0.50, 0.70],
+          "skills": ["skl_boss_dark_fairy_light_rain"]
+        },
+        {
+          "id": "P3",
+          "hpRatioAtMost": 0.50,
+          "skills": ["skl_boss_dark_fairy_thicket_wall"]
+        }
+      ],
+      "drops": { "goldBase": 120, "expBase": 400, "ember": 3, "note": "金币/经验 = round(base × bossHpMul(w))" }
+    },
+    {
+      "id": "boss_abyssal_colossus",
+      "name_zh": "深渊巨像",
+      "name_en": "Abyssal Colossus",
+      "linked_biomes": ["biome_bone_forge", "biome_drowned_necropolis"],
+      "stats": { "baseHp": 4200, "atk": 42, "speed": 70, "armor": 6, "radius": 56, "floating": false },
+      "hpMulFormula": "bossHpMul(w) = 1.9^((w-5)/5)",
+      "phases": [
+        {
+          "id": "P1",
+          "hpRatioAbove": 0.75,
+          "skills": ["skl_boss_abyssal_colossus_earthshatter"]
+        },
+        {
+          "id": "P2",
+          "hpRatioRange": [0.50, 0.75],
+          "skills": ["skl_boss_abyssal_colossus_shield_wall"]
+        },
+        {
+          "id": "P3",
+          "hpRatioAtMost": 0.50,
+          "skills": ["skl_boss_abyssal_colossus_reassemble"]
+        }
+      ],
+      "drops": { "goldBase": 120, "expBase": 400, "ember": 3, "note": "金币/经验 = round(base × bossHpMul(w))" }
+    },
+    {
+      "id": "boss_king_of_bones",
+      "name_zh": "万骨之王",
+      "name_en": "King of Ten Thousand Bones",
+      "linked_biomes": ["biome_drowned_necropolis", "biome_spire_ruins"],
+      "stats": { "baseHp": 3200, "atk": 36, "speed": 85, "armor": 4, "radius": 48, "floating": false },
+      "hpMulFormula": "bossHpMul(w) = 1.9^((w-5)/5)",
+      "phases": [
+        {
+          "id": "P1",
+          "hpRatioAbove": 0.66,
+          "skills": ["skl_boss_king_of_bones_bone_tide"]
+        },
+        {
+          "id": "P2",
+          "hpRatioRange": [0.50, 0.66],
+          "skills": ["skl_boss_king_of_bones_spear_wall"]
+        },
+        {
+          "id": "P3",
+          "hpRatioAtMost": 0.50,
+          "skills": ["skl_boss_king_of_bones_oath_call"]
+        }
+      ],
+      "drops": { "goldBase": 120, "expBase": 400, "ember": 3, "note": "金币/经验 = round(base × bossHpMul(w))" }
+    },
+    {
+      "id": "boss_echo_matriarch",
+      "name_zh": "渊心回响",
+      "name_en": "Echo Matriarch",
+      "linked_biomes": ["biome_echo_corridor", "biome_spire_ruins"],
+      "stats": { "baseHp": 3800, "atk": 38, "speed": 110, "armor": 3, "radius": 44, "floating": false },
+      "hpMulFormula": "bossHpMul(w) = 1.9^((w-5)/5)",
+      "phases": [
+        {
+          "id": "P1",
+          "hpRatioAbove": 0.60,
+          "skills": ["skl_boss_echo_matriarch_mirror"]
+        },
+        {
+          "id": "P2",
+          "hpRatioRange": [0.30, 0.60],
+          "skills": ["skl_boss_echo_matriarch_layer"]
+        },
+        {
+          "id": "P3",
+          "hpRatioAtMost": 0.30,
+          "skills": ["skl_boss_echo_matriarch_true_name"],
+          "requireEmber": 20,
+          "fallback": "余辉不足时停留 P2 循环"
+        }
+      ],
+      "drops": { "goldBase": 120, "expBase": 400, "ember": 10, "note": "击破掉落本轮最完整轮回残页；金币/经验 = round(base × bossHpMul(w))" }
+    },
+    {
+      "id": "boss_cinder_overlord",
+      "name_zh": "熔火魔君",
+      "name_en": "Cinder Overlord",
+      "linked_biomes": ["biome_bone_forge"],
+      "stats": { "baseHp": 4500, "atk": 45, "speed": 95, "armor": 5, "radius": 52, "floating": false },
+      "hpMulFormula": "bossHpMul(w) = 1.9^((w-5)/5)",
+      "phases": [
+        { "id": "P1", "hpRatioAbove": 0.50, "skills": ["skl_boss_abyssal_colossus_earthshatter"] },
+        { "id": "P2", "hpRatioAtMost": 0.50, "skills": ["skl_boss_king_of_bones_collapse"] }
+      ],
+      "drops": { "goldBase": 150, "expBase": 500, "ember": 5 }
+    },
+    {
+      "id": "boss_bone_emperor",
+      "name_zh": "万骨始皇",
+      "name_en": "Primordial Bone Emperor",
+      "linked_biomes": ["biome_spire_ruins"],
+      "stats": { "baseHp": 5800, "atk": 52, "speed": 100, "armor": 6, "radius": 56, "floating": false },
+      "hpMulFormula": "bossHpMul(w) = 1.9^((w-5)/5)",
+      "phases": [
+        { "id": "P1", "hpRatioAbove": 0.66, "skills": ["skl_boss_king_of_bones_bone_tide"] },
+        { "id": "P2", "hpRatioRange": [0.33, 0.66], "skills": ["skl_boss_king_of_bones_spear_wall"] },
+        { "id": "P3", "hpRatioAtMost": 0.33, "skills": ["skl_boss_king_of_bones_collapse"] }
+      ],
+      "drops": { "goldBase": 200, "expBase": 800, "ember": 12 }
+    }
+  ]
+}

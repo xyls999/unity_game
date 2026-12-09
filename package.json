@@ -1,0 +1,31 @@
+{
+  "name": "echoes-of-the-deep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Echoes of the Deep — authoritative Colyseus network base (Phaser 3 client planned). Network/sync foundation only; combat, economy, drops and waves are reserved extension points.",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/client"
+  ],
+  "scripts": {
+    "build": "npm run build:shared && npm run build:server && npm run build:client",
+    "build:shared": "npm run build -w @echoes/shared",
+    "build:server": "npm run build -w @echoes/shared && npm run build -w @echoes/server",
+    "build:client": "npm run build -w @echoes/client",
+    "dev:server": "npm run dev -w @echoes/server",
+    "dev:client": "npm run dev -w @echoes/client",
+    "start:server": "npm run start -w @echoes/server",
+    "build:tests": "tsc -p tests/network/tsconfig.json",
+    "test": "npm run build:shared && npm run build:server && npm run build:tests && node --test --test-force-exit tests/network/dist/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@colyseus/schema": "3.0.76",
+    "@types/node": "20.19.43",
+    "colyseus.js": "0.16.22",
+    "typescript": "7.0.2"
+  }
+}

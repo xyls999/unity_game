@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-08T13:50:01.788Z",
+  "totalManifestEntries": 69,
+  "aiGeneratedCount": 29,
+  "categoryCounts": {
+    "scenes": 2,
+    "heroes": 9,
+    "commanders": 1,
+    "bosses": 4,
+    "biomes": 6,
+    "enemies": 21,
+    "tiles": 5,
+    "sprites": 2,
+    "ui": 6,
+    "vfx": 13
+  },
+  "missingFiles": [],
+  "remoteRuntimeUrls": [],
+  "remainingGaps": {
+    "enemyPortraitsMissing": [
+      "enemy_summon_weaver",
+      "enemy_sniping_wraith",
+      "enemy_berserk_wolf",
+      "enemy_molten_forgeling",
+      "enemy_sting_jelly",
+      "enemy_briar_maiden",
+      "enemy_shadow_lurker"
+    ],
+    "otherGaps": [
+      "icons (skills/items/buildings/currency)",
+      "boss vfx sequences"
+    ]
+  },
+  "ok": true
+}

@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "contractName": "echoes-of-the-deep-network-contract",
+    "contractVersion": "1.0.0",
+    "lastUpdated": "2026-12-08",
+    "protocol": "colyseus-0.16",
+    "transport": "websocket",
+    "authority": "server-authoritative; client sends intent only, server owns all state truth",
+    "runtime": {
+      "node": ">=18",
+      "client": "browser",
+      "localVerifiedNode": "v20.20.2"
+    },
+    "pinnedDependencies": {
+      "client": {
+        "phaser": "3.90.0",
+        "colyseus.js": "0.16.22",
+        "@colyseus/schema": "3.0.76"
+      },
+      "server": {
+        "colyseus": "0.16.5",
+        "@colyseus/core": "0.16.26",
+        "@colyseus/ws-transport": "0.16.5",
+        "@colyseus/schema": "3.0.76"
+      }
+    },
+    "timing": {
+      "serverTickRateHz": 20,
+      "tickDtMs": 50,
+      "snapshotRateHz": 20,
+      "snapshotBufferMax": 3,
+      "interpolationDelayMs": 50,
+      "reconnectGraceMs": 30000,
+      "inputSeqStart": 1
+    },
+    "compatibility": {
+      "contractVersionMustMatch": true,
+      "configVersionCheckedInLobby": true,
+      "schemaMajorMustMatch": 3
+    }
+  },
+  "enums": {
+    "mode": ["solo", "duo", "commander"],
+    "phase": ["lobby", "playing", "intermission", "upgrade", "shop", "gameover"],
+    "role": ["hero", "commander", "director-ai"],
+    "entityKind": ["hero", "monster", "drop"],
+    "team": ["hero", "commander"],
+    "entityState": ["idle", "move", "attack", "skill", "dead"],
+    "winner": ["", "heroes", "commander"],
+    "endReason": ["", "all_heroes_dead", "survived_target_wave", "quit"],
+    "frequency": ["once", "on-demand", "on-demand-rate-limited", "continuous-20hz", "event-driven", "state-20hz"]
+  },
+  "state": {
+    "root": "RoomState",
+    "description": "Authoritative schema broadcast via Colyseus schema diffs at 20 Hz. Client mirrors read-only; never writes these fields.",
+    "fields": [
+      { "name": "contractVersion", "type": "string", "required": true, "owner": "server", "sync": "state-20hz", "description": "Protocol/contract version, must equal meta.contractVersion." },
+      { "name": "configVersion", "type": "string", "required": true, "owner": "server", "sync": "state-20hz", "description": "Hash of loaded balance/config JSON; compared in lobby." },
+      { "name": "mode", "type": "enum<mode>", "required": true, "owner": "server", "sync": "state-20hz" },
+      { "name": "phase", "type": "enum<phase>", "required": true, "owner": "server", "sync": "state-20hz" },
+      { "name": "wave", "type": "int32", "required": true, "owner": "server", "sync": "state-20hz", "validation": ">= 0" },
+      { "name": "waveTimer", "type": "int32", "required": true, "owner": "server", "sync": "state-20hz", "validation": ">= 0, seconds remaining in current phase" },
+      { "name": "tick", "type": "int32", "required": true, "owner": "server", "sync": "state-20hz", "validation": "monotonic, authoritative fixed-tick counter" },
+      { "name": "winner", "type": "enum<winner>", "required": true, "owner": "server", "sync": "state-20hz" },
+      { "name": "endReason", "type": "enum<endReason>", "required": true, "owner": "server", "sync": "state-20hz" },
+      { "name": "commanderGold", "type": "int32", "required": true, "owner": "server", "sync": "state-20hz", "validation": ">= 0, commander ledger" },
+      { "name": "heroesAlive", "type": "int32", "required": true, "owner": "server", "sync": "state-20hz", "validation": ">= 0" },
+      { "name": "players", "type": "MapSchema<PlayerState>", "required": true, "owner": "server", "sync": "state-20hz", "key": "sessionId" },
+      { "name": "entities", "type": "MapSchema<EntityState>", "required": true, "owner": "server", "sync": "state-20hz", "key": "entityId", "description": "Heroes, monsters, persistent drops. Ephemeral projectiles and damage numbers are excluded from schema." }
+    ],
+    "collections": {
+      "PlayerState": [
+        { "name": "sessionId", "type": "string", "required": true, "owner": "server" },
+        { "name": "slot", "type": "int32", "required": true, "validation": "0..2 by mode" },
+        { "name": "role", "type": "enum<role>", "required": true, "owner": "server" },
+        { "name": "heroClass", "type": "string", "required": false, "owner": "server", "description": "Catalog key from heroes.json; empty for commander." },
+        { "name": "ready", "type": "boolean", "required": true, "owner": "server" },
+        { "name": "connected", "type": "boolean", "required": true, "owner": "server" },
+        { "name": "name", "type": "string", "required": true, "validation": "1..16 chars" },
+        { "name": "heroGold", "type": "int32", "required": true, "owner": "server", "validation": ">= 0" },
+        { "name": "level", "type": "int32", "required": true, "owner": "server", "validation": ">= 1" },
+        { "name": "exp", "type": "int32", "required": true, "owner": "server", "validation": ">= 0" },
+        { "name": "selectedUpgrades", "type": "ArraySchema<string>", "required": true, "owner": "server", "description": "Upgrade ids applied to this hero." }
+      ],
+      "EntityState": [
+        { "name": "id", "type": "string", "required": true, "owner": "server" },
+        { "name": "kind", "type": "enum<entityKind>", "required": true, "owner": "server" },
+        { "name": "typeId", "type": "string", "required": true, "owner": "server", "description": "Catalog key: hero class / monster type / drop id." },
+        { "name": "team", "type": "enum<team>", "required": true, "owner": "server" },
+        { "name": "x", "type": "float32", "required": true, "owner": "server", "validation": "within map bounds" },
+        { "name": "y", "type": "float32", "required": true, "owner": "server", "validation": "within map bounds" },
+        { "name": "hp", "type": "int32", "required": true, "owner": "server", "validation": "0..maxHp" },
+        { "name": "maxHp", "type": "int32", "required": true, "owner": "server", "validation": ">= 1" },
+        { "name": "level", "type": "int32", "required": true, "owner": "server", "validation": ">= 1" },
+        { "name": "state", "type": "enum<entityState>", "required": true, "owner": "server" },
+        { "name": "targetId", "type": "string", "required": false, "owner": "server", "description": "Target entity id; empty string if none." },
+        { "name": "lastDamageTick", "type": "int32", "required": true, "owner": "server", "validation": ">= 0" }
+      ]
+    }
+  },
+  "messages": {
+    "clientToServer": [
+      {
+        "name": "join-room",
+        "direction": "client->server",
+        "frequency": "once",
+        "sender": "any",
+        "description": "Create a room (mode chosen) or join an existing room by code; supports reconnect.",
+        "payload": [
+          { "field": "mode", "type": "enum<mode>", "required": true, "validation": "required for create; ignored for code join" },
+          { "field": "roomCode", "type": "string", "required": false, "validation": "6 uppercase A-Z excluding ambiguous letters; present when joining" },
+          { "field": "reconnectSessionId", "type": "string", "required": false, "description": "Stored sessionId from localStorage; present on reconnect." },
+          { "field": "name", "type": "string", "required": true, "validation": "1..16 chars, trimmed" },
+          { "field": "contractVersion", "type": "string", "required": true, "validation": "must equal server meta.contractVersion" }
+        ],
+        "validation": [
+          "Mode whitelist enforced",
+          "Room code exists and is not full or closed",
+          "Reconnect sessionId matches an expired-but-grace-held session",
+          "Contract version mismatch rejects with CONTRACT_MISMATCH"
+        ],
+        "reply": "room-joined | error"
+      },
+      {
+        "name": "select-role",
+        "direction": "client->server",
+        "frequency": "once",
+        "sender": "any",
+        "description": "Claim hero or commander role in lobby.",
+        "payload": [
+          { "field": "role", "type": "enum<role>", "required": true, "validation": "'commander' accepted only in commander mode and only if free" }
+        ],
+        "validation": [
+          "Phase must be lobby",
+          "Role slot free; no role swap after playing",
+          "Ownership: session acts on its own slot"
+        ],
+        "reply": "role-accepted | error"
+      },
+      {
+        "name": "select-hero",
+        "direction": "client->server",
+        "frequency": "once",
+        "sender": "hero",
+        "description": "Pick hero class from server catalog.",
+        "payload": [
+          { "field": "heroClass", "type": "string", "required": true, "validation": "exists in heroes.json catalog" }
+        ],
+        "validation": ["Phase must be lobby", "Sender role is hero", "Catalog id whitelisted"],
+        "reply": "state update (PlayerState.heroClass) | error"
+      },
+      {
+        "name": "ready-toggle",
+        "direction": "client->server",
+        "frequency": "on-demand",
+        "sender": "any",
+        "description": "Toggle ready flag for this slot.",
+        "payload": [
+          { "field": "ready", "type": "boolean", "required": true }
+        ],
+        "validation": ["Phase must be lobby", "Role and class selected before ready"],
+        "reply": "state update (PlayerState.ready) | error"
+      },
+      {
+        "name": "move-command",
+        "direction": "client->server",
+        "frequency": "continuous-20hz",
+        "sender": "hero",
+        "description": "Movement intent: direction vector held by the client. Server integrates authoritatively.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session, starts at 1" },
+          { "field": "tick", "type": "int32", "required": true, "description": "Snapshot tick the intent was built against." },
+          { "field": "dirX", "type": "float32", "required": true, "validation": "-1..1" },
+          { "field": "dirY", "type": "float32", "required": true, "validation": "-1..1" },
+          { "field": "held", "type": "boolean", "required": true }
+        ],
+        "validation": [
+          "Sender controls an alive hero entity",
+          "Vector magnitude <= 1; normalized server-side",
+          "Seq monotonic; duplicates discarded; stale snapshot beyond window rejected",
+          "Rate capped at 20 messages/sec per session",
+          "Per-tick displacement clamped to maxSpeed * tickDt * tolerance"
+        ],
+        "reply": "none (authoritative state mirror) | error"
+      },
+      {
+        "name": "activate-skill",
+        "direction": "client->server",
+        "frequency": "on-demand-rate-limited",
+        "sender": "hero",
+        "description": "Cast active skill at a target point.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session" },
+          { "field": "tick", "type": "int32", "required": true },
+          { "field": "skillId", "type": "string", "required": true, "validation": "exists in skills.json" },
+          { "field": "targetX", "type": "float32", "required": true, "validation": "within map bounds" },
+          { "field": "targetY", "type": "float32", "required": true, "validation": "within map bounds" }
+        ],
+        "validation": [
+          "Phase playing; hero alive",
+          "Skill off cooldown and resource cost met",
+          "Target within skill range/line-of-effect",
+          "Rate limited by server-side cooldown"
+        ],
+        "reply": "event-combat | state update | error"
+      },
+      {
+        "name": "choose-upgrade",
+        "direction": "client->server",
+        "frequency": "on-demand",
+        "sender": "hero",
+        "description": "Pick one of the three offered upgrades.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session" },
+          { "field": "optionId", "type": "string", "required": true, "validation": "must be one of the ids in the current upgrade-offers" }
+        ],
+        "validation": ["Phase upgrade", "Option belongs to current offer set", "One choice per offer"],
+        "reply": "state update (selectedUpgrades) | error"
+      },
+      {
+        "name": "shop-buy",
+        "direction": "client->server",
+        "frequency": "on-demand",
+        "sender": "hero",
+        "description": "Purchase shop item, building, or class change in intermission shop.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session" },
+          { "field": "entryId", "type": "string", "required": true, "validation": "exists in shop.json catalog" },
+          { "field": "kind", "type": "string", "required": true, "validation": "'item' | 'building' | 'class-change'" }
+        ],
+        "validation": [
+          "Phase shop or intermission",
+          "Sufficient hero gold",
+          "Eligibility: class-change target unlocked; building slot available",
+          "No duplicate purchase of unique entry"
+        ],
+        "reply": "event-economy | state update | error"
+      },
+      {
+        "name": "commander-buy-monster",
+        "direction": "client->server",
+        "frequency": "on-demand-rate-limited",
+        "sender": "commander",
+        "description": "Spend commander gold to add a monster to the pending formation.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session" },
+          { "field": "typeId", "type": "string", "required": true, "validation": "exists in monsters.json" },
+          { "field": "lane", "type": "int32", "required": true, "validation": "0..laneCount-1" },
+          { "field": "slotIndex", "type": "int32", "required": true, "validation": "0..formationSlots-1" }
+        ],
+        "validation": [
+          "Mode commander; sender role commander",
+          "Sufficient commander gold",
+          "Slot free; unit population within ceiling"
+        ],
+        "reply": "state update (entities/commanderGold) | error"
+      },
+      {
+        "name": "deploy-formation",
+        "direction": "client->server",
+        "frequency": "on-demand",
+        "sender": "commander",
+        "description": "Commit the pending formation positions before release.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session" },
+          { "field": "placements", "type": "array", "required": true, "validation": "non-empty; max formationSlots", "items": [
+            { "field": "entityId", "type": "string", "required": true, "validation": "pending monster owned by this commander" },
+            { "field": "x", "type": "float32", "required": true, "validation": "spawn zone bounds" },
+            { "field": "y", "type": "float32", "required": true, "validation": "spawn zone bounds" },
+            { "field": "lane", "type": "int32", "required": true, "validation": "0..laneCount-1" }
+          ] }
+        ],
+        "validation": ["Mode commander; sender role commander", "Placement inside spawn zone", "No overlapping locked slots"],
+        "reply": "state update | error"
+      },
+      {
+        "name": "commander-upgrade-unit",
+        "direction": "client->server",
+        "frequency": "on-demand",
+        "sender": "commander",
+        "description": "Upgrade a monster type or deployed unit.",
+        "payload": [
+          { "field": "seq", "type": "int32", "required": true, "validation": "monotonic per session" },
+          { "field": "target", "type": "string", "required": true, "validation": "typeId or entityId owned by this commander" },
+          { "field": "upgradeId", "type": "string", "required": true, "validation": "exists in monster upgrade path" }
+        ],
+        "validation": [
+          "Mode commander; sender role commander",
+          "Sufficient commander gold",
+          "Current upgrade level permits the requested next step"
+        ],
+        "reply": "state update | error"
+      },
+      {
+        "name": "pause-toggle",
+        "direction": "client->server",
+        "frequency": "on-demand",
+        "sender": "any",
+        "description": "Request server-side pause/resume.",
+        "payload": [
+          { "field": "paused", "type": "boolean", "required": true }
+        ],
+        "validation": ["Phase playing; lobby/gameover pause rejected", "Server applies the state; client cannot self-pause"],
+        "reply": "paused | error"
+      },
+      {
+        "name": "leave-room",
+        "direction": "client->server",
+        "frequency": "once",
+        "sender": "any",
+        "description": "Voluntary disconnect notice before closing socket.",
+        "payload": [],
+        "validation": ["Session bound to a slot"],
+        "reply": "none"
+      }
+    ],
+    "serverToClient": [
+      {
+        "name": "room-joined",
+        "direction": "server->client",
+        "frequency": "once",
+        "sender": "server",
+        "description": "Ack of successful join/reconnect; initial room context and catalogs.",
+        "payload": [
+          { "field": "roomCode", "type": "string", "required": true },
+          { "field": "mode", "type": "enum<mode>", "required": true },
+          { "field": "sessionId", "type": "string", "required": true },
+          { "field": "slots", "type": "array", "required": true, "items": [{ "field": "slot", "type": "int32" }, { "field": "role", "type": "enum<role>" }, { "field": "occupied", "type": "boolean" }] },
+          { "field": "catalogs", "type": "object", "required": true, "description": "Hero/monster/shop/skill catalog snapshots for this mode." },
+          { "field": "reconnected", "type": "boolean", "required": true }
+        ],
+        "validation": ["Client stores sessionId and roomCode for reconnect"],
+        "reply": "state stream begins"
+      },
+      {
+        "name": "role-accepted",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "payload": [
+          { "field": "slot", "type": "int32", "required": true },
+          { "field": "role", "type": "enum<role>", "required": true }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "phase-changed",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "payload": [
+          { "field": "phase", "type": "enum<phase>", "required": true },
+          { "field": "wave", "type": "int32", "required": true, "validation": ">= 0" },
+          { "field": "waveTimer", "type": "int32", "required": true, "validation": ">= 0 seconds" },
+          { "field": "reason", "type": "string", "required": false }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "upgrade-offers",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "description": "Three choices offered on level-up.",
+        "payload": [
+          { "field": "options", "type": "array", "required": true, "validation": "exactly 3", "items": [{ "field": "optionId", "type": "string" }, { "field": "type", "type": "string" }, { "field": "title", "type": "string" }, { "field": "description", "type": "string" }] }
+        ],
+        "validation": [],
+        "reply": "choose-upgrade"
+      },
+      {
+        "name": "shop-catalog",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "description": "Current intermission shop listing with prices and eligibility.",
+        "payload": [
+          { "field": "items", "type": "array", "required": true, "items": [{ "field": "entryId", "type": "string" }, { "field": "kind", "type": "string" }, { "field": "price", "type": "int32" }, { "field": "locked", "type": "boolean" }] }
+        ],
+        "validation": [],
+        "reply": "shop-buy"
+      },
+      {
+        "name": "commander-catalog",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "description": "Monster roster, costs, and upgrade paths for the commander.",
+        "payload": [
+          { "field": "units", "type": "array", "required": true, "items": [{ "field": "typeId", "type": "string" }, { "field": "cost", "type": "int32" }, { "field": "upgradePath", "type": "array" }] }
+        ],
+        "validation": [],
+        "reply": "commander-buy-monster | commander-upgrade-unit"
+      },
+      {
+        "name": "event-combat",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "description": "Combat resolution events for VFX and damage numbers. Authoritative results only.",
+        "payload": [
+          { "field": "tick", "type": "int32", "required": true },
+          { "field": "sourceId", "type": "string", "required": true },
+          { "field": "targetId", "type": "string", "required": true },
+          { "field": "amount", "type": "int32", "required": true, "validation": ">= 0" },
+          { "field": "crit", "type": "boolean", "required": true },
+          { "field": "kind", "type": "string", "required": true, "validation": "'attack' | 'skill' | 'death'" },
+          { "field": "skillId", "type": "string", "required": false }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "event-economy",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "description": "Gold ledger changes: income (damage/kill bounty) and expenses.",
+        "payload": [
+          { "field": "ledger", "type": "string", "required": true, "validation": "'hero' | 'commander'" },
+          { "field": "sessionId", "type": "string", "required": false, "description": "Hero ledger owner; empty for shared." },
+          { "field": "amount", "type": "int32", "required": true, "description": "Positive income, negative expense." },
+          { "field": "reason", "type": "string", "required": true, "validation": "'damage_income' | 'kill_bounty' | 'wave_clear' | 'purchase' | 'upgrade'" },
+          { "field": "balanceAfter", "type": "int32", "required": true, "validation": ">= 0" }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "event-drop",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "payload": [
+          { "field": "dropId", "type": "string", "required": true },
+          { "field": "typeId", "type": "string", "required": true },
+          { "field": "x", "type": "float32", "required": true },
+          { "field": "y", "type": "float32", "required": true },
+          { "field": "action", "type": "string", "required": true, "validation": "'spawn' | 'pickup' | 'despawn'" },
+          { "field": "pickedUpBy", "type": "string", "required": false }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "event-wave",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "payload": [
+          { "field": "action", "type": "string", "required": true, "validation": "'start' | 'clear' | 'intermission'" },
+          { "field": "wave", "type": "int32", "required": true, "validation": ">= 1" },
+          { "field": "remaining", "type": "int32", "required": false, "validation": ">= 0" }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "paused",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "payload": [
+          { "field": "paused", "type": "boolean", "required": true },
+          { "field": "requesterId", "type": "string", "required": false }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "game-over",
+        "direction": "server->client",
+        "frequency": "once",
+        "sender": "server",
+        "description": "Final match result; room enters settle window then closes.",
+        "payload": [
+          { "field": "winner", "type": "enum<winner>", "required": true },
+          { "field": "endReason", "type": "enum<endReason>", "required": true },
+          { "field": "wave", "type": "int32", "required": true },
+          { "field": "stats", "type": "object", "required": true, "description": "Per-session kills, damage, gold, level." }
+        ],
+        "validation": [],
+        "reply": "none"
+      },
+      {
+        "name": "error",
+        "direction": "server->client",
+        "frequency": "event-driven",
+        "sender": "server",
+        "description": "Rejected request; no state mutation occurred.",
+        "payload": [
+          { "field": "code", "type": "string", "required": true, "validation": "see errorCodes" },
+          { "field": "message", "type": "string", "required": true },
+          { "field": "refSeq", "type": "int32", "required": false, "description": "Echoed seq of rejected input when applicable." }
+        ],
+        "validation": [],
+        "reply": "none"
+      }
+    ]
+  },
+  "errorCodes": [
+    "INVALID_PAYLOAD",
+    "UNKNOWN_MESSAGE",
+    "CONTRACT_MISMATCH",
+    "MODE_MISMATCH",
+    "ROOM_FULL",
+    "ROOM_CLOSED",
+    "ROOM_NOT_FOUND",
+    "ROLE_NOT_ELIGIBLE",
+    "SLOT_TAKEN",
+    "NOT_IN_PHASE",
+    "NOT_YOUR_TURN",
+    "INSUFFICIENT_FUNDS",
+    "UNKNOWN_CATALOG_ID",
+    "ON_COOLDOWN",
+    "OUT_OF_RANGE",
+    "INVALID_TARGET",
+    "STALE_INPUT",
+    "DUPLICATE_SEQ",
+    "RATE_LIMITED",
+    "RECONNECT_EXPIRED",
+    "SESSION_NOT_FOUND"
+  ],
+  "validationGlobals": {
+    "seq": "int32 monotonic per session; duplicates discarded; stale snapshots rejected beyond the tick window.",
+    "ownership": "A session may mutate only its own slot and role-eligible entities.",
+    "phaseGating": "Every action declares the phases in which it is legal; server rejects otherwise.",
+    "bounds": "All coordinates and numeric stats clamped to config-defined bounds before state write.",
+    "rateLimit": "Continuous messages capped at 20/sec per session; action messages bounded by server cooldowns.",
+    "truthSource": "Balances, HP, positions, kills, drops, and wave timing are server-owned; client payloads cannot set them.",
+    "unknownFields": "Rejected or ignored; payload decodes against declared schema only."
+  }
+}

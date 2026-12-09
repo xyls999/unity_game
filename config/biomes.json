@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "note": "视觉键供 assets/manifest.json 与 VFX/SFX 查表；障碍与危险区由 geometry.json 通用规则按种子布点，本表给区域倾向与参数。"
+  },
+  "biomes": [
+    {
+      "id": "biome_drowned_necropolis",
+      "name_zh": "溺亡墓园",
+      "name_en": "Drowned Necropolis",
+      "depth": "浅层",
+      "visual": {
+        "palette": ["#3a4a52", "#5c7a6a", "#22303a"],
+        "tileKey": "bg_drowned_necropolis",
+        "ambienceVfx": "vfx_biome_drowned_necropolis_water",
+        "ambienceSfx": "sfx_biome_drowned_necropolis_water",
+        "motifs": ["齐踝黑水", "歪斜墓碑", "浮棺", "慢半拍倒影"]
+      },
+      "obstacles": { "kind": "tombstone", "countRange": [8, 12], "radiusRange": [30, 60] },
+      "hazards": [],
+      "spawn_tendency": ["enemy_skeleton_swordsman", "enemy_putrid_archer", "enemy_bone_shieldguard", "enemy_proliferate_slime"],
+      "boss_link": ["boss_king_of_bones"],
+      "narrative_hook": "第一批坠渊死者埋骨地；回声从墓碑后起身，水面先映出不存在的人影。"
+    },
+    {
+      "id": "biome_briar_wilds",
+      "name_zh": "荆棘祭坛荒野",
+      "name_en": "Briar Altar Wilds",
+      "depth": "浅层至中层",
+      "visual": {
+        "palette": ["#6a2f2f", "#8a4a3a", "#3a2a2a"],
+        "tileKey": "bg_briar_wilds",
+        "ambienceVfx": "vfx_biome_briar_wilds_thicket",
+        "ambienceSfx": "sfx_biome_briar_wilds_wind",
+        "motifs": ["缠荆棘石台", "残幡断旗", "暗红植被", "野火花斑"]
+      },
+      "obstacles": { "kind": "altar_boulder", "countRange": [8, 12], "radiusRange": [35, 70] },
+      "hazards": [{ "kind": "briar_thorn", "slow": 0.3, "note": "边缘荆棘接触减速" }],
+      "spawn_tendency": ["enemy_berserk_wolf", "enemy_charger_brute", "enemy_burst_spore_bug", "enemy_priest_healer", "enemy_briar_maiden"],
+      "boss_link": ["boss_dark_fairy"],
+      "narrative_hook": "祭司许愿免坠渊落空后与祭坛一同回显；荆棘朝回声方向生长。"
+    },
+    {
+      "id": "biome_bone_forge",
+      "name_zh": "熔骨工坊",
+      "name_en": "Forge of Molten Bones",
+      "depth": "中层",
+      "visual": {
+        "palette": ["#7a2f1f", "#a85a2a", "#2a1a16"],
+        "tileKey": "bg_bone_forge",
+        "ambienceVfx": "vfx_biome_bone_forge_heat",
+        "ambienceSfx": "sfx_biome_bone_forge_forge",
+        "motifs": ["赤红熔沟", "骸骨构件", "悬锤", "热浪扭曲"]
+      },
+      "obstacles": { "kind": "bone_pile", "countRange": [10, 14], "radiusRange": [30, 80] },
+      "hazards": [{ "kind": "molten_groove", "dps": 8, "note": "地面熔沟持续灼烧，参数同怪物熔沟地形" }],
+      "spawn_tendency": ["enemy_bone_shieldguard", "enemy_molten_forgeling"],
+      "boss_link": ["boss_abyssal_colossus"],
+      "narrative_hook": "骨甲兵器被反复重铸；回声工匠把阵亡者旧甲敲成新甲片。"
+    },
+    {
+      "id": "biome_echo_corridor",
+      "name_zh": "回声回廊",
+      "name_en": "Corridor of Echoes",
+      "depth": "中层至深层",
+      "visual": {
+        "palette": ["#2a3040", "#4a5568", "#1a1f2a"],
+        "tileKey": "bg_echo_corridor",
+        "ambienceVfx": "vfx_biome_echo_corridor_ripple",
+        "ambienceSfx": "sfx_biome_echo_corridor_echo",
+        "motifs": ["重复拱门廊道", "墙面残像", "错位脚步回声", "雾状波纹"]
+      },
+      "obstacles": { "kind": "arch_pillar", "countRange": [10, 14], "radiusRange": [30, 50], "lineArrangement": "廊道两侧等距排列" },
+      "hazards": [],
+      "spawn_tendency": ["enemy_proliferate_slime", "enemy_summon_weaver", "enemy_sniping_wraith", "enemy_shadow_lurker"],
+      "boss_link": ["boss_echo_matriarch"],
+      "narrative_hook": "同一走廊被投影无数次，转角可见上一轮自己的背影；回声在此学会模仿。"
+    },
+    {
+      "id": "biome_tidal_caverns",
+      "name_zh": "潮鸣石窟",
+      "name_en": "Tidal Whisper Caverns",
+      "depth": "中层",
+      "visual": {
+        "palette": ["#24404a", "#3a6a72", "#16282e"],
+        "tileKey": "bg_tidal_caverns",
+        "ambienceVfx": "vfx_biome_tidal_caverns_jelly",
+        "ambienceSfx": "sfx_biome_tidal_caverns_drip",
+        "motifs": ["钟乳石", "暗河反光", "萤光水母", "滴水鼓点"]
+      },
+      "obstacles": { "kind": "stalagmite", "countRange": [8, 12], "radiusRange": [30, 65] },
+      "hazards": [],
+      "spawn_tendency": ["enemy_sting_jelly", "enemy_burst_spore_bug", "enemy_charger_brute"],
+      "boss_link": [],
+      "narrative_hook": "声音走得很慢，远处厮杀声延迟几秒才到；水声带着濒死者低语。"
+    },
+    {
+      "id": "biome_spire_ruins",
+      "name_zh": "渊顶废墟",
+      "name_en": "Spire Ruins of the First Descent",
+      "depth": "深层",
+      "visual": {
+        "palette": ["#1a1a2e", "#3a3a52", "#e88a3a"],
+        "tileKey": "bg_spire_ruins",
+        "ambienceVfx": "vfx_biome_spire_ruins_abyss",
+        "ambienceSfx": "sfx_biome_spire_ruins_wind",
+        "motifs": ["倾倒高塔", "巨大锁链", "破裂望星窗", "深渊俯视压迫"]
+      },
+      "obstacles": { "kind": "chain_rubble", "countRange": [10, 14], "radiusRange": [35, 80] },
+      "hazards": [],
+      "spawn_tendency": ["enemy_sniping_wraith", "enemy_shadow_lurker"],
+      "boss_link": ["boss_king_of_bones", "boss_echo_matriarch"],
+      "narrative_hook": "轮回源头所在；回声越接近生者原貌越记得自己是谁，代理在此最完整显形。"
+    }
+  ]
+}
