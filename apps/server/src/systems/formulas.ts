@@ -16,20 +16,20 @@ export function expToNext(level: number): number {
 
 /** HP multiplier per wave: balanced, moderate progression for smooth combat flow. */
 export function hpMulForWave(wave: number): number {
-  if (wave <= 4) return 1.1 + 0.15 * (wave - 1);
-  if (wave <= 10) return 1.8 * Math.pow(1.06, wave - 4);
-  if (wave <= 20) return 2.6 * Math.pow(1.04, wave - 10);
-  const w20 = 2.6 * Math.pow(1.04, 10);
-  return Math.min(32.0, w20 * (1 + 0.05 * (wave - 20)));
+  if (wave <= 4) return 1.0 + 0.10 * (wave - 1);
+  if (wave <= 10) return 1.3 * Math.pow(1.06, wave - 4);
+  if (wave <= 20) return 2.0 * Math.pow(1.04, wave - 10);
+  const w20 = 2.0 * Math.pow(1.04, 10);
+  return Math.min(28.0, w20 * (1 + 0.04 * (wave - 20)));
 }
 
 /** ATK multiplier per wave: fair, rewarding damage scaling that respects player defense. */
 export function atkMulForWave(wave: number): number {
-  if (wave <= 4) return 1.0 + 0.15 * (wave - 1);
-  if (wave <= 10) return 1.6 * Math.pow(1.05, wave - 4);
-  if (wave <= 20) return 2.2 * Math.pow(1.03, wave - 10);
-  const w20 = 2.2 * Math.pow(1.03, 10);
-  return Math.min(5.0, w20 * (1 + 0.015 * (wave - 20)));
+  if (wave <= 4) return 1.0 + 0.06 * (wave - 1);
+  if (wave <= 10) return 1.24 * Math.pow(1.035, wave - 4);
+  if (wave <= 20) return 1.55 * Math.pow(1.025, wave - 10);
+  const w20 = 1.55 * Math.pow(1.025, 10);
+  return Math.min(4.0, w20 * (1 + 0.012 * (wave - 20)));
 }
 
 /** Exp multiplier per wave, capped at 4.0. */
@@ -50,12 +50,12 @@ export function bossHpMulForWave(wave: number): number {
 
 /** Count budget for a wave: balanced steady horde growth. */
 export function countBudget(wave: number, countFactor: number): number {
-  return roundHalfUp((25 + 7.5 * (wave - 1)) * countFactor);
+  return roundHalfUp((16 + 3.0 * (wave - 1)) * countFactor);
 }
 
 /** Concurrent monster cap, scaled by wave progression up to 140. */
 export function concurrentCap(wave: number, countFactor: number): number {
-  return Math.min(140, roundHalfUp((28 + 6.0 * (wave - 1)) * Math.pow(countFactor, 0.75)));
+  return Math.min(140, roundHalfUp((18 + 5.0 * (wave - 1)) * Math.pow(countFactor, 0.75)));
 }
 
 /** Spawn interval seconds, bounded to [0.25, 1.4]. */

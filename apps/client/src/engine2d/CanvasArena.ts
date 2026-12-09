@@ -875,12 +875,6 @@ export class CanvasArena implements ArenaView {
    const hx=(localX-this.left)*this.scale, hy=(localY-this.top)*this.scale;
    drawBulletTimeScreenDesaturation(c, this.width, this.height, hx, hy, this.bulletTimeAge, this.bulletTimeLife);
   }
-  // Screen-space Stamina Charge UI Pips (Warrior 2, Mage 1, Ranger 3, Assassin 3)
-  if(this.mode==='combat'){
-   const arch: HeroArchetype = this.hero.includes('mage')?'mage':this.hero.includes('ranger')?'ranger':this.hero.includes('assassin')?'assassin':'warrior';
-   const isGuarding = Boolean((window as unknown as { __guardHeld?: boolean }).__guardHeld);
-   drawStaminaChargeUIPips(c, this.width*0.5, this.height-38, arch, this.staminaCharges, this.staminaRechargeRatio, this.staminaSurgeTimer, this.t, isGuarding, this.guardBreakTimer);
-  }
   this.surface.dataset.area=firstActStage(wave)?.title??biome;
  }
 

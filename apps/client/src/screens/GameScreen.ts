@@ -691,7 +691,7 @@ export class GameScreen {
 
         <div class="px-action-sep"></div>
         ${[
-          { id: 'item_shuriken', key: 'G', label: '飞镖', icon: '/assets/art/icons/icon_sword.png' },
+          { id: 'item_shuriken', key: 'G', label: '飞镖', icon: `${FRAME_DIR}/weapon_knife.png` },
           { id: 'item_mine', key: 'T', label: '地雷', icon: '/assets/art/icons/icon_bomb.png' },
           { id: 'item_turret', key: 'Y', label: '弩炮', icon: '/assets/art/icons/icon_turret.png' },
         ].map(item => {
