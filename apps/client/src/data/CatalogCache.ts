@@ -69,12 +69,13 @@ class CatalogCacheImpl {
   async load(): Promise<void> {
     if (this.loaded) return;
     this.loaded = true;
+    const base = (import.meta.env.BASE_URL ?? "./").replace(/\/$/, "") + "/";
     const [heroes, monsters, skills, upgrades, biomes] = await Promise.all([
-      fetch("/config/heroes.json",{cache:'no-cache'}).then((r) => r.json()),
-      fetch("/config/monsters.json").then((r) => r.json()),
-      fetch("/config/skills.json", {cache: 'no-cache'}).then((r) => r.json()),
-      fetch("/config/upgrades.json").then((r) => r.json()),
-      fetch("/config/biomes.json").then((r) => r.json()),
+      fetch(`${base}config/heroes.json`,{cache:'no-cache'}).then((r) => r.json()),
+      fetch(`${base}config/monsters.json`).then((r) => r.json()),
+      fetch(`${base}config/skills.json`, {cache: 'no-cache'}).then((r) => r.json()),
+      fetch(`${base}config/upgrades.json`).then((r) => r.json()),
+      fetch(`${base}config/biomes.json`).then((r) => r.json()),
     ]);
 
     for (const h of heroes.base ?? []) this.heroesBase.set(h.id, h);

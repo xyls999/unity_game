@@ -98,6 +98,9 @@ class GameClientImpl {
       return `http://${explicit}`;
     }
     const host = window.location.hostname || "127.0.0.1";
+    if (window.location.port === "9022") {
+      return `${window.location.protocol}//${host}:9022/colyseus`;
+    }
     return `http://${host}:2567`;
   }
 

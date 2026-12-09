@@ -78,6 +78,7 @@ function echoesAssetsPlugin(): Plugin {
 }
 
 export default defineConfig({
+  base: "./",
   plugins: [echoesAssetsPlugin()],
   resolve: {
     alias: {

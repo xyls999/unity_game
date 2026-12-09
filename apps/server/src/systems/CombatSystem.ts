@@ -1463,16 +1463,6 @@ export class CombatSystem {
         }
         break;
       }
-      case "summoner-cast": {
-        m.stateData.moveX = 0;
-        m.stateData.moveY = 0;
-        m.aiTimer += ctx.dtSec;
-        if (m.aiTimer >= 6.0) {
-          this.summonMinions(ctx, m, 2, "enemy_skeleton_swordsman");
-          m.aiTimer = 0;
-        }
-        break;
-      }
       case "stealth-sniper": {
         const sniperMaxRange = 480;
         if (d > sniperMaxRange) {

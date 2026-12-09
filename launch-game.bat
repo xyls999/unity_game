@@ -36,9 +36,9 @@ start http://127.0.0.1:5173/
 
 echo.
 echo ========================================================
-echo   Local URL:    http://127.0.0.1:5173/
-echo   LAN URL:      http://10.113.5.51:5173/
-echo   Public URL:   http://43.243.192.91:5173/
+echo   公网阿里云服务器直达: http://121.199.13.40:9022/game/
+echo   本地直连:            http://127.0.0.1:5173/
+echo   局域网联机:          http://10.113.5.51:5173/
 echo ========================================================
 echo Game launched successfully! Have fun!
 ping 127.0.0.1 -n 4 >nul

@@ -21,7 +21,8 @@ class AudioManagerImpl {
     if (this.loaded) return;
     this.loaded = true;
     try {
-      const resp = await fetch('/assets/audio/audio-manifest.json',{cache:'no-cache'});
+      const base = (import.meta.env.BASE_URL ?? "./").replace(/\/$/, "") + "/";
+      const resp = await fetch(`${base}assets/audio/audio-manifest.json`,{cache:'no-cache'});
       if (!resp.ok) return;
       const json = (await resp.json()) as { assets?: AudioEntry[] };
       for (const a of json.assets ?? []) {
@@ -39,7 +40,8 @@ class AudioManagerImpl {
 
   private resolveSrc(entry: AudioEntry): string {
     const path = entry.oggUrl ?? entry.url;
-    return `/assets/${path}`;
+    const base = (import.meta.env.BASE_URL ?? "./").replace(/\/$/, "") + "/";
+    return `${base}assets/${path}`;
   }
 
   playBgm(key: string, crossfadeSec = 0.28): void {
