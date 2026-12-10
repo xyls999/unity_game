@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "commanderId": "commander_vicar",
+    "name_zh": "深渊代理",
+    "name_en": "Vicar of the Deep",
+    "role": "三人模式 RTS 指挥官（team: commander），不直接参战",
+    "units": { "time": "second", "distance": "pixel", "probability": "0..1", "currency": "commanderGold" }
+  },
+  "economy": {
+    "resourceId": "commander_corruption",
+    "ledger": "commanderGold",
+    "starting": 100,
+    "cap": 999,
+    "passiveRegenPerSec": 3.0,
+    "bossWaveRegenMul": 1.5,
+    "damageIncomeRatio": 0.35,
+    "damageIncomeNote": "英雄每受 1 点 final 伤害，累积器 +0.35，入账时 round-half-up。",
+    "killBountyPerHero": 180,
+    "possessKillCompensation": 100,
+    "note": "收入来源：伤害返金 + 击杀赏金 + 自然回聚；支出：买怪、布阵、兵种升级。"
+  },
+  "formation": {
+    "laneCount": 3,
+    "slotsPerLane": 8,
+    "totalSlots": 24,
+    "populationFormula": "min(90, 25 + 2*(wave-1))",
+    "spawnZoneRef": "geometry.json.spawnZones.enemyDeploy",
+    "releaseRule": "deploy-formation 提交后怪物进入 AI：沿 lane 向营地推进，遇 700px 内英雄转向索敌。"
+  },
+  "abilities": [
+    {
+      "id": "commander_corruption",
+      "name_zh": "腐化值",
+      "kind": "resource",
+      "cost": 0,
+      "cooldownSec": 0.0,
+      "params": {},
+      "description": "统御之力资源条，随时间回聚；英雄受伤溢出的执念被其收走。"
+    },
+    {
+      "id": "cmd_spawn_echo",
+      "name_zh": "布置回声",
+      "kind": "purchase",
+      "cost": "按 monsters.json.commander.cost",
+      "cooldownSec": 0.0,
+      "rateLimitPerSec": 2.0,
+      "params": { "typeId": "monsters.json normal id", "lane": "0..2", "slotIndex": "0..7" },
+      "description": "将沉积记忆投放至布阵槽，选择出场怪种；购买受人口上限与槽位约束。"
+    },
+    {
+      "id": "cmd_muster_point",
+      "name_zh": "集结点",
+      "kind": "mark",
+      "cost": 0,
+      "cooldownSec": 8.0,
+      "params": { "radius": 260, "persistUntilReplaced": true },
+      "description": "标记点半径 260px 内己方单位前往集结；持续到被新标记替换。"
+    },
+    {
+      "id": "cmd_abyssal_fury",
+      "name_zh": "深渊之怒",
+      "kind": "buff-aoe",
+      "cost": 60,
+      "cooldownSec": 45.0,
+      "params": {
+        "durationSec": 10.0,
+        "atkPercent": 0.30,
+        "speedPercent": 0.25,
+        "atkSpeedPercent": 0.20,
+        "target": "all-commander-minions"
+      },
+      "description": "消耗腐化点燃全场回声：ATK +30%、移速 +25%、攻速 +20%。"
+    },
+    {
+      "id": "cmd_possess_boss",
+      "name_zh": "附身首领",
+      "kind": "possess",
+      "cost": 80,
+      "cooldownSec": 75.0,
+      "params": { "bossWaveOnly": true, "durationSec": 20.0, "bossPanelMul": 1.2 },
+      "description": "Boss 波短暂附身上身，代理亲自操控首领技能；附身期间 Boss 面板 ×1.2。"
+    },
+    {
+      "id": "cmd_fog_of_war",
+      "name_zh": "战争迷雾",
+      "kind": "vision-toggle",
+      "cost": 0,
+      "cooldownSec": 5.0,
+      "params": {
+        "off": { "commanderVision": "full-map" },
+        "on": { "commanderMinionVisionRadius": 320, "heroVisionRadius": 420 }
+      },
+      "description": "代理全图俯视；开启迷雾后遮蔽双方视野。迷雾只影响客户端视野，不影响服务器模拟。"
+    }
+  ],
+  "unitUpgrades": {
+    "source": "monsters.json[].commander.upgradePrices / upgradeMul",
+    "maxLevel": 3,
+    "appliesTo": "后续购买 + 场上已部署单位（即时重算面板）",
+    "stackingNote": "面板 = 基准 × 波次倍率 × 指挥官等级倍率，乘法相乘。"
+  }
+}

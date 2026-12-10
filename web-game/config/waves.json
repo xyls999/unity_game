@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "units": { "time": "second", "distance": "pixel", "probability": "0..1" },
+    "director": "WaveDirector / DirectorAI，服务器权威；所有曲线为闭式分段公式，查表可复现。"
+  },
+  "biomeRotation": {
+    "openingPool": ["biome_drowned_necropolis", "biome_briar_wilds"],
+    "openingRule": "开局按种子从 openingPool 抽 2 个作为波 1–4 舞台；波 1/3 用 A，波 2/4 用 B。",
+    "mixWave": 6,
+    "mixRule": "波 6 起，每波 30% 概率从相邻区域表混入 25% 怪位；biome_bone_forge 与 biome_tidal_caverns 进入常规池。",
+    "deepWave": 11,
+    "deepRule": "波 11 起 biome_echo_corridor、biome_spire_ruins 进入池且权重 ×1.5。",
+    "bossWaveRule": "Boss 波（wave % 5 == 0）强制切换为该 Boss 关联区域。",
+    "post20Rule": "波 20 后轮换池偏向 biome_spire_ruins（权重 ×2），Boss 获得渊心侵蚀词条：ATK ×1.10、HP ×1.10。"
+  },
+  "bossSchedule": [
+    { "wave": 5, "pool": ["boss_king_of_bones", "boss_dark_fairy", "boss_abyssal_colossus"], "pick": "seed 抽 1" },
+    { "wave": 10, "pool": ["boss_king_of_bones", "boss_dark_fairy", "boss_abyssal_colossus"], "pick": "前一波未出的 2 个中种子抽 1" },
+    { "wave": 15, "pool": ["boss_king_of_bones", "boss_dark_fairy", "boss_abyssal_colossus"], "pick": "余下 1 个" },
+    { "wave": 20, "pool": ["boss_echo_matriarch"], "pick": "余辉 < 20 时按 w5 顺序循环" },
+    { "wave": 25, "pool": ["boss_echo_matriarch", "boss_king_of_bones", "boss_dark_fairy", "boss_abyssal_colossus"], "pick": "种子加权，matriarch 优先" }
+  ],
+  "budget": {
+    "modeFactors": {
+      "solo": { "count": 1.0, "gold": 1.0 },
+      "duo": { "count": 1.6, "gold": 1.5 },
+      "commander": { "count": 1.1, "gold": 0.85 }
+    },
+    "countFormula": "countBudget(w) = round((10 + 3.2*(w-1)) * countFactor)",
+    "concurrentCapFormula": "concurrentCap(w) = min(140, round((16 + 8*(w-1)) * countFactor^0.75))",
+    "spawnIntervalFormula": "spawnInterval(w) = max(0.25, 1.4 - 0.05*(w-1))",
+    "goldBudgetFormula": "goldBudget(w) = round((30 + 8*(w-1)) * goldFactor)",
+    "waveClearGoldFormula": "round(10 + 4*(w-1))",
+    "waveClearGoldSplit": "duo/commander 英雄方均分",
+    "bossWave": {
+      "escortRatio": 0.35,
+      "spawnIntervalMul": 1.5,
+      "bossPreviewSec": 5.0,
+      "bossEntranceDelaySec": 3.0
+    },
+    "deepOverflowRule": "wave ≥ 11 若 countBudget 使 concurrentCap 触顶 140，超出部分转为精英词条率 +0.10（密度换质量）。"
+  },
+  "scaling": {
+    "hpMul": {
+      "formula": "分段：w<=4: 1+0.10*(w-1); 5<=w<=10: 1.30*1.08^(w-4); w>=11: 2.20*1.055^(w-10)",
+      "sample": { "w1": 1.0, "w4": 1.30, "w5": 1.398, "w10": 2.06, "w11": 2.32, "w20": 3.75 }
+    },
+    "atkMul": {
+      "formula": "分段：w<=4: 1+0.06*(w-1); 5<=w<=10: 1.18*1.04^(w-4); w>=11: 1.46*1.025^(w-10)",
+      "sample": { "w1": 1.0, "w4": 1.18, "w10": 1.495, "w20": 1.87 }
+    },
+    "expMul": { "formula": "min(4.0, 1 + 0.12*(w-1))" },
+    "goldMul": { "formula": "min(3.0, 1 + 0.08*(w-1))" },
+    "bossHpMul": { "formula": "1.9^((w-5)/5)", "note": "w=5 时 1.0，每 +5 波 ×1.9" }
+  },
+  "spawnWeights": {
+    "biome_drowned_necropolis": [
+      { "typeId": "enemy_skeleton_swordsman", "weight": 40, "waveMin": 1 },
+      { "typeId": "enemy_putrid_archer", "weight": 25, "waveMin": 1 },
+      { "typeId": "enemy_bone_shieldguard", "weight": 20, "waveMin": 1 },
+      { "typeId": "enemy_proliferate_slime", "weight": 15, "waveMin": 1 }
+    ],
+    "biome_briar_wilds": [
+      { "typeId": "enemy_berserk_wolf", "weight": 30, "waveMin": 1 },
+      { "typeId": "enemy_charger_brute", "weight": 20, "waveMin": 1 },
+      { "typeId": "enemy_burst_spore_bug", "weight": 15, "waveMin": 1 },
+      { "typeId": "enemy_priest_healer", "weight": 10, "waveMin": 6 },
+      { "typeId": "enemy_briar_maiden", "weight": 15, "waveMin": 3 }
+    ],
+    "biome_bone_forge": [
+      { "typeId": "enemy_bone_shieldguard", "weight": 35, "waveMin": 1 },
+      { "typeId": "enemy_molten_forgeling", "weight": 30, "waveMin": 1 },
+      { "typeId": "enemy_skeleton_swordsman", "weight": 35, "waveMin": 1 }
+    ],
+    "biome_echo_corridor": [
+      { "typeId": "enemy_proliferate_slime", "weight": 25, "waveMin": 1 },
+      { "typeId": "enemy_summon_weaver", "weight": 20, "waveMin": 7 },
+      { "typeId": "enemy_sniping_wraith", "weight": 25, "waveMin": 8 },
+      { "typeId": "enemy_shadow_lurker", "weight": 20, "waveMin": 9 }
+    ],
+    "biome_tidal_caverns": [
+      { "typeId": "enemy_sting_jelly", "weight": 35, "waveMin": 1 },
+      { "typeId": "enemy_burst_spore_bug", "weight": 25, "waveMin": 1 },
+      { "typeId": "enemy_charger_brute", "weight": 25, "waveMin": 1 },
+      { "typeId": "enemy_sniping_wraith", "weight": 15, "waveMin": 8 }
+    ],
+    "biome_spire_ruins": [
+      { "typeId": "enemy_sniping_wraith", "weight": 40, "waveMin": 11 },
+      { "typeId": "enemy_shadow_lurker", "weight": 40, "waveMin": 11 },
+      { "typeId": "enemy_bone_shieldguard", "weight": 20, "waveMin": 11 }
+    ]
+  },
+  "eliteCaps": {
+    "enemy_priest_healer": "1 + floor(wave/6)",
+    "enemy_summon_weaver": 2,
+    "enemy_shadow_lurker": 3,
+    "mixedWaveSplit": "两区域权重各取 50%"
+  }
+}

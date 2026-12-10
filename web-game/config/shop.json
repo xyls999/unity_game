@@ -1,0 +1,505 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "currency": "heroGold",
+    "refreshRule": "每次休息页按每日种子刷新货架；同种主动道具限购 1；被动可重复购买但受 upgrades.json 叠加上限。",
+    "unlockNote": "waveMin=可出现的最低波次；levelMin=英雄等级要求；buildingId=前置建筑。"
+  },
+  "activeItems": [
+    {
+      "entryId": "skl_hero_warrior_shield_bash",
+      "kind": "skill",
+      "name_zh": "前推盾击 [Q]",
+      "name_en": "Shield Bash [Q]",
+      "price": 60,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_hero_warrior_shield_bash",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "skl_hero_warrior_bulwark",
+      "kind": "skill",
+      "name_zh": "铁壁·迎击 [E]",
+      "name_en": "Iron Bulwark [E]",
+      "price": 90,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_hero_warrior_bulwark",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "skl_ult_warrior_sword_tempest",
+      "kind": "skill",
+      "name_zh": "碎冠·七曜镇狱 [R]",
+      "name_en": "Sword Tempest [R]",
+      "price": 150,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_ult_warrior_sword_tempest",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_boomerang",
+      "kind": "item",
+      "name_zh": "回旋刃",
+      "price": 60,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_boomerang",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_mine",
+      "kind": "item",
+      "name_zh": "裂地地雷",
+      "price": 55,
+      "unlock": { "waveMin": 2, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_mine",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_heal_totem",
+      "kind": "item",
+      "name_zh": "治疗图腾",
+      "price": 70,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_heal_totem",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_hourglass",
+      "kind": "item",
+      "name_zh": "时停沙漏",
+      "price": 90,
+      "unlock": { "waveMin": 4, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_hourglass",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_shotgun_crossbow",
+      "kind": "item",
+      "name_zh": "霰弹连弩",
+      "price": 75,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_shotgun_crossbow",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_thunder_staff",
+      "kind": "item",
+      "name_zh": "雷暴权杖",
+      "price": 85,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_thunder_staff",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_frost_nova",
+      "kind": "item",
+      "name_zh": "寒冰新星",
+      "price": 65,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_frost_nova",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_flame_bottle",
+      "kind": "item",
+      "name_zh": "烈焰燃烧瓶",
+      "price": 65,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_flame_bottle",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_sentry_turret",
+      "kind": "item",
+      "name_zh": "便携炮塔",
+      "price": 95,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_sentry_turret",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_meteor_scroll",
+      "kind": "item",
+      "name_zh": "陨石卷轴",
+      "price": 100,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_meteor_scroll",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_holy_potion",
+      "kind": "item",
+      "name_zh": "圣愈药剂",
+      "price": 60,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_holy_potion",
+      "purchaseLimit": 1
+    },
+    {
+      "entryId": "item_blink_cape",
+      "kind": "item",
+      "name_zh": "暗影披风",
+      "price": 70,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "skillId": "skl_item_blink_cape",
+      "purchaseLimit": 1
+    }
+  ],
+  "passiveItems": [
+    {
+      "entryId": "passive_lifesteal",
+      "kind": "item",
+      "name_zh": "血噬项链",
+      "price": 80,
+      "unlock": { "waveMin": 3, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_lifesteal",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_crit",
+      "kind": "item",
+      "name_zh": "鹰眼燧石",
+      "price": 80,
+      "unlock": { "waveMin": 3, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_crit",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_bounce",
+      "kind": "item",
+      "name_zh": "弹射木符",
+      "price": 75,
+      "unlock": { "waveMin": 3, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_bounce",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_chain_lightning",
+      "kind": "item",
+      "name_zh": "缠雷线束",
+      "price": 85,
+      "unlock": { "waveMin": 3, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_chain_lightning",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_thorns",
+      "kind": "item",
+      "name_zh": "荆棘甲胄",
+      "price": 70,
+      "unlock": { "waveMin": 3, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_thorns",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_multishot",
+      "kind": "item",
+      "name_zh": "散射增幅",
+      "price": 95,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_multishot",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_pierce",
+      "kind": "item",
+      "name_zh": "精准穿刺",
+      "price": 80,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_pierce",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_frost_touch",
+      "kind": "item",
+      "name_zh": "凛冬核心",
+      "price": 75,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_frost_touch",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_ember_explosion",
+      "kind": "item",
+      "name_zh": "余辉爆破",
+      "price": 85,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_ember_explosion",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_shield_regen",
+      "kind": "item",
+      "name_zh": "圣盾充能",
+      "price": 80,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_shield_regen",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "passive_execute",
+      "kind": "item",
+      "name_zh": "破甲处决",
+      "price": 85,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "passive_execute",
+      "purchaseLimit": "maxStack"
+    }
+  ],
+  "attributeUpgrades": [
+    {
+      "entryId": "upgrade_vigor",
+      "kind": "item",
+      "name_zh": "体魄淬炼",
+      "name_en": "MAX HP",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_vigor",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_attack",
+      "kind": "item",
+      "name_zh": "力量锻铸",
+      "name_en": "MIGHT FORGE",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_attack",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_armor",
+      "kind": "item",
+      "name_zh": "重装坚甲",
+      "name_en": "ARMOR REINFORCE",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_armor",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_fleet_boots",
+      "kind": "item",
+      "name_zh": "迅影之靴",
+      "name_en": "FLEET BOOTS",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_fleet_boots",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_crit_chance",
+      "kind": "item",
+      "name_zh": "致命准星",
+      "name_en": "CRIT CHANCE",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_crit_chance",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_crit_damage",
+      "kind": "item",
+      "name_zh": "暴伤裂解",
+      "name_en": "CRIT DAMAGE",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_crit_damage",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_lifesteal",
+      "kind": "item",
+      "name_zh": "猩红汲取",
+      "name_en": "LIFESTEAL",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_lifesteal",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_hp_regen",
+      "kind": "item",
+      "name_zh": "生命涌动",
+      "name_en": "HP REGEN",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_hp_regen",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_cooldown",
+      "kind": "item",
+      "name_zh": "秘法急速",
+      "name_en": "COOLDOWN REDUCTION",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_cooldown",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_ember_siphon",
+      "kind": "item",
+      "name_zh": "余辉汲取",
+      "name_en": "EMBER SIPHON",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_ember_siphon",
+      "purchaseLimit": "maxStack"
+    },
+    {
+      "entryId": "upgrade_coin_magnet",
+      "kind": "item",
+      "name_zh": "金币磁石",
+      "name_en": "COIN MAGNET",
+      "basePrice": 50,
+      "maxStack": 30,
+      "priceFormula": "round(basePrice * (1.25 ^ ownedStacks))",
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "upgradeId": "upgrade_coin_magnet",
+      "purchaseLimit": "maxStack"
+    }
+  ],
+  "buildings": [
+    {
+      "entryId": "building_smithy",
+      "kind": "building",
+      "name_zh": "铁匠铺",
+      "levelPrices": [250, 450, 750],
+      "maxLevel": 3,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "effectsPerLevel": { "startAtkPercent": 0.04, "ascensionBonusAtkPercent": 0.05 }
+    },
+    {
+      "entryId": "building_apothecary",
+      "kind": "building",
+      "name_zh": "青苔药房",
+      "levelPrices": [250, 450, 750],
+      "maxLevel": 3,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "effectsPerLevel": { "startMaxHpPercent": 0.03, "waveStartHealPercent": 0.02 }
+    },
+    {
+      "entryId": "building_watchtower",
+      "kind": "building",
+      "name_zh": "守望箭塔",
+      "levelPrices": [280, 500, 840],
+      "maxLevel": 3,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "effectsPerLevel": { "startShield": 20, "guardShotIntervalSec": 3.0, "guardShotRange": 500, "guardShotDamage": 6, "guardShotSpeed": 800 }
+    },
+    {
+      "entryId": "building_ember_vault",
+      "kind": "building",
+      "name_zh": "余辉金库",
+      "levelPrices": [320, 560, 900],
+      "maxLevel": 3,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "effectsPerLevel": { "goldGainPercent": 0.05 }
+    },
+    {
+      "entryId": "building_oathstone",
+      "kind": "building",
+      "name_zh": "誓约碑",
+      "levelPrices": [260, 470, 800],
+      "maxLevel": 3,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "effectsPerLevel": { "ascensionDiscountPercent": 0.07, "paladinPriestArmorAdd": 1 }
+    },
+    {
+      "entryId": "building_hearthfire",
+      "kind": "building",
+      "name_zh": "营地篝火",
+      "levelPrices": [150, 300],
+      "maxLevel": 3,
+      "startingLevel": 1,
+      "unlock": { "waveMin": 1, "levelMin": 1, "buildingId": null },
+      "effects": { "restFullRestore": true },
+      "effectsPerLevel": { "L2": "共享复活次数 +1", "L3": "休息页时长 +8s" }
+    }
+  ],
+  "classChanges": [
+    {"entryId":"adv_nightblade","kind":"class-change","name_zh":"夜行判官","from":"hero_assassin","price":240,"unlock":{"waveMin":4,"levelMin":5,"buildingId":null},"discountBuilding":"building_oathstone","discountPercentPerLevel":0.07},
+    {
+      "entryId": "adv_paladin",
+      "kind": "class-change",
+      "name_zh": "圣誓骑士",
+      "from": "hero_warrior",
+      "price": 240,
+      "unlock": { "waveMin": 4, "levelMin": 5, "buildingId": null },
+      "discountBuilding": "building_oathstone",
+      "discountPercentPerLevel": 0.07
+    },
+    {
+      "entryId": "adv_berserker",
+      "kind": "class-change",
+      "name_zh": "荒血战狂",
+      "from": "hero_warrior",
+      "price": 240,
+      "unlock": { "waveMin": 4, "levelMin": 5, "buildingId": null },
+      "discountBuilding": "building_oathstone",
+      "discountPercentPerLevel": 0.07
+    },
+    {
+      "entryId": "adv_windwalker",
+      "kind": "class-change",
+      "name_zh": "风行者",
+      "from": "hero_ranger",
+      "price": 240,
+      "unlock": { "waveMin": 4, "levelMin": 5, "buildingId": null },
+      "discountBuilding": "building_oathstone",
+      "discountPercentPerLevel": 0.07
+    },
+    {
+      "entryId": "adv_starfall",
+      "kind": "class-change",
+      "name_zh": "陨星弓手",
+      "from": "hero_ranger",
+      "price": 240,
+      "unlock": { "waveMin": 4, "levelMin": 5, "buildingId": null },
+      "discountBuilding": "building_oathstone",
+      "discountPercentPerLevel": 0.07
+    },
+    {
+      "entryId": "adv_lunar_priest",
+      "kind": "class-change",
+      "name_zh": "月轮祭司",
+      "from": "hero_mage",
+      "price": 240,
+      "unlock": { "waveMin": 4, "levelMin": 5, "buildingId": null },
+      "discountBuilding": "building_oathstone",
+      "discountPercentPerLevel": 0.07
+    },
+    {
+      "entryId": "adv_abyssal_warlock",
+      "kind": "class-change",
+      "name_zh": "渊触术士",
+      "from": "hero_mage",
+      "price": 240,
+      "unlock": { "waveMin": 4, "levelMin": 5, "buildingId": null },
+      "discountBuilding": "building_oathstone",
+      "discountPercentPerLevel": 0.07
+    }
+  ]
+}

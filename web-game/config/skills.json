@@ -1,0 +1,1261 @@
+{
+  "meta": {
+    "project": "echoes_of_the_deep",
+    "configVersion": "1.0.0",
+    "units": { "distance": "pixel", "time": "second", "speed": "pixel/second", "probability": "0..1", "angle": "degree" },
+    "damageModelRef": "balance.json.damageModel",
+    "naming": {
+      "skillId": "skl_<ownerId>_<name>",
+      "vfxKey": "vfx_<skillId>_<phase>",
+      "sfxKey": "sfx_<skillId>_<phase>",
+      "phases": ["cast", "hit", "loop", "trail"]
+    },
+    "cooldownTickRule": "ticks = max(1, round(sec / 0.05))",
+    "note": "伤害 coef 乘以攻击方最终 ATK；最终伤害走 balance.json.damageModel 护甲公式。未注明 projectile 者为即时命中。"
+  },
+  "heroBase": [
+    {"id":"skl_assassin_dash","name_zh":"掠影步","ownerId":"hero_assassin","category":"hero-base","targeting":"direction","cooldownSec":4,"range":{"shape":"line","length":145,"width":36},"damage":{"coef":1.45},"projectile":{"type":"dash"}},
+    {"id":"skl_assassin_fan","name_zh":"七叶飞刃","ownerId":"hero_assassin","category":"hero-base","targeting":"direction","cooldownSec":6,"range":{"shape":"sector","pellets":7,"angleDeg":58},"damage":{"coef":0.72},"projectile":{"type":"arrow","speedPxPerSec":720,"hitRadius":6,"lifeSec":0.6,"pierce":1}},
+    {"id":"skl_ult_assassin_eclipse","name_zh":"残月·幽影真身","ownerId":"hero_assassin","category":"hero-ult","targeting":"self","cooldownSec":16,"range":{"radius":120},"damage":{"coef":0.0},"effects":[{"type":"stealth","durationSec":6.0},{"type":"speedMul","value":1.5,"durationSec":6.0},{"type":"critChanceAdd","value":0.85,"durationSec":6.0}]},
+    {
+      "id": "skl_hero_assassin_auto",
+      "ownerId": "hero_assassin",
+      "category": "hero-base",
+      "name_zh": "双生毒刃",
+      "cooldownSec": 0.0,
+      "windupSec": 0.04,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "radius": 72, "angleDeg": 80 },
+      "damage": { "primaryCoef": 1.4, "secondaryCoef": 0.5, "secondaryNote": "双刃交叉极速劈刺" },
+      "projectile": { "type": "none" },
+      "effects": [],
+      "vfx": "vfx_skl_hero_assassin_auto_hit",
+      "sfx": "sfx_knife"
+    },
+    {
+      "id": "skl_hero_warrior_auto",
+      "ownerId": "hero_warrior",
+      "category": "hero-base",
+      "name_zh": "弧形挥砍",
+      "cooldownSec": 0.0,
+      "windupSec": 0.08,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "radius": 70, "angleDeg": 100 },
+      "damage": { "primaryCoef": 1.0, "secondaryCoef": 0.4, "secondaryNote": "弧内其余目标 0.4×" },
+      "projectile": { "type": "none" },
+      "effects": [],
+      "vfx": "vfx_skl_hero_warrior_auto_hit",
+      "sfx": "sfx_skl_hero_warrior_auto_hit"
+    },
+    {
+      "id": "skl_hero_warrior_shield_bash",
+      "ownerId": "hero_warrior",
+      "category": "hero-base",
+      "name_zh": "前推盾击",
+      "cooldownSec": 4.5,
+      "windupSec": 0.18,
+      "targeting": "direction",
+      "range": { "shape": "sector", "radius": 140, "angleDeg": 110 },
+      "damage": { "coef": 2.15 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "stun", "value": 1.1, "durationSec": 1.1 },
+        { "type": "knockback", "value": 160, "durationSec": 0.2 }
+      ],
+      "vfx": "vfx_skl_hero_warrior_shield_bash_hit",
+      "sfx": "sfx_skl_hero_warrior_shield_bash_hit"
+    },
+    {
+      "id": "skl_hero_warrior_bulwark",
+      "ownerId": "hero_warrior",
+      "category": "hero-base",
+      "name_zh": "铁壁·迎击",
+      "cooldownSec": 14.0,
+      "windupSec": 0.2,
+      "targeting": "self",
+      "range": { "shape": "self" },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "shield", "value": "round(3 * ATK)", "durationSec": 4.0 },
+        { "type": "damageTakenMul", "value": 0.8, "durationSec": 4.0 }
+      ],
+      "vfx": "vfx_skl_hero_warrior_bulwark_loop",
+      "sfx": "sfx_skl_hero_warrior_bulwark_cast"
+    },
+    {
+      "id": "skl_hero_ranger_auto",
+      "ownerId": "hero_ranger",
+      "category": "hero-base",
+      "name_zh": "箭矢",
+      "cooldownSec": 0.0,
+      "windupSec": 0.05,
+      "targeting": "nearest",
+      "range": { "shape": "line", "length": 380 },
+      "damage": { "coef": 1.0 },
+      "projectile": { "type": "arrow", "speedPxPerSec": 720, "pierce": 0, "hitRadius": 8, "lifeSec": 1.0 },
+      "effects": [],
+      "vfx": "vfx_skl_hero_ranger_auto_trail",
+      "sfx": "sfx_skl_hero_ranger_auto_hit"
+    },
+    {
+      "id": "skl_hero_ranger_dodge_roll",
+      "ownerId": "hero_ranger",
+      "category": "hero-base",
+      "name_zh": "翻滚位移",
+      "cooldownSec": 5.0,
+      "windupSec": 0.0,
+      "targeting": "direction",
+      "range": { "shape": "line", "length": 200, "width": 30 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "dash" },
+      "effects": [
+        { "type": "invulnerable", "durationSec": 0.25 },
+        { "type": "nextHitBonus", "value": 0.5, "durationSec": 5.0, "consumeOnHit": true }
+      ],
+      "vfx": "vfx_skl_hero_ranger_dodge_roll_trail",
+      "sfx": "sfx_skl_hero_ranger_dodge_roll_cast"
+    },
+    {
+      "id": "skl_hero_ranger_briar_trap",
+      "ownerId": "hero_ranger",
+      "category": "hero-base",
+      "name_zh": "荆棘陷阱",
+      "cooldownSec": 10.0,
+      "windupSec": 0.30,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 60, "triggerRadius": 40 },
+      "damage": { "coef": 1.5 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "immobilize", "durationSec": 1.2 }
+      ],
+      "placement": { "maxActive": 3, "lifeSec": 12.0 },
+      "vfx": "vfx_skl_hero_ranger_briar_trap_hit",
+      "sfx": "sfx_skl_hero_ranger_briar_trap_hit"
+    },
+    {
+      "id": "skl_hero_mage_auto",
+      "ownerId": "hero_mage",
+      "category": "hero-base",
+      "name_zh": "符文弹",
+      "cooldownSec": 0.0,
+      "windupSec": 0.10,
+      "targeting": "nearest",
+      "range": { "shape": "line", "length": 320 },
+      "damage": { "coef": 1.0 },
+      "projectile": { "type": "orb", "speedPxPerSec": 560, "pierce": 1, "hitRadius": 8, "lifeSec": 1.0 },
+      "effects": [],
+      "vfx": "vfx_skl_hero_mage_auto_trail",
+      "sfx": "sfx_skl_hero_mage_auto_hit"
+    },
+    {
+      "id": "skl_hero_mage_echo_blast",
+      "ownerId": "hero_mage",
+      "category": "hero-base",
+      "name_zh": "回响冲击",
+      "cooldownSec": 4.0,
+      "windupSec": 0.20,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 135 },
+      "damage": { "coef": 2.1 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "chainBolt", "targets": 3, "coef": 0.75, "searchRadius": 260 },
+        { "type": "slow", "value": 0.4, "durationSec": 2.5 }
+      ],
+      "vfx": "vfx_skl_hero_mage_echo_blast_hit",
+      "sfx": "sfx_skl_hero_mage_echo_blast_hit"
+    },
+    {
+      "id": "skl_hero_mage_sigil",
+      "ownerId": "hero_mage",
+      "category": "hero-base",
+      "name_zh": "烙印印记",
+      "cooldownSec": 12.0,
+      "windupSec": 0.40,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 70 },
+      "damage": { "coef": 0.5, "tickRate": 1.0, "detonateCoef": 2.0, "stacksToDetonate": 3 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "markStack", "maxStacks": 3, "durationSec": 4.0 },
+        { "type": "aoeOnDetonate", "radius": 70 }
+      ],
+      "vfx": "vfx_skl_hero_mage_sigil_loop",
+      "sfx": "sfx_skl_hero_mage_sigil_hit"
+    },
+    {
+      "id": "skl_ult_warrior_sword_tempest",
+      "ownerId": "hero_warrior",
+      "category": "hero-ult",
+      "name_zh": "碎冠·七曜镇狱",
+      "cooldownSec": 16.0,
+      "windupSec": 0.1,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 270 },
+      "damage": { "coef": 3.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "shield", "value": "round(4 * ATK)", "durationSec": 5.0 },
+        { "type": "stun", "value": 1.4, "durationSec": 1.4 }
+      ],
+      "vfx": "vfx_ult_warrior",
+      "sfx": "sfx_crit"
+    },
+    {
+      "id": "skl_ult_ranger_star_barrage",
+      "ownerId": "hero_ranger",
+      "category": "hero-ult",
+      "name_zh": "大招·星陨万箭狱",
+      "cooldownSec": 16.0,
+      "windupSec": 0.1,
+      "targeting": "direction",
+      "range": { "shape": "circle", "radius": 290, "pellets": 16, "angleDeg": 360 },
+      "damage": { "coef": 1.55 },
+      "projectile": { "type": "arrow", "speedPxPerSec": 860, "pierce": 2, "hitRadius": 12, "lifeSec": 0.9 },
+      "effects": [
+        { "type": "slow", "value": 0.5, "durationSec": 3.5 }
+      ],
+      "vfx": "vfx_ult_ranger",
+      "sfx": "sfx_bow_shoot"
+    },
+    {
+      "id": "skl_ult_mage_arcane_nova",
+      "ownerId": "hero_mage",
+      "category": "hero-ult",
+      "name_zh": "大招·奥术超新星",
+      "cooldownSec": 16.0,
+      "windupSec": 0.1,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 290 },
+      "damage": { "coef": 3.2 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "chainBolt", "targets": 8, "coef": 1.2, "searchRadius": 380 },
+        { "type": "slow", "value": 0.65, "durationSec": 4.5 }
+      ],
+      "vfx": "vfx_ult_mage",
+      "sfx": "sfx_level_up"
+    }
+  ],
+  "heroAdvanced": [
+    {"id":"skl_ult_paladin_bastion","name_zh":"圣域·金汤御垒","ownerId":"adv_paladin","category":"hero-ult","targeting":"self","cooldownSec":20,"range":{"radius":320},"damage":{"coef":5.2}},
+    {"id":"skl_ult_berserker_stampede","name_zh":"荒血·三重裂阵","ownerId":"adv_berserker","category":"hero-ult","targeting":"direction","cooldownSec":17,"range":{"radius":210,"width":78},"damage":{"coef":3.2}},
+    {"id":"skl_ult_windwalker_gale","name_zh":"岚矢·贯风走廊","ownerId":"adv_windwalker","category":"hero-ult","targeting":"direction","cooldownSec":15,"range":{"radius":345,"width":108},"damage":{"coef":2.3}},
+    {"id":"skl_ult_starfall_comet","name_zh":"星坠·彗核","ownerId":"adv_starfall","category":"hero-ult","targeting":"point","cooldownSec":18,"range":{"radius":142,"castRange":360},"damage":{"coef":5.3}},
+    {"id":"skl_ult_lunar_refuge","name_zh":"月祷·静海","ownerId":"adv_lunar_priest","category":"hero-ult","targeting":"self","cooldownSec":22,"range":{"radius":186}},
+    {"id":"skl_ult_abyssal_rift","name_zh":"渊触·噬界","ownerId":"adv_abyssal_warlock","category":"hero-ult","targeting":"point","cooldownSec":21,"range":{"radius":175,"castRange":330},"damage":{"coef":1.3}},
+    {"id":"skl_ult_night_verdict","name_zh":"夜判·一线封喉","ownerId":"adv_nightblade","category":"hero-ult","targeting":"direction","cooldownSec":16,"range":{"radius":245,"width":44},"damage":{"coef":3.4}},
+    {
+      "id": "skl_adv_paladin_oath_shield",
+      "ownerId": "adv_paladin",
+      "category": "hero-advanced",
+      "name_zh": "圣盾冲击",
+      "cooldownSec": 6.0,
+      "windupSec": 0.25,
+      "targeting": "direction",
+      "range": { "shape": "sector", "radius": 120, "angleDeg": 90 },
+      "damage": { "coef": 1.8 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "stun", "value": 1.2, "durationSec": 1.2 },
+        { "type": "allyShield", "radius": 400, "value": "round(2 * ATK)", "durationSec": 4.0 }
+      ],
+      "vfx": "vfx_skl_adv_paladin_oath_shield_hit",
+      "sfx": "sfx_skl_adv_paladin_oath_shield_hit"
+    },
+    {
+      "id": "skl_adv_paladin_sanctuary",
+      "ownerId": "adv_paladin",
+      "category": "hero-advanced",
+      "name_zh": "圣光领域",
+      "cooldownSec": 16.0,
+      "windupSec": 0.40,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 140 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "allyDamageTakenMul", "value": 0.75, "durationSec": 5.0 }
+      ],
+      "vfx": "vfx_skl_adv_paladin_sanctuary_loop",
+      "sfx": "sfx_skl_adv_paladin_sanctuary_cast"
+    },
+    {
+      "id": "skl_adv_berserker_rampage_charge",
+      "ownerId": "adv_berserker",
+      "category": "hero-advanced",
+      "name_zh": "狂暴冲锋",
+      "cooldownSec": 7.0,
+      "windupSec": 0.20,
+      "targeting": "direction",
+      "range": { "shape": "line", "length": 300, "width": 44 },
+      "damage": { "coef": 2.2 },
+      "projectile": { "type": "charge" },
+      "effects": [
+        { "type": "healOnHit", "value": 0.05, "basis": "maxHp" }
+      ],
+      "vfx": "vfx_skl_adv_berserker_rampage_charge_trail",
+      "sfx": "sfx_skl_adv_berserker_rampage_charge_hit"
+    },
+    {
+      "id": "skl_adv_berserker_bloodrage",
+      "ownerId": "adv_berserker",
+      "category": "hero-advanced",
+      "name_zh": "血怒",
+      "cooldownSec": 15.0,
+      "windupSec": 0.30,
+      "targeting": "self",
+      "range": { "shape": "self" },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "atkSpeedMul", "value": 1.40, "durationSec": 8.0 },
+        { "type": "damageTakenMul", "value": 1.15, "durationSec": 8.0 },
+        { "type": "healOnKill", "value": 0.08, "basis": "maxHp" }
+      ],
+      "vfx": "vfx_skl_adv_berserker_bloodrage_loop",
+      "sfx": "sfx_skl_adv_berserker_bloodrage_cast"
+    },
+    {
+      "id": "skl_adv_windwalker_wind_step",
+      "ownerId": "adv_windwalker",
+      "category": "hero-advanced",
+      "name_zh": "疾风步",
+      "cooldownSec": 3.0,
+      "windupSec": 0.0,
+      "targeting": "direction",
+      "range": { "shape": "line", "length": 240, "width": 30 },
+      "damage": { "coef": 0.8 },
+      "projectile": { "type": "dash" },
+      "effects": [
+        { "type": "trailBlade", "lifeSec": 0.5 }
+      ],
+      "vfx": "vfx_skl_adv_windwalker_wind_step_trail",
+      "sfx": "sfx_skl_adv_windwalker_wind_step_cast"
+    },
+    {
+      "id": "skl_adv_windwalker_gale_web",
+      "ownerId": "adv_windwalker",
+      "category": "hero-advanced",
+      "name_zh": "风暴陷阱网",
+      "cooldownSec": 11.0,
+      "windupSec": 0.30,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 120 },
+      "damage": { "coef": 0.6, "tickRate": 1.0, "durationSec": 3.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "slow", "value": 0.35, "durationSec": 3.0 }
+      ],
+      "vfx": "vfx_skl_adv_windwalker_gale_web_loop",
+      "sfx": "sfx_skl_adv_windwalker_gale_web_hit"
+    },
+    {
+      "id": "skl_adv_starfall_charged_shot",
+      "ownerId": "adv_starfall",
+      "category": "hero-advanced",
+      "name_zh": "聚能狙击",
+      "cooldownSec": 8.0,
+      "windupSec": 1.20,
+      "windupMinSec": 0.40,
+      "targeting": "direction",
+      "range": { "shape": "line", "length": 600 },
+      "damage": { "coef": 3.5, "chargeScaling": "0.4×coef @0.4s → 1.0×coef @1.2s" },
+      "projectile": { "type": "arrow", "speedPxPerSec": 900, "pierce": -1, "hitRadius": 10, "lifeSec": 1.5 },
+      "effects": [],
+      "vfx": "vfx_skl_adv_starfall_charged_shot_trail",
+      "sfx": "sfx_skl_adv_starfall_charged_shot_hit"
+    },
+    {
+      "id": "skl_adv_starfall_meteor_rain",
+      "ownerId": "adv_starfall",
+      "category": "hero-advanced",
+      "name_zh": "陨星雨",
+      "cooldownSec": 14.0,
+      "windupSec": 0.50,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 120 },
+      "damage": { "coef": 0.6, "waves": 8, "windowSec": 2.0 },
+      "projectile": { "type": "arrow" },
+      "effects": [],
+      "telegraphSec": 0.6,
+      "vfx": "vfx_skl_adv_starfall_meteor_rain_hit",
+      "sfx": "sfx_skl_adv_starfall_meteor_rain_hit"
+    },
+    {
+      "id": "skl_adv_lunar_priest_moon_slash",
+      "ownerId": "adv_lunar_priest",
+      "category": "hero-advanced",
+      "name_zh": "月轮斩",
+      "cooldownSec": 6.0,
+      "windupSec": 0.30,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "radius": 130, "angleDeg": 120 },
+      "damage": { "coef": 1.8 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "banish", "thresholdHpRatio": 0.30, "appliesTo": "non-boss" }
+      ],
+      "vfx": "vfx_skl_adv_lunar_priest_moon_slash_hit",
+      "sfx": "sfx_skl_adv_lunar_priest_moon_slash_hit"
+    },
+    {
+      "id": "skl_adv_lunar_priest_moonwell",
+      "ownerId": "adv_lunar_priest",
+      "category": "hero-advanced",
+      "name_zh": "月华祝福",
+      "cooldownSec": 15.0,
+      "windupSec": 0.40,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 130 },
+      "damage": { "healCoef": 0.5, "tickRate": 1.0, "durationSec": 5.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "cleanse", "amount": 1, "onEnter": true }
+      ],
+      "vfx": "vfx_skl_adv_lunar_priest_moonwell_loop",
+      "sfx": "sfx_skl_adv_lunar_priest_moonwell_cast"
+    },
+    {
+      "id": "skl_adv_abyssal_warlock_corruption_torrent",
+      "ownerId": "adv_abyssal_warlock",
+      "category": "hero-advanced",
+      "name_zh": "腐蚀洪流",
+      "cooldownSec": 6.0,
+      "windupSec": 0.30,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 100 },
+      "damage": { "coef": 2.2 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "armorDown", "value": 10, "durationSec": 4.0 }
+      ],
+      "vfx": "vfx_skl_adv_abyssal_warlock_corruption_torrent_hit",
+      "sfx": "sfx_skl_adv_abyssal_warlock_corruption_torrent_hit"
+    },
+    {
+      "id": "skl_adv_abyssal_warlock_summon_shade",
+      "ownerId": "adv_abyssal_warlock",
+      "category": "hero-advanced",
+      "name_zh": "影蚀召唤",
+      "cooldownSec": 18.0,
+      "windupSec": 0.80,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 60 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        {
+          "type": "summon",
+          "count": 2,
+          "minion": { "hp": "40 + 5*casterLevel", "atkCoef": 0.5, "kind": "melee", "lifeSec": 15.0 }
+        }
+      ],
+      "vfx": "vfx_skl_adv_abyssal_warlock_summon_shade_cast",
+      "sfx": "sfx_skl_adv_abyssal_warlock_summon_shade_cast"
+    }
+  ],
+  "monster": [
+    {"id":"skl_enemy_imp_slash","name_zh":"火爪","ownerId":"enemy_cinder_imp","category":"monster","cooldownSec":1.8,"windupSec":0.3,"targeting":"nearest","range":{"shape":"circle","radius":45},"damage":{"coef":0.9}},
+    {"id":"skl_enemy_frost_claw","name_zh":"霜爪","ownerId":"enemy_frost_zombie","category":"monster","cooldownSec":2.2,"windupSec":0.4,"targeting":"nearest","range":{"shape":"circle","radius":50},"damage":{"coef":1.1}},
+    {"id":"skl_enemy_mire_bite","name_zh":"黏液拍击","ownerId":"enemy_proliferate_slime","category":"monster","cooldownSec":2.6,"windupSec":0.48,"targeting":"self","range":{"shape":"circle","radius":58},"damage":{"coef":1.05}},
+    {"id":"skl_enemy_bone_mage_hex","name_zh":"墓火咒印","ownerId":"enemy_priest_healer","category":"monster","cooldownSec":4.2,"windupSec":0.82,"targeting":"point","range":{"shape":"circle","radius":69},"damage":{"coef":1.05}},
+    {
+      "id": "skl_enemy_skeleton_swordsman_slash",
+      "ownerId": "enemy_skeleton_swordsman",
+      "category": "monster",
+      "name_zh": "近身挥砍",
+      "cooldownSec": 1.6,
+      "windupSec": 0.30,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "radius": 60, "angleDeg": 80 },
+      "damage": { "coef": 1.0 },
+      "projectile": { "type": "none" },
+      "effects": [],
+      "vfx": "vfx_skl_enemy_skeleton_swordsman_slash_hit",
+      "sfx": "sfx_skl_enemy_skeleton_swordsman_slash_hit"
+    },
+    {
+      "id": "skl_enemy_putrid_archer_arrow",
+      "ownerId": "enemy_putrid_archer",
+      "category": "monster",
+      "name_zh": "冷箭",
+      "cooldownSec": 2.2,
+      "windupSec": 0.45,
+      "targeting": "nearest",
+      "range": { "shape": "line", "length": 300 },
+      "damage": { "coef": 1.0 },
+      "projectile": { "type": "arrow", "speedPxPerSec": 520, "pierce": 0, "hitRadius": 7, "lifeSec": 1.0 },
+      "effects": [],
+      "vfx": "vfx_skl_enemy_putrid_archer_arrow_trail",
+      "sfx": "sfx_skl_enemy_putrid_archer_arrow_hit"
+    },
+    {
+      "id": "skl_enemy_bone_shieldguard_block",
+      "ownerId": "enemy_bone_shieldguard",
+      "category": "monster",
+      "name_zh": "举盾格挡",
+      "cooldownSec": 0.0,
+      "windupSec": 0.0,
+      "targeting": "self",
+      "range": { "shape": "sector", "radius": 60, "angleDeg": 120 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "frontalDamageMul", "value": 0.40, "frontalAngleDeg": 60, "note": "正面 ±60° 受伤 ×0.40，侧后全额；眩晕 1.2s 后丢盾 3s" }
+      ],
+      "vfx": "vfx_skl_enemy_bone_shieldguard_block_loop",
+      "sfx": "sfx_skl_enemy_bone_shieldguard_block_cast"
+    },
+    {
+      "id": "skl_enemy_charger_brute_charge",
+      "ownerId": "enemy_charger_brute",
+      "category": "monster",
+      "name_zh": "直线撞击",
+      "cooldownSec": 6.0,
+      "windupSec": 0.90,
+      "targeting": "line",
+      "range": { "shape": "line", "length": 480, "width": 44 },
+      "damage": { "coef": 1.8 },
+      "projectile": { "type": "charge", "speedPxPerSec": 600 },
+      "effects": [
+        { "type": "knockback", "value": 100, "durationSec": 0.2 },
+        { "type": "recoverStun", "durationSec": 1.2, "condition": "撞墙或撞空" }
+      ],
+      "telegraphSec": 0.9,
+      "vfx": "vfx_skl_enemy_charger_brute_charge_trail",
+      "sfx": "sfx_skl_enemy_charger_brute_charge_hit"
+    },
+    {
+      "id": "skl_enemy_burst_spore_bug_burst",
+      "ownerId": "enemy_burst_spore_bug",
+      "category": "monster",
+      "name_zh": "膨胀自爆",
+      "cooldownSec": 0.0,
+      "windupSec": 1.20,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 90 },
+      "damage": { "coef": 1.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "slow", "value": 0.3, "durationSec": 2.0 }
+      ],
+      "interruptible": true,
+      "vfx": "vfx_skl_enemy_burst_spore_bug_burst_hit",
+      "sfx": "sfx_skl_enemy_burst_spore_bug_burst_hit"
+    },
+    {
+      "id": "skl_enemy_proliferate_slime_split",
+      "ownerId": "enemy_proliferate_slime",
+      "category": "monster",
+      "name_zh": "死亡分裂",
+      "cooldownSec": 0.0,
+      "windupSec": 0.0,
+      "targeting": "self",
+      "range": { "shape": "none" },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        {
+          "type": "split",
+          "count": 2,
+          "minion": { "hp": 10, "atk": 2, "speed": 70, "canSplit": false }
+        }
+      ],
+      "vfx": "vfx_skl_enemy_proliferate_slime_split_hit",
+      "sfx": "sfx_skl_enemy_proliferate_slime_split_hit"
+    },
+    {
+      "id": "skl_enemy_priest_healer_heal_aura",
+      "ownerId": "enemy_priest_healer",
+      "category": "monster",
+      "name_zh": "治疗光环",
+      "cooldownSec": 0.0,
+      "windupSec": 0.0,
+      "targeting": "ally-aura",
+      "range": { "shape": "circle", "radius": 150 },
+      "damage": { "healPerSec": 8 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "cleansableAura", "dispelledSec": 4.0 }
+      ],
+      "vfx": "vfx_skl_enemy_priest_healer_heal_aura_loop",
+      "sfx": "sfx_skl_enemy_priest_healer_heal_aura_loop"
+    },
+    {
+      "id": "skl_enemy_summon_weaver_summon",
+      "ownerId": "enemy_summon_weaver",
+      "category": "monster",
+      "name_zh": "召影读条",
+      "cooldownSec": 6.0,
+      "windupSec": 3.0,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 120 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        {
+          "type": "summon",
+          "count": 2,
+          "minion": { "hp": 12, "atk": 3, "kind": "melee", "lifeSec": 20.0 }
+        },
+        { "type": "interruptHardStun", "thresholdDamage": 15, "durationSec": 2.0 }
+      ],
+      "vfx": "vfx_skl_enemy_summon_weaver_summon_cast",
+      "sfx": "sfx_skl_enemy_summon_weaver_summon_cast"
+    },
+    {
+      "id": "skl_enemy_sniping_wraith_snipe",
+      "ownerId": "enemy_sniping_wraith",
+      "category": "monster",
+      "name_zh": "索命弹幕",
+      "cooldownSec": 4.5,
+      "windupSec": 1.50,
+      "targeting": "line",
+      "range": { "shape": "line", "length": 550, "width": 14 },
+      "damage": { "coef": 2.25 },
+      "projectile": { "type": "supersonic_bolt", "speedPxPerSec": 2100, "pierce": 1, "hitRadius": 10, "lifeSec": 0.85, "blockableByObstacle": true, "reflectable": true },
+      "effects": [
+        { "type": "stealth", "alpha": 0.25, "revealOnHit": true },
+        { "type": "laserSight", "trackSec": 1.0, "lockSec": 0.5 },
+        { "type": "parryReflect", "reflectSpeedMul": 1.6, "reflectDamageMul": 2.2 }
+      ],
+      "telegraphSec": 1.50,
+      "vfx": "vfx_skl_enemy_sniping_wraith_snipe_trail",
+      "sfx": "sfx_skl_enemy_sniping_wraith_snipe_hit"
+    },
+    {
+      "id": "skl_enemy_berserk_wolf_rage",
+      "ownerId": "enemy_berserk_wolf",
+      "category": "monster",
+      "name_zh": "狂暴扑咬",
+      "cooldownSec": 1.2,
+      "windupSec": 0.20,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "radius": 50, "angleDeg": 70 },
+      "damage": { "coef": 1.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "enrage", "thresholdHpRatio": 0.40, "speedMul": 1.375, "cooldownMul": 0.583, "note": "低血提速至 220、攻击 CD 1.2→0.7s；头狼死亡驱散同群 3s" }
+      ],
+      "vfx": "vfx_skl_enemy_berserk_wolf_rage_hit",
+      "sfx": "sfx_skl_enemy_berserk_wolf_rage_hit"
+    },
+    {
+      "id": "skl_enemy_molten_forgeling_smash",
+      "ownerId": "enemy_molten_forgeling",
+      "category": "monster",
+      "name_zh": "熔骨重锤",
+      "cooldownSec": 3.5,
+      "windupSec": 0.50,
+      "targeting": "nearest",
+      "range": { "shape": "circle", "radius": 80 },
+      "damage": { "coef": 1.5 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "groundZone", "radius": 60, "dps": 8, "durationSec": 2.0, "kind": "molten" }
+      ],
+      "telegraphSec": 0.5,
+      "vfx": "vfx_skl_enemy_molten_forgeling_smash_hit",
+      "sfx": "sfx_skl_enemy_molten_forgeling_smash_hit"
+    },
+    {
+      "id": "skl_enemy_sting_jelly_pulse",
+      "ownerId": "enemy_sting_jelly",
+      "category": "monster",
+      "name_zh": "蛰刺电击",
+      "cooldownSec": 5.0,
+      "windupSec": 0.40,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 110 },
+      "damage": { "coef": 1.0, "flat": 9 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "slow", "value": 0.2, "durationSec": 1.0 }
+      ],
+      "vfx": "vfx_skl_enemy_sting_jelly_pulse_hit",
+      "sfx": "sfx_skl_enemy_sting_jelly_pulse_hit"
+    },
+    {
+      "id": "skl_enemy_briar_maiden_entangle",
+      "ownerId": "enemy_briar_maiden",
+      "category": "monster",
+      "name_zh": "荆棘缠绕",
+      "cooldownSec": 2.5,
+      "windupSec": 0.30,
+      "targeting": "nearest",
+      "range": { "shape": "circle", "radius": 90 },
+      "damage": { "coef": 0.0, "dps": 3 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "entangle", "slowValue": 0.4, "durationSec": 2.0 },
+        { "type": "shield", "value": 30, "breakReveal": true }
+      ],
+      "vfx": "vfx_skl_enemy_briar_maiden_entangle_loop",
+      "sfx": "sfx_skl_enemy_briar_maiden_entangle_hit"
+    },
+    {
+      "id": "skl_enemy_shadow_lurker_backstab",
+      "ownerId": "enemy_shadow_lurker",
+      "category": "monster",
+      "name_zh": "影蚀背刺",
+      "cooldownSec": 4.0,
+      "windupSec": 0.25,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "radius": 100, "angleDeg": 80 },
+      "damage": { "coef": 2.5, "backstab": true },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "exposeAfterBackstab", "damageTakenMul": 1.5, "durationSec": 5.0 },
+        { "type": "markOutOfSight", "sightPx": 520, "hideSec": 3.0 }
+      ],
+      "vfx": "vfx_skl_enemy_shadow_lurker_backstab_hit",
+      "sfx": "sfx_skl_enemy_shadow_lurker_backstab_hit"
+    },
+    {
+      "id": "skl_enemy_executioner_guillotine_strike",
+      "ownerId": "enemy_guillotine_executioner",
+      "category": "monster",
+      "name_zh": "断头处决",
+      "cooldownSec": 5.5,
+      "windupSec": 1.20,
+      "targeting": "nearest",
+      "range": { "shape": "circle", "radius": 64 },
+      "damage": { "coef": 2.8, "lethalThreshold": 0.25 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "knockback", "value": 160, "durationSec": 0.25 },
+        { "type": "slow", "value": 0.5, "durationSec": 2.0 },
+        { "type": "parryPoiseBreak", "stunSec": 2.5 },
+        { "type": "perfectDodgeConfuse", "stunSec": 2.2 }
+      ],
+      "telegraphSec": 1.20,
+      "vfx": "vfx_skl_enemy_executioner_guillotine_strike_hit",
+      "sfx": "sfx_skl_enemy_executioner_guillotine_strike_hit"
+    },
+    {
+      "id": "skl_enemy_shock_trooper_ram",
+      "ownerId": "enemy_armored_shock_trooper",
+      "category": "monster",
+      "name_zh": "碎岩破阵冲",
+      "cooldownSec": 5.0,
+      "windupSec": 0.80,
+      "targeting": "line",
+      "range": { "shape": "line", "length": 480, "width": 52 },
+      "damage": { "coef": 1.8 },
+      "projectile": { "type": "charge", "speedPxPerSec": 600 },
+      "effects": [
+        { "type": "knockback", "value": 240, "durationSec": 0.3 },
+        { "type": "stun", "value": 1.2, "durationSec": 1.2 },
+        { "type": "poiseBreakable", "parryStunSec": 3.0 },
+        { "type": "wallCrashStunSec", "value": 1.8 }
+      ],
+      "telegraphSec": 0.80,
+      "vfx": "vfx_skl_enemy_shock_trooper_ram_trail",
+      "sfx": "sfx_skl_enemy_shock_trooper_ram_hit"
+    },
+    {
+      "id": "skl_enemy_geomancer_magnetic_vortex",
+      "ownerId": "enemy_magnetic_geomancer",
+      "category": "monster",
+      "name_zh": "磁极漩涡",
+      "cooldownSec": 7.0,
+      "windupSec": 0.90,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 180, "coreRadius": 50 },
+      "damage": { "dps": 8, "durationSec": 5.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "vortexDisplacement", "pullSpeed": 220, "repelSpeed": 240, "radius": 180, "durationSec": 5.0 },
+        { "type": "slow", "value": 0.35, "durationSec": 1.0, "condition": "inside_core" }
+      ],
+      "telegraphSec": 0.90,
+      "vfx": "vfx_skl_enemy_geomancer_magnetic_vortex_loop",
+      "sfx": "sfx_skl_enemy_geomancer_magnetic_vortex_cast"
+    },
+    {
+      "id": "skl_enemy_geomancer_lodestone_bolt",
+      "ownerId": "enemy_magnetic_geomancer",
+      "category": "monster",
+      "name_zh": "磁能极性弹",
+      "cooldownSec": 3.0,
+      "windupSec": 0.40,
+      "targeting": "nearest",
+      "range": { "shape": "line", "length": 340 },
+      "damage": { "coef": 1.1 },
+      "projectile": { "type": "orb", "speedPxPerSec": 280, "hitRadius": 9, "lifeSec": 1.5, "reflectable": true },
+      "effects": [
+        { "type": "magneticDispelOnReflect", "dispelVortices": true }
+      ],
+      "vfx": "vfx_skl_enemy_geomancer_lodestone_bolt_trail",
+      "sfx": "sfx_skl_enemy_geomancer_lodestone_bolt_hit"
+    },
+    {
+      "id": "skl_enemy_evoker_cross_beams",
+      "ownerId": "enemy_archmage_evoker",
+      "category": "monster",
+      "name_zh": "旋转十字奥术死光",
+      "cooldownSec": 12.0,
+      "windupSec": 0.80,
+      "targeting": "self",
+      "range": { "shape": "cross", "length": 450, "width": 28, "rotationSpeedRadPerSec": 0.65 },
+      "damage": { "tickDps": 24, "durationSec": 3.2 },
+      "projectile": { "type": "continuous_beam" },
+      "effects": [
+        { "type": "beamRotation", "durationSec": 3.2, "omegaRad": 0.65 }
+      ],
+      "telegraphSec": 0.80,
+      "vfx": "vfx_skl_enemy_evoker_cross_beams_loop",
+      "sfx": "sfx_skl_enemy_evoker_cross_beams_cast"
+    },
+    {
+      "id": "skl_enemy_evoker_homing_plasma",
+      "ownerId": "enemy_archmage_evoker",
+      "category": "monster",
+      "name_zh": "星芒追踪等离子弹",
+      "cooldownSec": 10.0,
+      "windupSec": 0.50,
+      "targeting": "nearest",
+      "range": { "shape": "sector", "angleDeg": 90 },
+      "damage": { "coef": 1.2, "pellets": 3 },
+      "projectile": { "type": "missile", "speedPxPerSec": 290, "hitRadius": 14, "lifeSec": 4.8, "homing": true, "turnSpeed": 7.2, "reflectable": true },
+      "effects": [
+        { "type": "parryReflectable", "flipSpeedMul": 1.6, "flipDamageMul": 2.2 }
+      ],
+      "vfx": "vfx_skl_enemy_evoker_homing_plasma_trail",
+      "sfx": "sfx_skl_enemy_evoker_homing_plasma_hit"
+    },
+    {
+      "id": "skl_enemy_evoker_comet_cascade",
+      "ownerId": "enemy_archmage_evoker",
+      "category": "monster",
+      "name_zh": "星陨彗星瀑流",
+      "cooldownSec": 14.0,
+      "windupSec": 0.80,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 85, "strikes": 3, "staggerSec": 0.5 },
+      "damage": { "coef": 1.8 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "groundZone", "radius": 70, "dps": 10, "durationSec": 3.0, "kind": "celestial_fire" }
+      ],
+      "telegraphSec": 0.80,
+      "vfx": "vfx_skl_enemy_evoker_comet_cascade_hit",
+      "sfx": "sfx_skl_enemy_evoker_comet_cascade_hit"
+    }
+  ],
+  "boss": [
+    {"id":"skl_boss_king_of_bones_collapse","name_zh":"王庭塌陷","ownerId":"boss_king_of_bones","category":"boss","cooldownSec":7.5,"windupSec":1.1,"targeting":"point","range":{"shape":"circle","radius":82},"damage":{"coef":1.65}},
+    {"id":"skl_boss_king_of_bones_sweep","name_zh":"断冕横扫","ownerId":"boss_king_of_bones","category":"boss","cooldownSec":1.85,"windupSec":0.52,"targeting":"self","range":{"shape":"circle","radius":122},"damage":{"coef":1.0}},
+    {
+      "id": "skl_boss_dark_fairy_spore_volley",
+      "ownerId": "boss_dark_fairy",
+      "category": "boss",
+      "name_zh": "孢子弹幕",
+      "cooldownSec": 4.0,
+      "windupSec": 0.30,
+      "targeting": "direction",
+      "range": { "shape": "sector", "radius": 420, "angleDeg": 120, "projectileCount": 12 },
+      "damage": { "coef": 0.8 },
+      "projectile": { "type": "orb", "speedPxPerSec": 380, "pierce": 0, "hitRadius": 8, "lifeSec": 1.5 },
+      "effects": [],
+      "vfx": "vfx_skl_boss_dark_fairy_spore_volley_trail",
+      "sfx": "sfx_skl_boss_dark_fairy_spore_volley_hit"
+    },
+    {
+      "id": "skl_boss_dark_fairy_light_rain",
+      "ownerId": "boss_dark_fairy",
+      "category": "boss",
+      "name_zh": "落光扇形雨",
+      "cooldownSec": 6.0,
+      "windupSec": 0.80,
+      "targeting": "point",
+      "range": { "shape": "sector", "radius": 360, "angleDeg": 90, "waves": 5, "spotRadius": 40 },
+      "damage": { "coef": 0.6, "spotDps": 10, "spotLifeSec": 3.0 },
+      "projectile": { "type": "orb" },
+      "effects": [
+        { "type": "groundZone", "radius": 40, "dps": 10, "durationSec": 3.0, "kind": "light" }
+      ],
+      "telegraphSec": 0.8,
+      "vfx": "vfx_skl_boss_dark_fairy_light_rain_hit",
+      "sfx": "sfx_skl_boss_dark_fairy_light_rain_hit"
+    },
+    {
+      "id": "skl_boss_dark_fairy_thicket_wall",
+      "ownerId": "boss_dark_fairy",
+      "category": "boss",
+      "name_zh": "枯林合拢",
+      "cooldownSec": 20.0,
+      "windupSec": 1.00,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 9999 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "wallShrink", "activityRadiusMul": 0.85, "oncePerCast": true },
+        { "type": "summon", "count": 6, "minionTypeId": "enemy_berserk_wolf", "role": "guard" }
+      ],
+      "vfx": "vfx_skl_boss_dark_fairy_thicket_wall_loop",
+      "sfx": "sfx_skl_boss_dark_fairy_thicket_wall_cast"
+    },
+    {
+      "id": "skl_boss_abyssal_colossus_earthshatter",
+      "ownerId": "boss_abyssal_colossus",
+      "category": "boss",
+      "name_zh": "捶地冲击波",
+      "cooldownSec": 7.0,
+      "windupSec": 0.60,
+      "targeting": "self",
+      "range": { "shape": "circle", "innerRadius": 60, "outerRadius": 220, "waveSpeed": 320 },
+      "damage": { "coef": 1.5 },
+      "projectile": { "type": "shockwave" },
+      "effects": [
+        { "type": "knockback", "value": 60, "durationSec": 0.2 },
+        { "type": "groundZone", "radius": 50, "dps": 8, "durationSec": 3.0, "kind": "molten" }
+      ],
+      "telegraphSec": 0.6,
+      "vfx": "vfx_skl_boss_abyssal_colossus_earthshatter_hit",
+      "sfx": "sfx_skl_boss_abyssal_colossus_earthshatter_hit"
+    },
+    {
+      "id": "skl_boss_abyssal_colossus_shield_wall",
+      "ownerId": "boss_abyssal_colossus",
+      "category": "boss",
+      "name_zh": "甲片盾墙",
+      "cooldownSec": 15.0,
+      "windupSec": 0.80,
+      "targeting": "line",
+      "range": { "shape": "line", "length": 600, "unitSpacing": 80 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "summon", "count": 4, "minionTypeId": "enemy_bone_shieldguard", "formation": "shield-wall" }
+      ],
+      "vfx": "vfx_skl_boss_abyssal_colossus_shield_wall_cast",
+      "sfx": "sfx_skl_boss_abyssal_colossus_shield_wall_cast"
+    },
+    {
+      "id": "skl_boss_abyssal_colossus_reassemble",
+      "ownerId": "boss_abyssal_colossus",
+      "category": "boss",
+      "name_zh": "解体重聚",
+      "cooldownSec": 0.0,
+      "windupSec": 0.0,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 9999 },
+      "damage": { "coef": 0.6 },
+      "projectile": { "type": "orb", "speedPxPerSec": 300, "sourceCount": 10, "barrageIntervalSec": 2.0 },
+      "effects": [
+        { "type": "invulnerable", "durationSec": 12.0 },
+        { "type": "exposedCore", "radius": 12, "damageMul": 2.0 },
+        { "type": "atkMulAfter", "value": 1.3, "durationSec": 999.0 }
+      ],
+      "vfx": "vfx_skl_boss_abyssal_colossus_reassemble_loop",
+      "sfx": "sfx_skl_boss_abyssal_colossus_reassemble_cast"
+    },
+    {
+      "id": "skl_boss_king_of_bones_bone_tide",
+      "ownerId": "boss_king_of_bones",
+      "category": "boss",
+      "name_zh": "骨潮召唤",
+      "cooldownSec": 8.0,
+      "windupSec": 0.50,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 300 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "summon", "count": 4, "minionTypeId": "enemy_skeleton_swordsman" },
+        { "type": "summon", "count": 2, "minionTypeId": "enemy_putrid_archer" },
+        { "type": "minionCap", "value": 40 }
+      ],
+      "vfx": "vfx_skl_boss_king_of_bones_bone_tide_cast",
+      "sfx": "sfx_skl_boss_king_of_bones_bone_tide_cast"
+    },
+    {
+      "id": "skl_boss_king_of_bones_spear_wall",
+      "ownerId": "boss_king_of_bones",
+      "category": "boss",
+      "name_zh": "骨矛阵列",
+      "cooldownSec": 12.0,
+      "windupSec": 0.90,
+      "targeting": "point",
+      "range": { "shape": "line", "length": 400, "width": 30, "wallCount": 3 },
+      "damage": { "coef": 1.8 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "stun", "value": 0.5, "durationSec": 0.5 }
+      ],
+      "telegraphSec": 0.9,
+      "vfx": "vfx_skl_boss_king_of_bones_spear_wall_hit",
+      "sfx": "sfx_skl_boss_king_of_bones_spear_wall_hit"
+    },
+    {
+      "id": "skl_boss_king_of_bones_oath_call",
+      "ownerId": "boss_king_of_bones",
+      "category": "boss",
+      "name_zh": "王名号令",
+      "cooldownSec": 0.0,
+      "windupSec": 6.0,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 9999 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "minionHesitate", "delaySec": 8.0, "atkMul": 0.5, "speedMul": 0.5 },
+        { "type": "minionBuff", "atkMul": 1.3, "speedMul": 1.2, "durationSec": 6.0 },
+        { "type": "interruptThreshold", "damageRatioOfMaxHp": 0.08, "interruptStunSec": 3.0 }
+      ],
+      "vfx": "vfx_skl_boss_king_of_bones_oath_call_loop",
+      "sfx": "sfx_skl_boss_king_of_bones_oath_call_cast"
+    },
+    {
+      "id": "skl_boss_echo_matriarch_mirror",
+      "ownerId": "boss_echo_matriarch",
+      "category": "boss",
+      "name_zh": "镜像复制",
+      "cooldownSec": 5.0,
+      "windupSec": 0.50,
+      "targeting": "mirror-hero",
+      "range": { "shape": "none" },
+      "damage": { "coef": 1.2, "note": "复制在场英雄基础技能，回声版本；ATK 取 Boss 自身" },
+      "projectile": { "type": "mirror" },
+      "effects": [],
+      "vfx": "vfx_skl_boss_echo_matriarch_mirror_cast",
+      "sfx": "sfx_skl_boss_echo_matriarch_mirror_cast"
+    },
+    {
+      "id": "skl_boss_echo_matriarch_layer",
+      "ownerId": "boss_echo_matriarch",
+      "category": "boss",
+      "name_zh": "弹幕叠层",
+      "cooldownSec": 9.0,
+      "windupSec": 0.60,
+      "targeting": "rotating",
+      "range": { "shape": "mixed", "mechanics": ["light_rain", "spear_wall", "shockwave"] },
+      "damage": { "coef": 1.0, "note": "轮流复用前三 Boss 的 P2 机制，伤害系数按 Matriarch ATK" },
+      "projectile": { "type": "mixed" },
+      "effects": [],
+      "vfx": "vfx_skl_boss_echo_matriarch_layer_hit",
+      "sfx": "sfx_skl_boss_echo_matriarch_layer_hit"
+    },
+    {
+      "id": "skl_boss_echo_matriarch_true_name",
+      "ownerId": "boss_echo_matriarch",
+      "category": "boss",
+      "name_zh": "真名显露",
+      "cooldownSec": 4.0,
+      "windupSec": 0.50,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 420, "projectileCount": 16 },
+      "damage": { "coef": 0.7 },
+      "projectile": { "type": "orb", "speedPxPerSec": 420, "pierce": 0, "hitRadius": 8, "lifeSec": 1.5 },
+      "effects": [
+        { "type": "requireEmberThreshold", "minEmber": 20 }
+      ],
+      "vfx": "vfx_skl_boss_echo_matriarch_true_name_hit",
+      "sfx": "sfx_skl_boss_echo_matriarch_true_name_hit"
+    }
+  ],
+  "item": [
+    {
+      "id": "skl_item_boomerang",
+      "ownerId": "item_boomerang",
+      "category": "item",
+      "name_zh": "回旋刃",
+      "cooldownSec": 8.0,
+      "windupSec": 0.15,
+      "targeting": "direction",
+      "range": { "shape": "line", "length": 320 },
+      "damage": { "coef": 1.2, "legs": 2 },
+      "projectile": { "type": "boomerang", "speedPxPerSecOut": 520, "speedPxPerSecBack": 640, "pierce": 0, "hitRadius": 8, "lifeSec": 1.5 },
+      "effects": [],
+      "vfx": "vfx_skl_item_boomerang_trail",
+      "sfx": "sfx_skl_item_boomerang_hit"
+    },
+    {
+      "id": "skl_item_mine",
+      "ownerId": "item_mine",
+      "category": "item",
+      "name_zh": "裂地地雷",
+      "cooldownSec": 12.0,
+      "windupSec": 0.20,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 90, "triggerRadius": 50 },
+      "damage": { "coef": 2.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "stun", "value": 1.0, "durationSec": 1.0 }
+      ],
+      "placement": { "maxActive": 3, "fuseSec": 2.5 },
+      "vfx": "vfx_skl_item_mine_hit",
+      "sfx": "sfx_skl_item_mine_hit"
+    },
+    {
+      "id": "skl_item_heal_totem",
+      "ownerId": "item_heal_totem",
+      "category": "item",
+      "name_zh": "治疗图腾",
+      "cooldownSec": 30.0,
+      "windupSec": 0.30,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 130 },
+      "damage": { "healPerSec": "round(5 + 0.02*maxHp)", "durationSec": 8.0 },
+      "projectile": { "type": "none" },
+      "effects": [],
+      "vfx": "vfx_skl_item_heal_totem_loop",
+      "sfx": "sfx_skl_item_heal_totem_cast"
+    },
+    {
+      "id": "skl_item_hourglass",
+      "ownerId": "item_hourglass",
+      "category": "item",
+      "name_zh": "时停沙漏",
+      "cooldownSec": 60.0,
+      "windupSec": 0.30,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 9999 },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "timeSlow", "enemyTimeScale": 0.45, "durationSec": 4.0, "affected": ["speed", "atkSpeed", "projectileSpeed", "cooldownTickRate"] }
+      ],
+      "vfx": "vfx_skl_item_hourglass_loop",
+      "sfx": "sfx_skl_item_hourglass_cast"
+    },
+    {
+      "id": "skl_item_shotgun_crossbow",
+      "ownerId": "item_shotgun_crossbow",
+      "category": "item",
+      "name_zh": "霰弹连弩",
+      "cooldownSec": 4.5,
+      "windupSec": 0.1,
+      "targeting": "direction",
+      "range": { "shape": "sector", "radius": 420, "angleDeg": 48, "pellets": 5 },
+      "damage": { "coef": 0.78 },
+      "projectile": { "type": "arrow", "speedPxPerSec": 760, "pierce": 1, "hitRadius": 10, "lifeSec": 0.7 },
+      "effects": [],
+      "vfx": "vfx_skl_item_crossbow",
+      "sfx": "sfx_bow_shoot"
+    },
+    {
+      "id": "skl_item_thunder_staff",
+      "ownerId": "item_thunder_staff",
+      "category": "item",
+      "name_zh": "雷暴权杖",
+      "cooldownSec": 9.0,
+      "windupSec": 0.15,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 180 },
+      "damage": { "coef": 1.75 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "chainBolt", "targets": 5, "coef": 0.9, "searchRadius": 300 },
+        { "type": "stun", "value": 0.6, "durationSec": 0.6 }
+      ],
+      "vfx": "vfx_skl_item_thunder",
+      "sfx": "sfx_cast"
+    },
+    {
+      "id": "skl_item_frost_nova",
+      "ownerId": "item_frost_nova",
+      "category": "item",
+      "name_zh": "寒冰新星",
+      "cooldownSec": 10.0,
+      "windupSec": 0.1,
+      "targeting": "self",
+      "range": { "shape": "circle", "radius": 240 },
+      "damage": { "coef": 1.35 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "slow", "value": 0.65, "durationSec": 3.5 },
+        { "type": "knockback", "value": 140 }
+      ],
+      "vfx": "vfx_skl_item_frost",
+      "sfx": "sfx_cast"
+    },
+    {
+      "id": "skl_item_flame_bottle",
+      "ownerId": "item_flame_bottle",
+      "category": "item",
+      "name_zh": "烈焰燃烧瓶",
+      "cooldownSec": 8.0,
+      "windupSec": 0.15,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 125 },
+      "damage": { "coef": 1.1, "dpsCoef": 0.65, "durationSec": 5.0 },
+      "projectile": { "type": "none" },
+      "effects": [{ "type": "fireZone", "radius": 125, "durationSec": 5.0 }],
+      "vfx": "vfx_skl_item_fire",
+      "sfx": "sfx_cast"
+    },
+    {
+      "id": "skl_item_sentry_turret",
+      "ownerId": "item_sentry_turret",
+      "category": "item",
+      "name_zh": "便携炮塔",
+      "cooldownSec": 18.0,
+      "windupSec": 0.2,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 420 },
+      "damage": { "coef": 0.85 },
+      "projectile": { "type": "none" },
+      "effects": [{ "type": "placeTurret", "durationSec": 12.0 }],
+      "vfx": "vfx_skl_item_turret",
+      "sfx": "sfx_build"
+    },
+    {
+      "id": "skl_item_meteor_scroll",
+      "ownerId": "item_meteor_scroll",
+      "category": "item",
+      "name_zh": "陨石卷轴",
+      "cooldownSec": 14.0,
+      "windupSec": 0.2,
+      "targeting": "point",
+      "range": { "shape": "circle", "radius": 170 },
+      "damage": { "coef": 3.2 },
+      "telegraphSec": 0.65,
+      "projectile": { "type": "none" },
+      "effects": [{ "type": "meteorStrike", "radius": 170 }],
+      "vfx": "vfx_skl_item_meteor",
+      "sfx": "sfx_crit"
+    },
+    {
+      "id": "skl_item_holy_potion",
+      "ownerId": "item_holy_potion",
+      "category": "item",
+      "name_zh": "圣愈药剂",
+      "cooldownSec": 22.0,
+      "windupSec": 0.1,
+      "targeting": "self",
+      "range": { "shape": "self" },
+      "damage": { "coef": 0.0 },
+      "projectile": { "type": "none" },
+      "effects": [
+        { "type": "healPercent", "value": 0.35 },
+        { "type": "atkSpeedMul", "value": 1.35, "durationSec": 4.0 }
+      ],
+      "vfx": "vfx_skl_item_heal",
+      "sfx": "sfx_level_up"
+    },
+    {
+      "id": "skl_item_blink_cape",
+      "ownerId": "item_blink_cape",
+      "category": "item",
+      "name_zh": "暗影披风",
+      "cooldownSec": 6.0,
+      "windupSec": 0.0,
+      "targeting": "direction",
+      "range": { "shape": "line", "length": 220, "width": 54 },
+      "damage": { "coef": 1.65 },
+      "projectile": { "type": "dash" },
+      "effects": [
+        { "type": "shield", "value": "round(1.5 * ATK)", "durationSec": 2.5 }
+      ],
+      "vfx": "vfx_skl_item_blink",
+      "sfx": "sfx_swing"
+    }
+  ]
+}
