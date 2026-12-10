@@ -15,8 +15,8 @@ async function bootstrap(): Promise<void> {
   await Promise.all([CatalogCache.load(), AudioManager.init()]);
 
   const params=new URLSearchParams(location.search);
-  const flat=params.get('render')==='2d';
-  const firstAct=params.get('legacy')!=='1';
+  const flat=params.get('render')!=='3d';
+  const firstAct=flat||params.get('legacy')!=='1';
 
   const arena3d:ArenaView = flat ? new (await import('./engine2d/CanvasArena')).CanvasArena(container)
     : new (await import('./engine3d/Dungeon3DScene')).Dungeon3DScene(container);

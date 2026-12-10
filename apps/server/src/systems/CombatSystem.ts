@@ -142,6 +142,13 @@ export class CombatSystem {
     if (ctx.state.phase !== "playing" || ctx.state.paused) return;
     for (const hero of ctx.world.heroEntities()) {
       if (hero.state === "dead") continue;
+      const player = ctx.state.players.get(hero.sessionId);
+      const isTestWeapon = Boolean((ctx.room as any).debug?.survivorsWeapons || (ctx.room as any).debug?.demoVfx);
+      const hasRune = isTestWeapon || Boolean(player?.ownedItems.includes('item_holy_bible') || player?.stackCounts.get('passive_holy_runes'));
+      const hasGarlic = isTestWeapon || Boolean(player?.ownedItems.includes('item_garlic_aura') || player?.stackCounts.get('passive_garlic_aura'));
+      const hasKnife = isTestWeapon || Boolean(player?.ownedItems.includes('item_knife_volley') || player?.stackCounts.get('passive_knife_volley'));
+      const hasLightning = isTestWeapon || Boolean(player?.ownedItems.includes('item_lightning_ring') || (player?.stackCounts.get('passive_chain_lightning') ?? 0) > 0);
+
       let timers = this.survivorsWeaponTimers.get(hero.id);
       if (!timers) {
         timers = { garlicTimer: 0, knifeTimer: 0, lightningTimer: 0 };
@@ -149,14 +156,15 @@ export class CombatSystem {
       }
 
       // 1. Orbiting Holy Runes / King Bible: 3 runes orbiting at radius 85px
-      const runeCount = 3;
-      const runeRadius = 85;
-      const angleBase = (ctx.tick * ctx.dtSec) * 3.4;
-      for (let i = 0; i < runeCount; i++) {
-        const ang = angleBase + (i * Math.PI * 2) / runeCount;
-        const rx = hero.x + Math.cos(ang) * runeRadius;
-        const ry = hero.y + Math.sin(ang) * runeRadius;
-        const targets = this.circleTargets(ctx, "enemy", 36, rx, ry);
+      if (hasRune) {
+        const runeCount = 3;
+        const runeRadius = 85;
+        const angleBase = (ctx.tick * ctx.dtSec) * 3.4;
+        for (let i = 0; i < runeCount; i++) {
+          const ang = angleBase + (i * Math.PI * 2) / runeCount;
+          const rx = hero.x + Math.cos(ang) * runeRadius;
+          const ry = hero.y + Math.sin(ang) * runeRadius;
+          const targets = this.circleTargets(ctx, "enemy", 36, rx, ry);
         for (const t of targets) {
           if (t.state === "dead" || Number(t.stateData.lastRuneHitTick ?? 0) + 8 > ctx.tick) continue;
           t.stateData.lastRuneHitTick = ctx.tick;
@@ -179,97 +187,104 @@ export class CombatSystem {
           });
         }
       }
+    }
 
       // 2. Garlic Radiant Aura: pulses every 0.6s
-      timers.garlicTimer += ctx.dtSec;
-      if (timers.garlicTimer >= 0.6) {
-        timers.garlicTimer = 0;
-        const auraRadius = 105;
-        const enemies = this.circleTargets(ctx, "enemy", auraRadius, hero.x, hero.y);
-        if (enemies.length > 0) {
-          const dmg = Math.max(1, Math.round(hero.panel.atk * 0.45));
-          for (const e of enemies) {
-            this.applyHit(ctx, hero.id, e, dmg, false, undefined);
-            e.buffs.push({ type: "slow", value: 0.25, durationSec: 0.8, sourceId: hero.id });
+      if (hasGarlic) {
+        timers.garlicTimer += ctx.dtSec;
+        if (timers.garlicTimer >= 0.6) {
+          timers.garlicTimer = 0;
+          const auraRadius = 105;
+          const enemies = this.circleTargets(ctx, "enemy", auraRadius, hero.x, hero.y);
+          if (enemies.length > 0) {
+            const dmg = Math.max(1, Math.round(hero.panel.atk * 0.45));
+            for (const e of enemies) {
+              this.applyHit(ctx, hero.id, e, dmg, false, undefined);
+              e.buffs.push({ type: "slow", value: 0.25, durationSec: 0.8, sourceId: hero.id });
+            }
+            ctx.room.emitCombat({
+              kind: "vfx_burst",
+              skillId: "vfx_garlic_pulse",
+              sourceId: hero.id,
+              targetId: hero.id,
+              amount: dmg,
+              crit: false,
+              x: Math.round(hero.x),
+              y: Math.round(hero.y),
+              radius: auraRadius,
+            });
           }
-          ctx.room.emitCombat({
-            kind: "vfx_burst",
-            skillId: "vfx_garlic_pulse",
-            sourceId: hero.id,
-            targetId: hero.id,
-            amount: dmg,
-            crit: false,
-            x: Math.round(hero.x),
-            y: Math.round(hero.y),
-            radius: auraRadius,
-          });
         }
       }
 
       // 3. Magic Knife Volley: every 1.4s fires 2 rapid piercing daggers towards nearest enemy
-      timers.knifeTimer += ctx.dtSec;
-      if (timers.knifeTimer >= 1.4) {
-        timers.knifeTimer = 0;
-        const nearest = this.nearestFrom(ctx, "enemy", hero.x, hero.y);
-        if (nearest && dist(hero.x, hero.y, nearest.x, nearest.y) <= 450) {
-          const aimAng = Math.atan2(nearest.y - hero.y, nearest.x - hero.x);
-          for (const offset of [-0.08, 0.08]) {
-            const vx = Math.cos(aimAng + offset) * 780;
-            const vy = Math.sin(aimAng + offset) * 780;
-            ctx.world.projectiles.push({
-              id: `proj-knife-${++projCounter}`,
+      if (hasKnife) {
+        timers.knifeTimer += ctx.dtSec;
+        if (timers.knifeTimer >= 1.4) {
+          timers.knifeTimer = 0;
+          const nearest = this.nearestFrom(ctx, "enemy", hero.x, hero.y);
+          if (nearest && dist(hero.x, hero.y, nearest.x, nearest.y) <= 450) {
+            const aimAng = Math.atan2(nearest.y - hero.y, nearest.x - hero.x);
+            for (const offset of [-0.08, 0.08]) {
+              const vx = Math.cos(aimAng + offset) * 780;
+              const vy = Math.sin(aimAng + offset) * 780;
+              ctx.world.projectiles.push({
+                id: `proj-knife-${++projCounter}`,
+                sourceId: hero.id,
+                team: "hero",
+                kind: "arrow",
+                skillId: "item_shuriken",
+                x: hero.x + Math.cos(aimAng) * 20,
+                y: hero.y + Math.sin(aimAng) * 20,
+                vx,
+                vy,
+                speed: 780,
+                coef: 0.85,
+                pierce: 1,
+                lifeSec: 0.7,
+                hitRadius: 10,
+                bounced: 0,
+                hitIds: new Set(),
+                extra: {},
+              });
+            }
+            ctx.room.emitCombat({
+              kind: "vfx_burst",
+              skillId: "vfx_knife_volley",
               sourceId: hero.id,
-              team: "hero",
-              kind: "arrow",
-              skillId: "item_shuriken",
-              x: hero.x + Math.cos(aimAng) * 20,
-              y: hero.y + Math.sin(aimAng) * 20,
-              vx,
-              vy,
-              speed: 780,
-              coef: 0.85,
-              pierce: 1,
-              lifeSec: 0.7,
-              hitRadius: 10,
-              bounced: 0,
-              hitIds: new Set(),
-              extra: {},
+              targetId: nearest.id,
+              amount: 0,
+              crit: false,
+              x: Math.round(hero.x),
+              y: Math.round(hero.y),
             });
           }
-          ctx.room.emitCombat({
-            kind: "vfx_burst",
-            skillId: "vfx_knife_volley",
-            sourceId: hero.id,
-            targetId: nearest.id,
-            amount: 0,
-            crit: false,
-            x: Math.round(hero.x),
-            y: Math.round(hero.y),
-          });
         }
       }
 
       // 4. Lightning Ring: every 3.2s strikes 2 random enemies with thunderbolts!
-      timers.lightningTimer += ctx.dtSec;
-      if (timers.lightningTimer >= 3.2) {
-        timers.lightningTimer = 0;
-        const pool = ctx.world.monsterEntities().filter(m => m.state !== "dead" && dist(hero.x, hero.y, m.x, m.y) <= 550);
-        if (pool.length > 0) {
-          const count = Math.min(pool.length, 2);
-          for (let i = 0; i < count; i++) {
-            const victim = pool[Math.floor(ctx.world.rng.next() * pool.length)];
-            const dmg = Math.max(3, Math.round(hero.panel.atk * 1.5));
-            this.applyHit(ctx, hero.id, victim, dmg, true, undefined);
-            ctx.room.emitCombat({
-              kind: "vfx_burst",
-              skillId: "vfx_chain_lightning",
-              sourceId: hero.id,
-              targetId: victim.id,
-              amount: dmg,
-              crit: true,
-              x: Math.round(victim.x),
-              y: Math.round(victim.y),
-            });
+      if (hasLightning) {
+        timers.lightningTimer += ctx.dtSec;
+        if (timers.lightningTimer >= 3.2) {
+          timers.lightningTimer = 0;
+          const pool = ctx.world.monsterEntities().filter(m => m.state !== "dead" && dist(hero.x, hero.y, m.x, m.y) <= 550);
+          if (pool.length > 0) {
+            const count = Math.min(pool.length, 2);
+            for (let i = 0; i < count; i++) {
+              const victim = pool[Math.floor(ctx.world.rng.next() * pool.length)];
+              const dmg = Math.max(3, Math.round(hero.panel.atk * 1.5));
+              this.applyHit(ctx, hero.id, victim, dmg, true, undefined);
+              ctx.room.emitCombat({
+                kind: "vfx_burst",
+                skillId: "vfx_chain_lightning",
+                sourceId: hero.id,
+                targetId: victim.id,
+                amount: dmg,
+                crit: true,
+                x: Math.round(victim.x),
+                y: Math.round(victim.y),
+              });
+            }
           }
         }
       }

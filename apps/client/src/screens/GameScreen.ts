@@ -306,7 +306,8 @@ export class GameScreen {
       if (v > 0) this.skillCooldowns.set(k, Math.max(0, v - dtSec));
     }
 
-    if (room.state.phase === "playing" && !room.state.paused && GameClient.pendingUpgrades.length === 0) {
+    const canMove = (room.state.phase === "playing" || room.state.phase === "shop") && !room.state.paused && GameClient.pendingUpgrades.length === 0 && !this.activeCampStation;
+    if (canMove) {
       this.pollMovementInput(nowMs);
     } else if (this.lastSentDir.held) {
       this.lastSentDir = { x: 0, y: 0, held: false };

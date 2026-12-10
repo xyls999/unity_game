@@ -210,6 +210,7 @@ test('vampire survivors auto-weapons: orbiting holy runes and garlic aura deal a
     const matchRoom = entry.room as any;
     const hero = matchRoom.world.entities.get(`hero-${room.sessionId}`)!;
     assert.ok(hero);
+    matchRoom.debug.survivorsWeapons = true;
 
     // Place a dummy monster in melee garlic / rune range
     const dummy = matchRoom.spawnMonster('enemy_skeleton_swordsman', hero.x + 60, hero.y, 'enemy', false);
