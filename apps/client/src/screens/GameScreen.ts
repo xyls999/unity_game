@@ -632,10 +632,10 @@ export class GameScreen {
     const topCenter = `
       <div style="display:flex;flex-direction:column;align-items:center;">
         ${pvpHeader}
-        <div class="px-panel" style="display:flex;align-items:center;gap:12px;padding:6px 16px;">
-          <span style="font-family:${TYPOGRAPHY.fontDisplay};font-size:18px;color:${PALETTE.emberHighlight};">${isPvP ? `PVP ROUND ${state.pvpRound ?? 1}` : this.flat ? `WAVE ${state.wave} / 100` : `第 ${state.wave} 波`}</span>
+        <div class="px-panel" style="display:flex;align-items:center;gap:14px;padding:6px 20px;white-space:nowrap;">
+          <span style="font-family:${TYPOGRAPHY.fontDisplay};font-size:17px;color:${PALETTE.emberHighlight};">${isPvP ? `PVP ROUND ${state.pvpRound ?? 1}` : this.flat ? `WAVE ${state.wave} / 100` : `第 ${state.wave} 波`}</span>
           <span style="font-size:12px;color:${PALETTE.bonePale};">${biomeLabel}</span>
-          ${state.mode === "duo" ? `<span class="px-tag" style="color:${PALETTE.mossLight};">REVIVES ${me?.reviveCharges ?? 0}</span>` : ""}
+          ${state.mode === "duo" || state.mode === "trio" ? `<span class="px-tag" style="color:${PALETTE.mossLight};">REVIVES ${me?.reviveCharges ?? 0}</span>` : ""}
         </div>
         ${bossBanner}
       </div>
@@ -643,19 +643,19 @@ export class GameScreen {
 
     const topRight = `
       <div class="interactive" style="display:flex;gap:8px;align-items:flex-start;">
-        <button id="hud-camera-toggle" class="px-btn" style="padding:6px 11px;font-size:12px;border-color:#38bdf8;color:#38bdf8;" title="切换 2.5D / 第一人称视角 [V]">
-          ${this.arena3d.getViewMode?.() === 'fpv' ? '第一人称 · V' : '2.5D · V'}
+        <button id="hud-camera-toggle" class="px-btn" style="padding:6px 12px;font-size:12px;border-color:#38bdf8;color:#38bdf8;white-space:nowrap;" title="切换 2.5D / 第一人称视角 [V]">
+          ${this.arena3d.getViewMode?.() === 'fpv' ? '第一人称 [V]' : '2.5D [V]'}
         </button>
-        <button id="hud-fullscreen" class="px-btn" style="padding:6px 11px;font-size:12px;">
+        <button id="hud-fullscreen" class="px-btn" style="padding:6px 11px;font-size:12px;white-space:nowrap;">
           全屏
         </button>
-        <button id="hud-mute" class="px-btn" style="padding:6px 11px;font-size:12px;">
+        <button id="hud-mute" class="px-btn" style="padding:6px 11px;font-size:12px;white-space:nowrap;">
           ${ProfileStore.get().muted ? "静音" : "音效开"}
         </button>
-        <button id="hud-pause" class="px-btn" style="padding:6px 11px;font-size:12px;">
+        <button id="hud-pause" class="px-btn" style="padding:6px 11px;font-size:12px;white-space:nowrap;">
           ${state.paused ? "继续 · P" : "暂停 · P"}
         </button>
-        <button id="hud-exit" class="px-btn px-btn-red" style="padding:6px 11px;font-size:12px;">
+        <button id="hud-exit" class="px-btn px-btn-red" style="padding:6px 11px;font-size:12px;white-space:nowrap;">
           撤离
         </button>
       </div>

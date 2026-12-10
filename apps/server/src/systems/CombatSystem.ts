@@ -2537,6 +2537,9 @@ export class CombatSystem {
     target.hp -= damage;
     target.lastDamageTick = ctx.tick;
     target.stateData.lastHitBy = sourceId;
+    if (target.kind === "hero" && damage > 0) {
+      target.stateData.invulnerableUntil = ctx.tick + Math.ceil(0.45 / ctx.dtSec);
+    }
 
     ctx.room.emitCombat({ sourceId, targetId: target.id, amount: damage, crit, kind: "attack", skillId: skill?.id ?? "" });
 

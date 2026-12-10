@@ -206,7 +206,7 @@ export class WaveDirector {
       h.state = "idle";
       h.hp = h.maxHp;
       h.x = 1200 + i * 80;
-      h.y = 780;
+      h.y = 860;
     });
     const nextWave = room.state.wave + 1;
     const nextBossId = nextWave % 5 === 0 ? this.bossForWave(room, nextWave) : "";

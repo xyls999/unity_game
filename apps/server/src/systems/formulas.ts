@@ -25,11 +25,11 @@ export function hpMulForWave(wave: number): number {
 
 /** ATK multiplier per wave: fair, rewarding damage scaling that respects player defense. */
 export function atkMulForWave(wave: number): number {
-  if (wave <= 4) return 1.0 + 0.05 * (wave - 1);
-  if (wave <= 10) return 1.15 * Math.pow(1.03, wave - 4);
-  if (wave <= 20) return 1.45 * Math.pow(1.02, wave - 10);
-  const w20 = 1.45 * Math.pow(1.02, 10);
-  return Math.min(3.5, w20 * (1 + 0.01 * (wave - 20)));
+  if (wave <= 4) return 0.50 + 0.12 * (wave - 1);
+  if (wave <= 10) return 1.0 * Math.pow(1.04, wave - 4);
+  if (wave <= 20) return 1.35 * Math.pow(1.025, wave - 10);
+  const w20 = 1.35 * Math.pow(1.025, 10);
+  return Math.min(3.2, w20 * (1 + 0.01 * (wave - 20)));
 }
 
 /** Exp multiplier per wave, capped at 4.0. */

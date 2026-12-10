@@ -116,16 +116,35 @@ export class CanvasArena implements ArenaView {
 
  toggleViewMode(): 'iso25d' | 'fpv' {
   this.viewMode = this.viewMode === 'iso25d' ? 'fpv' : 'iso25d';
+  if (this.viewMode === 'fpv') {
+   const e = GameClient.room?.state.entities.get(`hero-${GameClient.room?.sessionId}`);
+   if (e) this.fpvFacingAngle = Math.atan2(e.facingY || 0, e.facingX || 1);
+  }
   return this.viewMode;
  }
 
  getViewMode(): 'iso25d' | 'fpv' {
   return this.viewMode;
  }
+
+ getFpvMovementDir(inputX: number, inputZ: number): { x: number; z: number } {
+  const forward = -inputZ;
+  const strafe = inputX;
+  const ang = this.fpvFacingAngle;
+  const wx = forward * Math.cos(ang) - strafe * Math.sin(ang);
+  const wz = forward * Math.sin(ang) + strafe * Math.cos(ang);
+  return { x: wx, z: wz };
+ }
  constructor(private readonly host:HTMLElement){
   this.surface.dataset.renderer='act-one-2d';
   host.prepend(this.surface);this.resize();
   window.addEventListener('mousemove', (e) => {
+   if (this.viewMode === 'fpv') {
+    const deltaX = typeof e.movementX === 'number' && e.movementX !== 0 ? e.movementX : (e.clientX - this.mouseClientX);
+    this.fpvFacingAngle += deltaX * 0.0035;
+    while (this.fpvFacingAngle < -Math.PI) this.fpvFacingAngle += TAU;
+    while (this.fpvFacingAngle > Math.PI) this.fpvFacingAngle -= TAU;
+   }
    this.mouseClientX = e.clientX;
    this.mouseClientY = e.clientY;
   }, { passive: true });
@@ -366,11 +385,6 @@ export class CanvasArena implements ArenaView {
   }else if(biome==='biome_spire_ruins'){
    c.strokeStyle=p.edge;c.lineWidth=2;for(const r of [97,109]){c.beginPath();c.arc(x+220,y,r,0,TAU);c.stroke();}
    for(let i=0;i<8;i++){const a=i*TAU/8;this.draw(`${FRAMES}/skull.png`,x+211+105*Math.cos(a),y-8+105*Math.sin(a),17,16);}
-  }else{
-   for(let i=0;i<10;i++){
-    const ox=(i%5)*62-165,oy=i<5?-143:159;
-    this.draw(`${FRAMES}/wall_mid.png`,x+ox,y+oy-24,65,39);
-   }
   }
  }
  private actor(id:string,type:string,x:number,y:number,face:number,moving:boolean,lit:boolean,hpPct:number){
@@ -1312,18 +1326,11 @@ export class CanvasArena implements ArenaView {
   const w = this.width;
   const h = this.height;
 
-  // 1. Mouse aiming
-  const b = this.surface.getBoundingClientRect();
-  let baseAng = 0;
+  // 1. Mouse aiming & sync facing
   const meEntity = room?.state.entities.get(`hero-${room.sessionId}`);
   if (meEntity) {
-   baseAng = Math.atan2(meEntity.facingY || 0, meEntity.facingX || 1);
-  }
-  if (b.width > 0) {
-   const mouseNormX = (this.mouseClientX - b.left) / b.width - 0.5;
-   this.fpvFacingAngle = baseAng + mouseNormX * 1.4;
-  } else {
-   this.fpvFacingAngle = baseAng;
+   meEntity.facingX = Math.cos(this.fpvFacingAngle);
+   meEntity.facingY = Math.sin(this.fpvFacingAngle);
   }
 
   // 2. Ceiling / Vault gradient
