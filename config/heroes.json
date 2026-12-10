@@ -113,7 +113,7 @@
     }
   ],
   "advanced": [
-    {"id":"adv_nightblade","name_zh":"夜行判官","name_en":"Dusk Arbiter","from":"hero_assassin","alignment":"残月","linked_biomes":["biome_echo_corridor"],"statModifiers":{"maxHpMul":1,"atkMul":1.16,"speedMul":1.12,"atkSpeedMul":1.12,"armorAdd":0,"critAdd":0.08},"autoSkill":"skl_hero_warrior_auto","activeSkills":["skl_assassin_dash","skl_adv_starfall_charged_shot","skl_ult_night_verdict"]},
+    {"id":"adv_nightblade","name_zh":"夜行判官","name_en":"Dusk Arbiter","from":"hero_assassin","alignment":"残月","linked_biomes":["biome_echo_corridor"],"statModifiers":{"maxHpMul":1,"atkMul":1.16,"speedMul":1.12,"atkSpeedMul":1.12,"armorAdd":0,"critAdd":0.08},"autoSkill":"skl_hero_assassin_auto","activeSkills":["skl_assassin_dash","skl_assassin_fan","skl_ult_night_verdict"]},
     {
       "id": "adv_paladin",
       "name_zh": "圣誓骑士",

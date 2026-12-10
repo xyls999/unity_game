@@ -382,11 +382,10 @@ export class CanvasArena implements ArenaView {
   const h=id==='menu'?96:isEmperor?135:isKing?116:boss?110:slime?29:jelly?36:type==='enemy_charger_brute'?60:(type.startsWith('hero')||type.startsWith('adv_'))?49:43;
   const w=isEmperor?108:isKing?92:boss?90:slime?50:jelly?46:h*.72;
   const b=slime?Math.sin(this.t*10)*3:jelly?4+Math.sin(this.t*6)*4:moving?Math.sin(this.t*19)*2:0;
-  c.fillStyle='#0b1015a6';c.beginPath();c.ellipse(x,y-1,w*.47,h*.10,0,0,TAU);c.fill();
-  if(type.startsWith('adv_')){
-   c.strokeStyle='#f5c368';c.lineWidth=2;c.beginPath();c.ellipse(x,y-2,w*.56,h*.15,0,0,TAU);c.stroke();
-  }
-  if(lit){c.strokeStyle='#d0a568';c.lineWidth=2;c.beginPath();c.ellipse(x,y-1,w*.45+3,h*.12,0,0,TAU);c.stroke();}
+
+  // Soft natural ambient ground drop shadow
+  c.fillStyle='#070b10a8';c.beginPath();c.ellipse(x,y-1,w*.44,h*.10,0,0,TAU);c.fill();
+
   const phase=Math.floor(this.t*(moving?11:5)+(hash(id.length*13)%4))%4;
   const frame=`${character[type]??'skelet'}_${moving?'run':'idle'}_anim_f${phase}`;
   const custom=isEmperor?'bone-emperor':isKing?'bone-king':slime?'slime':jelly?'jelly':'';
@@ -981,38 +980,42 @@ export class CanvasArena implements ArenaView {
    this.effects=this.effects.filter(f=>(f.age+=dt)<f.life);
    for(const f of this.effects)if(f.evt.kind==='telegraph')this.fx(f);
 
-   // Vampire Survivors Walking Blender: Garlic Holy Field Aura
-   const auraRadius = 92 + Math.sin(this.t * 5.5) * 8;
-   c.save();
-   c.strokeStyle = 'rgba(245, 195, 104, 0.45)';
-   c.lineWidth = 2.5;
-   c.beginPath();
-   c.ellipse(localX, localY - 2, auraRadius, auraRadius * 0.48, 0, 0, TAU);
-   c.stroke();
-   c.fillStyle = 'rgba(245, 195, 104, 0.08)';
-   c.fill();
-   c.restore();
-
-   // Vampire Survivors Walking Blender: Orbiting Holy Runes / King Bible
-   const runeCount = 3;
-   for (let i = 0; i < runeCount; i++) {
-    const ang = this.t * 3.4 + i * (TAU / runeCount);
-    const rx = 82, ry = 44;
-    const bx = localX + Math.cos(ang) * rx;
-    const by = localY - 14 + Math.sin(ang) * ry;
+   const meP = room?.state.players.get(room.sessionId);
+   const hasAura = Boolean(meP?.stackCounts.get('passive_holy_aura') || meP?.ownedItems.includes('item_holy_bible'));
+   if (hasAura) {
+    // Vampire Survivors Walking Blender: Garlic Holy Field Aura
+    const auraRadius = 92 + Math.sin(this.t * 5.5) * 8;
     c.save();
-    c.translate(bx, by);
-    c.rotate(ang + this.t * 2);
-    c.fillStyle = '#f5c368';
-    c.strokeStyle = '#dfaa53';
-    c.lineWidth = 1.5;
-    c.fillRect(-8, -12, 16, 24);
-    c.strokeRect(-8, -12, 16, 24);
-    c.fillStyle = '#ffffff';
-    c.font = 'bold 10px EchoesSans';
-    c.textAlign = 'center';
-    c.fillText('✦', 0, 3);
+    c.strokeStyle = 'rgba(245, 195, 104, 0.45)';
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.ellipse(localX, localY - 2, auraRadius, auraRadius * 0.48, 0, 0, TAU);
+    c.stroke();
+    c.fillStyle = 'rgba(245, 195, 104, 0.08)';
+    c.fill();
     c.restore();
+
+    // Orbiting Holy Runes / King Bible
+    const runeCount = 3;
+    for (let i = 0; i < runeCount; i++) {
+     const ang = this.t * 3.4 + i * (TAU / runeCount);
+     const rx = 82, ry = 44;
+     const bx = localX + Math.cos(ang) * rx;
+     const by = localY - 14 + Math.sin(ang) * ry;
+     c.save();
+     c.translate(bx, by);
+     c.rotate(ang + this.t * 2);
+     c.fillStyle = '#f5c368';
+     c.strokeStyle = '#dfaa53';
+     c.lineWidth = 1.5;
+     c.fillRect(-8, -12, 16, 24);
+     c.strokeRect(-8, -12, 16, 24);
+     c.fillStyle = '#ffffff';
+     c.font = 'bold 10px EchoesSans';
+     c.textAlign = 'center';
+     c.fillText('✦', 0, 3);
+     c.restore();
+    }
    }
    const nodes:Array<{y:number;draw:()=>void}>=[];
    for(const o of GameClient.obstacles)nodes.push({y:o.y,draw:()=>{
