@@ -943,6 +943,24 @@ export class CanvasArena implements ArenaView {
    if(me){localX=me.x;localY=me.y;}
   }
 
+  // Update entity interpolations, swing, hit and effects FIRST so FPV and 2.5D both stay updated!
+  if (room) {
+   const alive = new Set<string>();
+   for (const [id, e] of room.state.entities) {
+    alive.add(id);
+    if (e.state === 'dead') continue;
+    const a = this.entities.get(id) ?? { x: e.x, y: e.y, face: 1, hit: 0, swing: 0 };
+    this.entities.set(id, a);
+    a.x = mix(a.x, e.x, Math.min(1, dt * 17));
+    a.y = mix(a.y, e.y, Math.min(1, dt * 17));
+    if (Math.abs(e.facingX) > .07) a.face = e.facingX;
+    a.hit = Math.max(0, a.hit - dt);
+    a.swing = Math.max(0, a.swing - dt);
+   }
+   for (const id of this.entities.keys()) if (!alive.has(id)) this.entities.delete(id);
+  }
+  this.effects = this.effects.filter(f => (f.age += dt) < f.life);
+
   if (this.mode === 'combat' && this.viewMode === 'fpv' && room) {
    this.renderFirstPersonView(room, localX, localY, dt, biome, wave);
    return;
@@ -1251,20 +1269,16 @@ export class CanvasArena implements ArenaView {
     const sprite=o.kind==='briar-tree'?`${ACT}/briar-tree.png`:o.kind==='tidal-reef'?`${ACT}/mire-reef.png`:`${FRAMES}/${props[o.kind]??'column'}.png`;
     this.draw(sprite,o.x-size*.5,o.y-size,size,size*1.09);
    }});
-   const alive=new Set<string>();
    for(const [id,e] of room.state.entities){
-    alive.add(id);if(e.state==='dead')continue;
+    if(e.state==='dead')continue;
     if(e.kind==='drop'){
      nodes.push({y:e.y,draw:()=>this.draw(`${FRAMES}/${drops[e.typeId]??'coin_anim_f1'}.png`,e.x-10,e.y-14,20,20)});continue;
     }
-    const a=this.entities.get(id)??{x:e.x,y:e.y,face:1,hit:0,swing:0};this.entities.set(id,a);
+    const a=this.entities.get(id);
+    if(!a)continue;
     const moving=e.state==='move'||Math.hypot(e.x-a.x,e.y-a.y)>2;
-    a.x=mix(a.x,e.x,Math.min(1,dt*17));a.y=mix(a.y,e.y,Math.min(1,dt*17));
-    if(Math.abs(e.facingX)>.07)a.face=e.facingX;
-    a.hit=Math.max(0,a.hit-dt);a.swing=Math.max(0,a.swing-dt);
     nodes.push({y:a.y,draw:()=>this.actor(id,e.typeId,a.x,a.y,a.face,moving,e.kind==='hero',e.hp/Math.max(1,e.maxHp))});
    }
-   for(const id of this.entities.keys())if(!alive.has(id))this.entities.delete(id);
    nodes.sort((a,b)=>a.y-b.y).forEach(n=>n.draw());
 
    // Floating Town Station Proximity Banners above landmarks
