@@ -1023,7 +1023,6 @@ export class CanvasArena implements ArenaView {
      c.fillRect(px_c - 1.5, py_c - 1.5, 3, 3);
     }
    }
-   this.effects=this.effects.filter(f=>(f.age+=dt)<f.life);
    for(const f of this.effects)if(f.evt.kind==='telegraph')this.fx(f);
 
    const meP = room?.state.players.get(room.sessionId);

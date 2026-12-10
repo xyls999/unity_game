@@ -83,6 +83,7 @@ export class GameScreen {
   private attackAimPoint: { x: number; y: number } | null = null;
   private isRightMouseDown = false;
   private lastMageChannelMs = 0;
+  private bufferedAction: { type: 'dash' | 'skill'; slot?: number; time: number } | null = null;
 
   private onMouseDown = (e: MouseEvent) => {
     if (this.arena3d.getViewMode?.() === "fpv") {
@@ -330,6 +331,29 @@ export class GameScreen {
               GameClient.castSkill(skill, point.x, point.y, false);
               AudioManager.playSfx("sfx_cast", 0.65);
             }
+          }
+        }
+      }
+    }
+
+    if (this.bufferedAction) {
+      if (nowMs - this.bufferedAction.time > 140) {
+        this.bufferedAction = null;
+      } else {
+        const action = this.bufferedAction;
+        if (action.type === 'dash') {
+          const me = room?.state.players.get(room.sessionId);
+          if (me && me.staminaCharges > 0) {
+            this.bufferedAction = null;
+            this.triggerDash();
+          }
+        } else if (action.type === 'skill' && action.slot !== undefined) {
+          const me = room?.state.players.get(room.sessionId);
+          const sIds = me ? this.playerSkillIds(me.heroClass, [...me.ownedItems]) : [];
+          const sId = sIds[action.slot];
+          if (sId && (this.skillCooldowns.get(sId) ?? 0) <= 0) {
+            this.bufferedAction = null;
+            this.triggerSkillSlot(action.slot);
           }
         }
       }
