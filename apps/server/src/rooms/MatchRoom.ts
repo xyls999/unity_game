@@ -447,42 +447,20 @@ export class MatchRoom extends Room<RoomState> {
       const isGuarding = hero && hero.state !== "dead" && Boolean(hero.stateData.isGuarding);
 
       if (isGuarding) {
-        // While guarding, stamina does NOT recharge; guard drains stamina charges (1 per 2.5s)
-        player.staminaRechargeTimer = 0;
         hero.stateData.guardHoldTimer = Number(hero.stateData.guardHoldTimer ?? 0) + (TICK_DT_MS / 1000);
-        if (Number(hero.stateData.guardHoldTimer) >= 2.5) {
-          hero.stateData.guardHoldTimer = 0;
-          player.staminaCharges = Math.max(0, player.staminaCharges - 1);
-        }
+      } else if (hero) {
+        hero.stateData.guardHoldTimer = 0;
+      }
 
-        // When stamina depletes, break guard!
-        if (player.staminaCharges <= 0) {
-          hero.stateData.isGuarding = false;
-          hero.stateData.guardStartTick = 0;
-          hero.stateData.guardHoldTimer = 0;
-          hero.shield = 0;
-          hero.stateData.brokenUntil = this.state.tick + Math.ceil(1.6 / (TICK_DT_MS / 1000));
-          this.emitCombat({
-            kind: "guard_break",
-            sourceId: hero.id,
-            targetId: hero.id,
-            x: hero.x,
-            y: hero.y,
-            amount: 0,
-            crit: true,
-          });
+      // Stamina charges recharge over time (used exclusively for spacebar dash!)
+      if (player.staminaCharges < player.maxStaminaCharges) {
+        player.staminaRechargeTimer += TICK_DT_MS / 1000;
+        if (player.staminaRechargeTimer >= 8.0) {
+          player.staminaRechargeTimer = 0;
+          player.staminaCharges = Math.min(player.maxStaminaCharges, player.staminaCharges + 1);
         }
       } else {
-        if (hero) hero.stateData.guardHoldTimer = 0;
-        if (player.staminaCharges < player.maxStaminaCharges) {
-          player.staminaRechargeTimer += TICK_DT_MS / 1000;
-          if (player.staminaRechargeTimer >= 10.0) {
-            player.staminaRechargeTimer = 0;
-            player.staminaCharges = Math.min(player.maxStaminaCharges, player.staminaCharges + 1);
-          }
-        } else {
-          player.staminaRechargeTimer = 0;
-        }
+        player.staminaRechargeTimer = 0;
       }
     }
     // Passive HP Regen: 1.5% max HP every 2 seconds
@@ -556,32 +534,16 @@ export class MatchRoom extends Room<RoomState> {
     const held = Boolean(p.held);
     const hero = this.world.entities.get(`hero-${client.sessionId}`);
     if (!hero || hero.state === "dead") return;
-    const player = this.state.players.get(client.sessionId);
-    if (held && (Number(hero.stateData.brokenUntil ?? -1) >= this.state.tick || (player && player.staminaCharges <= 0))) {
+    if (held && Number(hero.stateData.brokenUntil ?? -1) >= this.state.tick) {
       hero.stateData.isGuarding = false;
       hero.stateData.guardStartTick = 0;
       hero.stateData.guardHoldTimer = 0;
-      hero.shield = 0;
-      this.emitCombat({
-        kind: "guard_break",
-        sourceId: hero.id,
-        targetId: hero.id,
-        skillId: "guard_break",
-        x: hero.x,
-        y: hero.y,
-        amount: 0,
-        crit: false,
-      });
       return;
     }
     const wasGuarding = Boolean(hero.stateData.isGuarding);
     hero.stateData.isGuarding = held;
-    if (held && !wasGuarding && player) {
-      if (player.staminaCharges < 1) {
-        hero.stateData.isGuarding = false;
-        return;
-      }
-      player.staminaCharges = Math.max(0, player.staminaCharges - 1);
+    if (held && !wasGuarding) {
+      // Guard does NOT consume stamina and does NOT give a shield!
       hero.stateData.guardStartTick = this.state.tick;
       hero.stateData.guardHoldTimer = 0;
       this.emitCombat({

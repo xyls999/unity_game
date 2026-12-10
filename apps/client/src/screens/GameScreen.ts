@@ -292,27 +292,6 @@ export class GameScreen {
       GameClient.sendMove(0, 0, false);
     }
 
-    if (this.isRightMouseDown) {
-      const me = room.state.players.get(room.sessionId);
-      if (me && me.staminaCharges <= 0) {
-        this.isRightMouseDown = false;
-        (window as unknown as { __guardHeld?: boolean }).__guardHeld = false;
-        GameClient.sendGuard(false);
-        AudioManager.playGuardBreak();
-        this.toastMessage = "GUARD BROKEN · STAMINA DEPLETED";
-        this.toastUntil = performance.now() + 2200;
-        this.guardBreakShakeUntil = performance.now() + 600;
-        this.arena3d.handleCombatEvent({
-          kind: "guard_break",
-          sourceId: `hero-${room.sessionId}`,
-          targetId: `hero-${room.sessionId}`,
-          amount: 0,
-          crit: true,
-        });
-        this.renderHud(true);
-      }
-    }
-
     if (nowMs - this.lastUiRenderMs >= 120) {
       this.lastUiRenderMs = nowMs;
       this.renderHud(false);

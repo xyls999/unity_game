@@ -102,49 +102,75 @@ export class WaveDirector {
       const boss = room.spawnMonster(bossId, bossX, bossY, 'enemy', true);
       if (boss) room.state.bossId = boss.id;
       const bossCfg = room.config.boss(bossId);
-      // Boss waves receive full escort horde: never halved!
-      const minions = Math.min(85, countBudget(wave, this.countFactor(room)));
-      for (let i = 0; i < minions; i++) this.queue.push({typeId:act?act.enemies[i%act.enemies.length]:this.pickNormal(room),lane:i%3,boss:false});
-      if (!room.crownShowcase) {
-        const bossStalkers = Math.min(12, 4 + Math.floor(wave / 2));
+      // Boss waves receive themed escort horde:
+      const minions = Math.min(35, countBudget(wave, this.countFactor(room)));
+      for (let i = 0; i < minions; i++) {
+        this.queue.push({
+          typeId: act ? act.enemies[i % act.enemies.length] : this.pickNormal(room),
+          lane: i % 3,
+          boss: false
+        });
+      }
+      if (!act && !room.crownShowcase) {
+        const bossStalkers = Math.min(10, 2 + Math.floor(wave / 2));
         for (let s = 0; s < bossStalkers; s++) this.queue.push({ typeId: "enemy_frenzy_stalker", lane: (s + 1) % 3, boss: false });
-        const bossChamps = Math.min(5, 2 + Math.floor(wave / 3));
+        const bossChamps = Math.min(4, 1 + Math.floor(wave / 3));
         for (let c = 0; c < bossChamps; c++) this.queue.push({ typeId: "enemy_elite_champion", lane: 1, boss: false });
       }
       room.state.banner = `BOSS FIGHT · ${bossCfg?.name_en ?? bossCfg?.name_zh ?? bossId}`;
     } else {
       const count = countBudget(wave, this.countFactor(room));
-      for (let i = 0; i < count; i++) {
-        this.queue.push({typeId:act?act.enemies[i%act.enemies.length]:this.pickNormal(room),lane:i%3,boss:false});
-      }
-      // Guarantee Frenzy Stalkers (疯狗怪) escalating in every wave
-      const stalkers = Math.min(14, 4 + Math.floor(wave * 1.5));
-      for (let s = 0; s < stalkers; s++) {
-        this.queue.push({ typeId: "enemy_frenzy_stalker", lane: (s + 1) % 3, boss: false });
-      }
-      // Elite Champions escalating from wave 2
-      if (wave >= 2) {
-        const champs = Math.min(6, 2 + Math.floor(wave / 2));
-        for (let c = 0; c < champs; c++) {
-          this.queue.push({ typeId: "enemy_elite_champion", lane: 1, boss: false });
+      if (act) {
+        // Authored Chapter Wave: strictly cycle through the rich biome-themed monsters!
+        for (let i = 0; i < count; i++) {
+          this.queue.push({
+            typeId: act.enemies[i % act.enemies.length],
+            lane: i % 3,
+            boss: false
+          });
+        }
+        // Insert the featured Chapter Elite at the midpoint of the wave!
+        if (act.elite) {
+          const midPoint = Math.floor(this.queue.length * 0.55);
+          this.queue.splice(midPoint, 0, { typeId: act.elite, lane: 1, boss: false });
+          if (wave >= 3) {
+            const latePoint = Math.floor(this.queue.length * 0.85);
+            this.queue.splice(latePoint, 0, { typeId: act.elite, lane: 2, boss: false });
+          }
+        }
+      } else {
+        // Endless / non-act wave: normal pool with escalating affix monsters
+        for (let i = 0; i < count; i++) {
+          this.queue.push({ typeId: this.pickNormal(room), lane: i % 3, boss: false });
+        }
+        const stalkers = Math.min(12, 2 + Math.floor(wave * 1.2));
+        for (let s = 0; s < stalkers; s++) {
+          this.queue.push({ typeId: "enemy_frenzy_stalker", lane: (s + 1) % 3, boss: false });
+        }
+        if (wave >= 12) {
+          const champs = Math.min(5, 1 + Math.floor(wave / 4));
+          for (let c = 0; c < champs; c++) {
+            this.queue.push({ typeId: "enemy_elite_champion", lane: 1, boss: false });
+          }
+        }
+        if (wave >= 16) {
+          const juggs = Math.min(3, 1 + Math.floor(wave / 6));
+          for (let j = 0; j < juggs; j++) {
+            this.queue.push({ typeId: "enemy_iron_juggernaut", lane: 0, boss: false });
+          }
+        }
+        if (wave % 4 === 0) {
+          const elite = this.pickElite(room);
+          if (elite) this.queue.push({ typeId: elite, lane: 2, boss: false });
         }
       }
-      // Iron Juggernauts escalating from wave 3
-      if (wave >= 3) {
-        const juggs = Math.min(4, 1 + Math.floor(wave / 3));
-        for (let j = 0; j < juggs; j++) {
-          this.queue.push({ typeId: "enemy_iron_juggernaut", lane: 0, boss: false });
-        }
-      }
-      const elite=act?.elite??(!act&&wave%4===0?this.pickElite(room):undefined);
-      if(elite)this.queue.push({typeId:elite,lane:2,boss:false});
     }
 
-    // Dynamic Environmental Hazard Mechanisms (机关)
-    if (wave >= 2 && !room.crownShowcase) {
+    // Dynamic Environmental Hazard Mechanisms (机关) - only in late waves (wave >= 4) with forge/cinder biomes
+    if (wave >= 4 && (biome.includes('forge') || biome.includes('cinder')) && !room.crownShowcase) {
       room.world.zones = [];
-      const hazardKind = biome.includes('forge') || biome.includes('cinder') ? 'nova_furnace' : (biome.includes('mire') || biome.includes('tidal') ? 'poison' : 'nova_rift');
-      const hazardDps = 18 + wave * 3;
+      const hazardKind = 'nova_furnace';
+      const hazardDps = 10 + wave * 1.5;
       const hazards = [
         [820, 520], [1480, 520], [820, 1020], [1480, 1020]
       ];
@@ -153,7 +179,7 @@ export class WaveDirector {
           id: `hazard-${wave}-${idx}`,
           x: hx,
           y: hy,
-          radius: 75,
+          radius: 65,
           dps: hazardDps,
           durationSec: 180,
           kind: hazardKind,
@@ -161,6 +187,8 @@ export class WaveDirector {
           sourceId: 'world',
         });
       });
+    } else {
+      room.world.zones = [];
     }
     room.emitPhase('playing',{wave,biome,boss:this.bossTypeId,obstacles:room.world.obstacles,title:act?.title,subtitle:act?.subtitle});
   }

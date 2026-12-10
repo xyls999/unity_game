@@ -139,33 +139,11 @@ export class CombatSystem {
   private updateGuardStamina(ctx: TickContext): void {
     if (ctx.state.phase !== "playing" || ctx.state.paused) return;
     for (const hero of ctx.world.heroEntities()) {
-      if (hero.state === "dead") {
+      if (hero.state === "dead" || !hero.stateData.isGuarding) {
         hero.stateData.guardHoldTimer = 0;
         continue;
       }
-      if (!hero.stateData.isGuarding) {
-        hero.stateData.guardHoldTimer = 0;
-        continue;
-      }
-      const player = ctx.state.players.get(hero.sessionId) ?? ctx.state.players.get(hero.id.replace("hero-", ""));
-      if (!player) continue;
-
-      if (player.staminaCharges <= 0) {
-        this.breakGuard(ctx, hero);
-        continue;
-      }
-
-      const timer = Number(hero.stateData.guardHoldTimer ?? 0) + ctx.dtSec;
-      if (timer >= 2.5) {
-        hero.stateData.guardHoldTimer = timer - 2.5;
-        player.staminaCharges = Math.max(0, player.staminaCharges - 1);
-        player.staminaRechargeTimer = 0;
-        if (player.staminaCharges <= 0) {
-          this.breakGuard(ctx, hero);
-        }
-      } else {
-        hero.stateData.guardHoldTimer = timer;
-      }
+      hero.stateData.guardHoldTimer = Number(hero.stateData.guardHoldTimer ?? 0) + ctx.dtSec;
     }
   }
 
@@ -192,18 +170,6 @@ export class CombatSystem {
     if (player) {
       player.staminaCharges = Math.min(player.maxStaminaCharges, player.staminaCharges + 1);
     }
-  }
-
-  private handleBlockStaminaDrain(ctx: TickContext, hero: RuntimeEntity, sourceId?: string): boolean {
-    const player = ctx.state.players.get(hero.sessionId) ?? ctx.state.players.get(hero.id.replace("hero-", ""));
-    if (!player) return false;
-    player.staminaCharges = Math.max(0, player.staminaCharges - 1);
-    player.staminaRechargeTimer = 0;
-    if (player.staminaCharges <= 0) {
-      this.breakGuard(ctx, hero, sourceId);
-      return true;
-    }
-    return false;
   }
 
   private updatePassiveHpRegen(ctx: TickContext): void {
@@ -1933,7 +1899,7 @@ export class CombatSystem {
               const toProjY = proj.y - t.y;
               const isFrontal = angleDegDiff(Number(t.facingX ?? 1), Number(t.facingY ?? 0), toProjX, toProjY) <= 100;
               if (isFrontal) {
-                this.handleBlockStaminaDrain(ctx, t, proj.sourceId);
+                // Frontal guard absorbs projectile without draining stamina or giving shield
                 proj.lifeSec = 0;
                 ctx.room.emitCombat({
                   kind: "vfx_burst",
@@ -2376,24 +2342,20 @@ export class CombatSystem {
         });
         return;
       } else if (isFrontal) {
-        damage = 0;
-        if (this.handleBlockStaminaDrain(ctx, target, sourceId)) {
-          return;
-        }
+        // Standard frontal guard: 50% damage reduction, NO stamina drained, NO free shield!
+        damage = Math.max(1, Math.round(damage * 0.5));
         ctx.room.emitCombat({
           kind: "vfx_burst",
           skillId: "vfx_shield_block",
           sourceId,
           targetId: target.id,
-          amount: 0,
+          amount: damage,
           crit: false,
           x: target.x,
           y: target.y,
         });
-        return;
       } else {
-        this.handleBlockStaminaDrain(ctx, target, sourceId);
-        damage = Math.max(1, Math.round(damage * 0.3));
+        damage = Math.max(1, Math.round(damage * 0.75));
         ctx.room.emitCombat({
           kind: "vfx_burst",
           skillId: "vfx_shield_block",

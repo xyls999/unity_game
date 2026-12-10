@@ -46,44 +46,28 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
     });
 
     // ------------------------------------------------------------------
-    // Step 1: Guard raise consumes stamina; holding drains stamina
-    //         If stamina reaches 0, guard breaks and drops!
+    // Step 1: Guard raise does NOT consume stamina, does NOT grant free shield,
+    //         and holding guard does NOT drain stamina!
     // ------------------------------------------------------------------
     room.send(C2S.GUARD_COMMAND, { held: true });
     await waitFor(room, () => Boolean(hero.stateData.isGuarding));
     assert.equal(hero.shield, 0, 'guarding must NOT grant free shield health');
-    assert.equal(player.staminaCharges, 1, 'raising guard immediately consumes 1 stamina charge');
+    assert.equal(player.staminaCharges, 2, 'raising guard must NOT consume stamina charges');
 
-    // Simulate 2.45s held, next tick crosses 2.5s threshold and drains last charge
-    hero.stateData.guardHoldTimer = 2.45;
-    await waitFor(room, () => player.staminaCharges === 0, 1500);
-    assert.equal(player.staminaCharges, 0, 'holding guard drains last charge to 0');
-
-    // When stamina is 0, guard breaks and drops!
-    await waitFor(room, () => hero.stateData.isGuarding === false, 1500);
-    assert.equal(hero.stateData.isGuarding, false, 'guard drops when stamina hits 0');
-    assert.equal(hero.shield, 0, 'barrier drops on guard break');
-    await waitFor(room, () => guardBreakEvents.length > 0, 1500);
-    assert.ok(guardBreakEvents.length > 0, 'guard_break event must be emitted');
-
-    // Attempting to guard with 0 stamina is rejected / guard remains broken
-    room.send(C2S.GUARD_COMMAND, { held: true });
+    // Simulate 3.0s held, stamina charges remain intact (no stamina drain on hold!)
+    hero.stateData.guardHoldTimer = 3.0;
     await new Promise((r) => setTimeout(r, 100));
-    assert.equal(hero.stateData.isGuarding, false, 'cannot guard with 0 stamina');
+    assert.equal(player.staminaCharges, 2, 'holding guard must NOT drain stamina charges');
+    assert.equal(hero.stateData.isGuarding, true, 'hero remains guarding');
+    assert.equal(hero.shield, 0, 'shield remains 0');
 
     // ------------------------------------------------------------------
-    // Step 2: Guard block drains 1 stamina on block; breaks if stamina hits 0
+    // Step 2: Frontal guard mitigates 50% damage, does NOT drain stamina, NO free shield
     // ------------------------------------------------------------------
-    player.staminaCharges = 1;
-    hero.stateData.brokenUntil = 0;
-    hero.stateData.isGuarding = true;
-    hero.stateData.guardHoldTimer = 0;
-    assert.equal(player.staminaCharges, 1);
-
-    // Fast-forward guard start tick past 0.35s parry window so it is a standard block
-    hero.stateData.guardStartTick = matchRoom.state.tick - 15;
     hero.facingX = 1;
     hero.facingY = 0;
+    // Fast-forward guard start tick past 0.35s parry window so it is a standard block
+    hero.stateData.guardStartTick = matchRoom.state.tick - 15;
 
     const dummyAttacker = {
       id: 'enemy_dummy',
@@ -100,31 +84,29 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
     };
     matchRoom.world.entities.set(dummyAttacker.id, dummyAttacker);
 
-    // Frontal hit outside parry window -> block!
+    const prevHp = hero.hp;
+    // Frontal hit outside parry window -> standard 50% mitigation block!
     matchRoom.combat.applyHit(
       { world: matchRoom.world, state: matchRoom.state, room: matchRoom, tick: matchRoom.state.tick, dtSec: TICK_DT_MS / 1000 },
       dummyAttacker.id,
       hero,
-      18,
+      20,
       false,
       undefined,
     );
 
-    assert.equal(player.staminaCharges, 0, 'block must drain 1 stamina charge');
-    assert.equal(hero.stateData.isGuarding, false, 'guard breaks and drops on block when stamina hits 0');
-    assert.equal(hero.shield, 0, 'shield is 0 after guard break');
+    assert.equal(player.staminaCharges, 2, 'standard block must NOT drain stamina');
+    assert.equal(hero.stateData.isGuarding, true, 'hero remains in guard state');
+    assert.equal(hero.shield, 0, 'shield is still 0');
+    assert.equal(prevHp - hero.hp, 10, 'standard guard mitigates exactly 50% damage (20 * 0.5 = 10)');
 
     // ------------------------------------------------------------------
-    // Step 3: Successful parry (0.35s window) costs 0 stamina and refunds 1 charge
+    // Step 3: Successful parry (0.35s window) mitigates 100% damage and refunds 1 stamina charge
     // ------------------------------------------------------------------
-    player.staminaCharges = 2;
-    hero.stateData.brokenUntil = 0;
-    room.send(C2S.GUARD_COMMAND, { held: true });
-    await waitFor(room, () => Boolean(hero.stateData.isGuarding));
+    player.staminaCharges = 1; // deplete 1 charge to test parry refund
+    hero.stateData.guardStartTick = matchRoom.state.tick; // fresh parry window
 
-    // Fresh guard within 0.35s parry window
-    hero.stateData.guardStartTick = matchRoom.state.tick;
-
+    const parryPrevHp = hero.hp;
     matchRoom.combat.applyHit(
       { world: matchRoom.world, state: matchRoom.state, room: matchRoom, tick: matchRoom.state.tick, dtSec: TICK_DT_MS / 1000 },
       dummyAttacker.id,
@@ -134,7 +116,8 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
       undefined,
     );
 
-    assert.equal(player.staminaCharges, 2, 'successful parry costs 0 stamina and refunds 1 charge (1 -> 2)');
+    assert.equal(hero.hp, parryPrevHp, 'parry negates 100% damage');
+    assert.equal(player.staminaCharges, 2, 'successful parry refunds 1 stamina charge (1 -> 2)');
     assert.equal(hero.stateData.isGuarding, true, 'hero remains in guard state after parry');
     assert.ok(Number(dummyAttacker.stateData.lockedUntil ?? 0) > matchRoom.state.tick, 'attacker is staggered/locked on parry');
 
