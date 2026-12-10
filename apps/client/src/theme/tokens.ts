@@ -133,4 +133,12 @@ export const BIOME_VISUALS: Record<string, BiomeVisual> = {
     fogColor: 0x171320,
     fogAlpha: 0.25,
   },
+  biome_camp_sanctuary: {
+    id: "biome_camp_sanctuary",
+    label: "营地避难所",
+    floorTint: 0x2e2c28,
+    accentTint: HEX.emberHighlight,
+    fogColor: 0x141210,
+    fogAlpha: 0.18,
+  },
 };

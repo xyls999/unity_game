@@ -268,6 +268,63 @@ class AudioManagerImpl {
     } catch {}
   }
 
+  playAnvilHammer(): void {
+    if (ProfileStore.get().muted) return;
+    this.playSfx('sfx_hit', 0.85);
+    try {
+      const ctx = (window as unknown as { __audioCtx?: AudioContext }).__audioCtx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+      if (ctx.state === 'suspended') void ctx.resume();
+      const now = ctx.currentTime;
+      // High bright metallic clink
+      const osc1 = ctx.createOscillator();
+      const gain1 = ctx.createGain();
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(1480, now);
+      osc1.frequency.exponentialRampToValueAtTime(2960, now + 0.02);
+      osc1.frequency.exponentialRampToValueAtTime(740, now + 0.22);
+      gain1.gain.setValueAtTime(0.4, now);
+      gain1.gain.exponentialRampToValueAtTime(0.005, now + 0.25);
+      osc1.connect(gain1);
+      gain1.connect(ctx.destination);
+      osc1.start(now);
+      osc1.stop(now + 0.26);
+      // Low resonant iron body
+      const osc2 = ctx.createOscillator();
+      const gain2 = ctx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(320, now);
+      osc2.frequency.exponentialRampToValueAtTime(160, now + 0.35);
+      gain2.gain.setValueAtTime(0.35, now);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc2.connect(gain2);
+      gain2.connect(ctx.destination);
+      osc2.start(now);
+      osc2.stop(now + 0.39);
+    } catch {}
+  }
+
+  playPortalActivate(): void {
+    if (ProfileStore.get().muted) return;
+    this.playSfx('sfx_wave_start', 0.8);
+    try {
+      const ctx = (window as unknown as { __audioCtx?: AudioContext }).__audioCtx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+      if (ctx.state === 'suspended') void ctx.resume();
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.45);
+      gain.gain.setValueAtTime(0.01, now);
+      gain.gain.linearRampToValueAtTime(0.35, now + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.005, now + 0.55);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.58);
+    } catch {}
+  }
+
   unlock(): void {
     try {
       const ctx = (window as unknown as { __audioCtx?: AudioContext }).__audioCtx;

@@ -75,6 +75,7 @@ const palettes:Record<string,{ground:number[];wall:number[];ink:string;edge:stri
  biome_briar_wilds:{ground:[69,77,49],wall:[45,61,40],ink:'#1d2217',edge:'#7e8960'},
  biome_bone_forge:{ground:[96,69,58],wall:[76,46,37],ink:'#281c1b',edge:'#b77844'},
  biome_spire_ruins:{ground:[71,64,82],wall:[59,47,73],ink:'#211b2a',edge:'#a28a75'},
+ biome_camp_sanctuary:{ground:[72,68,64],wall:[54,50,46],ink:'#181412',edge:'#f59e0b'},
 };
 function picture(url:string){let i=imageCache.get(url);if(!i){i=new Image();i.src=url;imageCache.set(url,i);}return i;}
 function ready(i:HTMLImageElement){return i.complete&&i.naturalWidth>0;}
@@ -242,54 +243,109 @@ export class CanvasArena implements ArenaView {
  private feature(biome:string,x:number,y:number){
   const c=this.ctx;const p=palettes[biome]??palettes.biome_drowned_necropolis;
   if(biome==='biome_camp_sanctuary'){
-   // Stone paved paths connecting campfire to all 4 town stations
-   c.strokeStyle='#232e3a';c.lineWidth=36;c.lineCap='round';
+   // 1. Paved stone roads connecting campfire to all 4 town stations
+   // Outer curb
+   c.strokeStyle='#141c24';c.lineWidth=54;c.lineCap='round';
    c.beginPath();
-   c.moveTo(1280,780);c.lineTo(820,620); // to Forge
-   c.moveTo(1280,780);c.lineTo(1280,480); // to Mentor
-   c.moveTo(1280,780);c.lineTo(1740,620); // to Merchant
-   c.moveTo(1280,780);c.lineTo(1280,1040); // to Portal
+   c.moveTo(1280,780);c.lineTo(820,620); // to Forge (W)
+   c.moveTo(1280,780);c.lineTo(1280,480); // to Mentor (N)
+   c.moveTo(1280,780);c.lineTo(1740,620); // to Merchant (E)
+   c.moveTo(1280,780);c.lineTo(1280,1040); // to Portal (S)
    c.stroke();
 
-   // Warm ambient campfire illumination glow
-   const campGlow=c.createRadialGradient(1280,780,15,1280,780,185);
-   campGlow.addColorStop(0,'rgba(245, 175, 75, 0.48)');
-   campGlow.addColorStop(0.5,'rgba(230, 115, 40, 0.22)');
+   // Main cobblestone avenue
+   c.strokeStyle='#24313f';c.lineWidth=42;c.lineCap='round';
+   c.beginPath();
+   c.moveTo(1280,780);c.lineTo(820,620);
+   c.moveTo(1280,780);c.lineTo(1280,480);
+   c.moveTo(1280,780);c.lineTo(1740,620);
+   c.moveTo(1280,780);c.lineTo(1280,1040);
+   c.stroke();
+
+   // Center flagstone pavers
+   c.strokeStyle='#334354';c.lineWidth=24;c.lineCap='round';
+   c.beginPath();
+   c.moveTo(1280,780);c.lineTo(820,620);
+   c.moveTo(1280,780);c.lineTo(1280,480);
+   c.moveTo(1280,780);c.lineTo(1740,620);
+   c.moveTo(1280,780);c.lineTo(1280,1040);
+   c.stroke();
+
+   // 2. Station Stone Plazas & Radial Ambient Lighting
+   // Central Hearthfire Plaza (1280, 780)
+   c.fillStyle='#18222d';c.strokeStyle='#2e3c4a';c.lineWidth=3;
+   c.beginPath();c.arc(1280,780,130,0,TAU);c.fill();c.stroke();
+   const campGlow=c.createRadialGradient(1280,780,15,1280,780,240);
+   campGlow.addColorStop(0,'rgba(245, 175, 75, 0.45)');
+   campGlow.addColorStop(0.5,'rgba(230, 115, 40, 0.20)');
    campGlow.addColorStop(1,'rgba(0, 0, 0, 0)');
    c.fillStyle=campGlow;
-   c.beginPath();c.arc(1280,780,185,0,TAU);c.fill();
+   c.beginPath();c.arc(1280,780,240,0,TAU);c.fill();
 
-   // Campfire stones & logs
-   c.fillStyle='#334155';
-   c.beginPath();c.arc(1280,780,26,0,TAU);c.fill();
-   c.fillStyle='#0f172a';
-   c.beginPath();c.arc(1280,780,18,0,TAU);c.fill();
-   const fPhase=Math.sin(this.t*14)*4;
-   c.fillStyle='#ea580c';
-   c.beginPath();c.ellipse(1280,776,14,20+fPhase,0,0,TAU);c.fill();
-   c.fillStyle='#fde047';
-   c.beginPath();c.ellipse(1280,778,8,13+fPhase*0.7,0,0,TAU);c.fill();
-   for(let sp=0;sp<6;sp++){
-    const sa=sp*1.04+this.t*2;
-    const sr=10+Math.sin(this.t*6+sp)*12;
-    const sy=765-((this.t*35+sp*18)%45);
-    c.fillStyle='#facc15';
-    c.fillRect(1280+Math.cos(sa)*sr,sy,2.5,2.5);
-   }
+   // West Forge Plaza (820, 620)
+   c.fillStyle='#1b1311';c.strokeStyle='#78350f';c.lineWidth=2.5;
+   c.beginPath();c.arc(820,620,90,0,TAU);c.fill();c.stroke();
+   const forgeGlow=c.createRadialGradient(820,620,10,820,620,190);
+   forgeGlow.addColorStop(0,'rgba(245, 158, 11, 0.35)');
+   forgeGlow.addColorStop(0.55,'rgba(185, 28, 28, 0.12)');
+   forgeGlow.addColorStop(1,'rgba(0, 0, 0, 0)');
+   c.fillStyle=forgeGlow;
+   c.beginPath();c.arc(820,620,190,0,TAU);c.fill();
 
-   // Floating Town Station Banners
-   const stations=[
-    {name:'神兵铁匠铺 [E]',color:'#f59e0b',x:820,y:548,icon:'🔨'},
-    {name:'战技导师亭 [E]',color:'#38bdf8',x:1280,y:408,icon:'📜'},
-    {name:'深渊行脚商 [E]',color:'#a855f7',x:1740,y:548,icon:'🎒'},
-    {name:'出征传送阵 [E / 踩入]',color:'#10b981',x:1280,y:960,icon:'🌀'},
+   // North Mentor Plaza (1280, 480)
+   c.fillStyle='#091823';c.strokeStyle='#0284c7';c.lineWidth=2.5;
+   c.beginPath();c.arc(1280,480,90,0,TAU);c.fill();c.stroke();
+   const mentorGlow=c.createRadialGradient(1280,480,10,1280,480,190);
+   mentorGlow.addColorStop(0,'rgba(56, 189, 248, 0.32)');
+   mentorGlow.addColorStop(0.55,'rgba(14, 116, 144, 0.12)');
+   mentorGlow.addColorStop(1,'rgba(0, 0, 0, 0)');
+   c.fillStyle=mentorGlow;
+   c.beginPath();c.arc(1280,480,190,0,TAU);c.fill();
+
+   // East Merchant Plaza (1740, 620)
+   c.fillStyle='#160b22';c.strokeStyle='#7e22ce';c.lineWidth=2.5;
+   c.beginPath();c.arc(1740,620,90,0,TAU);c.fill();c.stroke();
+   const merchantGlow=c.createRadialGradient(1740,620,10,1740,620,190);
+   merchantGlow.addColorStop(0,'rgba(168, 85, 247, 0.32)');
+   merchantGlow.addColorStop(0.55,'rgba(126, 34, 206, 0.12)');
+   merchantGlow.addColorStop(1,'rgba(0, 0, 0, 0)');
+   c.fillStyle=merchantGlow;
+   c.beginPath();c.arc(1740,620,190,0,TAU);c.fill();
+
+   // South Portal Plaza (1280, 1040)
+   c.fillStyle='#051a14';c.strokeStyle='#059669';c.lineWidth=3;
+   c.beginPath();c.arc(1280,1040,100,0,TAU);c.fill();c.stroke();
+   const portalGlow=c.createRadialGradient(1280,1040,10,1280,1040,210);
+   portalGlow.addColorStop(0,'rgba(16, 185, 129, 0.35)');
+   portalGlow.addColorStop(0.55,'rgba(14, 165, 233, 0.15)');
+   portalGlow.addColorStop(1,'rgba(0, 0, 0, 0)');
+   c.fillStyle=portalGlow;
+   c.beginPath();c.arc(1280,1040,210,0,TAU);c.fill();
+
+   // 3. Ground Proximity Trigger Rings
+   const myHeroPos=this.myHeroPosition();
+   const campStations=[
+    {id:'forge',x:820,y:620,color:'#f59e0b',label:'[E] 铁匠铺'},
+    {id:'mentor',x:1280,y:480,color:'#38bdf8',label:'[E] 导师亭'},
+    {id:'merchant',x:1740,y:620,color:'#a855f7',label:'[E] 行脚商'},
+    {id:'portal',x:1280,y:1040,color:'#10b981',label:'[E] 传送阵'},
    ];
-   for(const st of stations){
+   for(const cs of campStations){
+    const dist=myHeroPos?Math.hypot(myHeroPos.x-cs.x,myHeroPos.y-cs.y):999;
+    const isNear=dist<160;
     c.save();
-    c.fillStyle='#0c121bd8';c.strokeStyle=st.color;c.lineWidth=1.5;
-    c.beginPath();c.roundRect(st.x-75,st.y-14,150,26,4);c.fill();c.stroke();
-    c.fillStyle=st.color;c.font='bold 11px EchoesSans';c.textAlign='center';
-    c.fillText(`${st.icon} ${st.name}`,st.x,st.y+4);
+    c.strokeStyle=isNear?cs.color:cs.color+'44';
+    c.lineWidth=isNear?2.5:1.5;
+    if(isNear){
+     c.setLineDash([8,6]);
+     c.lineDashOffset=-this.t*24;
+    }
+    c.beginPath();c.arc(cs.x,cs.y,125,0,TAU);c.stroke();
+    c.setLineDash([]);
+    if(isNear){
+     c.fillStyle=cs.color+'18';
+     c.beginPath();c.arc(cs.x,cs.y,125,0,TAU);c.fill();
+    }
     c.restore();
    }
    return;
@@ -962,21 +1018,206 @@ export class CanvasArena implements ArenaView {
    for(const o of GameClient.obstacles)nodes.push({y:o.y,draw:()=>{
     c.fillStyle='#0d111ba3';c.beginPath();c.ellipse(o.x,o.y,o.r*.73,o.r*.23,0,0,TAU);c.fill();
     const size=Math.max(28,Math.min(125,o.r*1.5));
-    if(o.kind==='camp-portal'){
+    if(o.kind==='camp-fire'){
      c.save();
-     c.translate(o.x,o.y);
-     c.strokeStyle='#38bdf8';c.lineWidth=3;
-     c.beginPath();c.ellipse(0,0,o.r,o.r*0.48,this.t*1.8,0,TAU);c.stroke();
-     c.strokeStyle='#f5c368';c.lineWidth=2;
-     c.beginPath();c.ellipse(0,0,o.r*0.7,o.r*0.35,-this.t*2.4,0,TAU);c.stroke();
-     c.fillStyle='rgba(56, 189, 248, 0.18)';c.fill();
+     c.fillStyle='#1e293b';c.beginPath();c.arc(o.x,o.y,30,0,TAU);c.fill();
+     c.fillStyle='#0f172a';c.beginPath();c.arc(o.x,o.y,22,0,TAU);c.fill();
+     for(let s=0;s<12;s++){
+      const sang=s*TAU/12;
+      const sx=o.x+Math.cos(sang)*25, sy=o.y+Math.sin(sang)*25;
+      c.fillStyle=s%2===0?'#475569':'#334155';
+      c.beginPath();c.ellipse(sx,sy,7,5,sang,0,TAU);c.fill();
+     }
+     c.strokeStyle='#78350f';c.lineWidth=7;c.lineCap='round';
+     c.beginPath();
+     c.moveTo(o.x-16,o.y-12);c.lineTo(o.x+16,o.y+12);
+     c.moveTo(o.x+16,o.y-12);c.lineTo(o.x-16,o.y+12);
+     c.moveTo(o.x,o.y-18);c.lineTo(o.x,o.y+18);
+     c.stroke();
+     const fPhase=Math.sin(this.t*14)*4;
+     const fPhase2=Math.cos(this.t*18)*3;
+     c.fillStyle='#c2410c';
+     c.beginPath();c.ellipse(o.x,o.y-8,16,28+fPhase,0,0,TAU);c.fill();
+     c.fillStyle='#ea580c';
+     c.beginPath();c.ellipse(o.x,o.y-6,11,20+fPhase*0.8,0,0,TAU);c.fill();
+     c.fillStyle='#fde047';
+     c.beginPath();c.ellipse(o.x,o.y-4,7,13+fPhase2*0.6,0,0,TAU);c.fill();
+     for(let sp=0;sp<8;sp++){
+      const sa=sp*0.78+this.t*2.2;
+      const sr=8+Math.sin(this.t*5+sp)*12;
+      const sy=o.y-15-((this.t*42+sp*22)%55);
+      c.fillStyle=sp%2===0?'#fde047':'#f97316';
+      c.fillRect(o.x+Math.cos(sa)*sr,sy,2.5,2.5);
+     }
      c.restore();
      return;
     }
-    if(o.kind==='camp-fire'){
+    if(o.kind==='camp-forge'){
+     c.save();
+     c.fillStyle='#1e293b';c.strokeStyle='#475569';c.lineWidth=2;
+     c.beginPath();c.roundRect(o.x-38,o.y-58,76,42,4);c.fill();c.stroke();
+     c.fillStyle='#7c2d12';
+     c.beginPath();c.roundRect(o.x-22,o.y-42,44,24,3);c.fill();
+     const forgeFlicker=Math.sin(this.t*12)*3;
+     c.fillStyle='#ea580c';
+     c.beginPath();c.ellipse(o.x,o.y-30,16,10+forgeFlicker,0,0,TAU);c.fill();
+     c.fillStyle='#fef08a';
+     c.beginPath();c.ellipse(o.x,o.y-29,10,6+forgeFlicker*0.5,0,0,TAU);c.fill();
+     c.fillStyle='#334155';c.fillRect(o.x-10,o.y-72,20,16);
+     c.fillStyle='#451a03';c.strokeStyle='#78350f';c.lineWidth=1.5;
+     c.beginPath();c.ellipse(o.x+12,o.y-8,18,12,0,0,TAU);c.fill();c.stroke();
+     c.fillStyle='#64748b';c.strokeStyle='#94a3b8';c.lineWidth=1.5;
+     c.beginPath();c.roundRect(o.x-2,o.y-20,28,14,2);c.fill();c.stroke();
+     c.fillStyle='#475569';c.fillRect(o.x+2,o.y-12,20,8);
+     c.fillStyle='#f59e0b';c.fillRect(o.x+4,o.y-18,18,3);
+     c.fillStyle='#fef08a';c.fillRect(o.x+12,o.y-18,8,3);
+     c.fillStyle='#78350f';c.fillRect(o.x+18,o.y-28,4,14);
+     c.fillStyle='#334155';c.fillRect(o.x+14,o.y-28,12,5);
+     c.fillStyle='#1e293b';c.strokeStyle='#3b82f6';c.lineWidth=1.5;
+     c.beginPath();c.roundRect(o.x-42,o.y-18,22,16,2);c.fill();c.stroke();
+     c.fillStyle='#0284c7';c.fillRect(o.x-40,o.y-14,18,10);
+     c.strokeStyle='#78350f';c.lineWidth=2.5;
+     c.beginPath();c.moveTo(o.x+36,o.y-42);c.lineTo(o.x+36,o.y-4);c.stroke();
+     c.beginPath();c.moveTo(o.x+48,o.y-42);c.lineTo(o.x+48,o.y-4);c.stroke();
+     c.beginPath();c.moveTo(o.x+32,o.y-34);c.lineTo(o.x+52,o.y-34);c.stroke();
+     c.fillStyle='#94a3b8';c.fillRect(o.x+38,o.y-40,3,24);c.fillRect(o.x+44,o.y-38,3,20);
+     for(let sp=0;sp<5;sp++){
+      const sx=o.x+12+Math.sin(this.t*8+sp)*14;
+      const sy=o.y-22-((this.t*40+sp*15)%30);
+      c.fillStyle='#f59e0b';c.fillRect(sx,sy,2,2);
+     }
+     c.restore();
      return;
     }
-    const sprite=o.kind==='briar-tree'?`${ACT}/briar-tree.png`:o.kind==='tidal-reef'?`${ACT}/mire-reef.png`:o.kind==='camp-mentor'?`${FRAMES}/altar.png`:o.kind==='camp-merchant'?`${FRAMES}/chest_full_open_anim_f0.png`:o.kind==='camp-forge'?`${FRAMES}/chest_empty_open_anim_f0.png`:`${FRAMES}/${props[o.kind]??'column'}.png`;
+    if(o.kind==='camp-mentor'){
+     c.save();
+     c.fillStyle='#1e293b';c.strokeStyle='#0284c7';c.lineWidth=2;
+     c.beginPath();c.roundRect(o.x-36,o.y-56,12,48,2);c.fill();c.stroke();
+     c.beginPath();c.roundRect(o.x+24,o.y-56,12,48,2);c.fill();c.stroke();
+     c.beginPath();c.roundRect(o.x-42,o.y-64,84,12,3);c.fill();c.stroke();
+     c.fillStyle='#0369a1';
+     c.beginPath();c.moveTo(o.x-34,o.y-42);c.lineTo(o.x-26,o.y-42);c.lineTo(o.x-26,o.y-16);c.lineTo(o.x-30,o.y-12);c.lineTo(o.x-34,o.y-16);c.closePath();c.fill();
+     c.beginPath();c.moveTo(o.x+26,o.y-42);c.lineTo(o.x+34,o.y-42);c.lineTo(o.x+34,o.y-16);c.lineTo(o.x+30,o.y-12);c.lineTo(o.x+26,o.y-16);c.closePath();c.fill();
+     c.fillStyle='#334155';c.strokeStyle='#38bdf8';c.lineWidth=1.5;
+     c.beginPath();c.roundRect(o.x-18,o.y-22,36,22,3);c.fill();c.stroke();
+     const bookY=o.y-42+Math.sin(this.t*3.5)*4;
+     c.fillStyle='#1e1b4b';c.strokeStyle='#f59e0b';c.lineWidth=1.5;
+     c.beginPath();
+     c.moveTo(o.x,bookY+4);c.lineTo(o.x-18,bookY-4);c.lineTo(o.x-16,bookY-18);c.lineTo(o.x,bookY-12);c.closePath();c.fill();c.stroke();
+     c.beginPath();
+     c.moveTo(o.x,bookY+4);c.lineTo(o.x+18,bookY-4);c.lineTo(o.x+16,bookY-18);c.lineTo(o.x,bookY-12);c.closePath();c.fill();c.stroke();
+     c.fillStyle='#e0f2fe';
+     c.beginPath();
+     c.moveTo(o.x,bookY+2);c.lineTo(o.x-16,bookY-5);c.lineTo(o.x-14,bookY-16);c.lineTo(o.x,bookY-11);c.closePath();c.fill();
+     c.beginPath();
+     c.moveTo(o.x,bookY+2);c.lineTo(o.x+16,bookY-5);c.lineTo(o.x+14,bookY-16);c.lineTo(o.x,bookY-11);c.closePath();c.fill();
+     c.strokeStyle='#38bdf8';c.lineWidth=1.5;
+     c.beginPath();c.ellipse(o.x,bookY-6,22,8,this.t*1.8,0,TAU);c.stroke();
+     for(let g=0;g<4;g++){
+      const gx=o.x+Math.cos(this.t*2+g*1.5)*18;
+      const gy=bookY-12-((this.t*25+g*14)%28);
+      c.fillStyle='#38bdf8';c.fillRect(gx,gy,2.5,2.5);
+     }
+     c.restore();
+     return;
+    }
+    if(o.kind==='camp-merchant'){
+     c.save();
+     c.fillStyle='#451a03';c.fillRect(o.x-42,o.y-34,84,16);
+     c.strokeStyle='#78350f';c.lineWidth=3;
+     c.beginPath();c.arc(o.x-30,o.y-14,14,0,TAU);c.stroke();
+     c.beginPath();c.arc(o.x+30,o.y-14,14,0,TAU);c.stroke();
+     c.fillStyle='#581c87';
+     c.beginPath();c.roundRect(o.x-46,o.y-58,92,26,4);c.fill();
+     c.fillStyle='#d97706';
+     for(let st=0;st<5;st++) c.fillRect(o.x-42+st*18,o.y-58,8,26);
+     c.fillStyle='#f59e0b';c.beginPath();c.arc(o.x+38,o.y-42,4,0,TAU);c.fill();
+     c.fillStyle='#78350f';c.strokeStyle='#f59e0b';c.lineWidth=1.5;
+     c.beginPath();c.roundRect(o.x-38,o.y-18,28,18,2);c.fill();c.stroke();
+     c.beginPath();c.roundRect(o.x-40,o.y-28,32,10,2);c.fill();c.stroke();
+     c.fillStyle='#facc15';c.fillRect(o.x-34,o.y-16,20,6);
+     c.fillStyle='#ef4444';c.fillRect(o.x-30,o.y-14,4,4);
+     c.fillStyle='#3b82f6';c.fillRect(o.x-20,o.y-14,4,4);
+     c.fillStyle='#78350f';c.strokeStyle='#92400e';c.lineWidth=1.5;
+     c.beginPath();c.rect(o.x-4,o.y-22,20,20);c.fill();c.stroke();
+     c.beginPath();c.rect(o.x+18,o.y-18,18,18);c.fill();c.stroke();
+     c.fillStyle='#27272a';c.fillRect(o.x-2,o.y-26,24,4);
+     c.fillStyle='#ef4444';c.fillRect(o.x+2,o.y-34,4,8);
+     c.fillStyle='#3b82f6';c.fillRect(o.x+8,o.y-34,4,8);
+     c.fillStyle='#22c55e';c.fillRect(o.x+14,o.y-34,4,8);
+     for(let sp=0;sp<4;sp++){
+      const sx=o.x-24+Math.sin(this.t*6+sp)*12;
+      const sy=o.y-18-((this.t*22+sp*12)%20);
+      c.fillStyle='#fef08a';c.fillRect(sx,sy,2,2);
+     }
+     c.restore();
+     return;
+    }
+    if(o.kind==='camp-portal'){
+     c.save();
+     const isReady = Boolean(GameClient.room?.state.players.get(GameClient.room.sessionId)?.ready);
+     c.translate(o.x,o.y);
+     c.fillStyle='#0f172a';c.strokeStyle='#334155';c.lineWidth=2.5;
+     c.beginPath();c.ellipse(0,0,o.r,o.r*0.48,0,0,TAU);c.fill();c.stroke();
+     c.strokeStyle='#10b981';c.lineWidth=3;
+     c.beginPath();c.ellipse(0,0,o.r*0.82,o.r*0.38,this.t*1.6,0,TAU);c.stroke();
+     c.strokeStyle='#38bdf8';c.lineWidth=2.5;
+     c.beginPath();c.ellipse(0,0,o.r*0.55,o.r*0.26,-this.t*2.4,0,TAU);c.stroke();
+     c.fillStyle='rgba(56, 189, 248, 0.28)';
+     c.beginPath();c.ellipse(0,0,o.r*0.4,o.r*0.2,0,0,TAU);c.fill();
+     for(let p=0;p<4;p++){
+      const pang=p*TAU/4;
+      const px=Math.cos(pang)*(o.r+8), py=Math.sin(pang)*(o.r*0.48+6);
+      c.fillStyle='#1e293b';c.strokeStyle='#38bdf8';c.lineWidth=1.5;
+      c.beginPath();c.rect(px-6,py-22,12,22);c.fill();c.stroke();
+      c.fillStyle=isReady?'#10b981':'#38bdf8';
+      c.beginPath();c.arc(px,py-26,4,0,TAU);c.fill();
+     }
+     if(isReady){
+      const beamGrad=c.createLinearGradient(0,0,0,-120);
+      beamGrad.addColorStop(0,'rgba(16, 185, 129, 0.55)');
+      beamGrad.addColorStop(0.7,'rgba(56, 189, 248, 0.35)');
+      beamGrad.addColorStop(1,'rgba(56, 189, 248, 0)');
+      c.fillStyle=beamGrad;
+      c.beginPath();c.rect(-o.r*0.45,-120,o.r*0.9,120);c.fill();
+      for(let sp=0;sp<6;sp++){
+       const sx=(Math.sin(this.t*10+sp)*0.3)*o.r;
+       const sy=-((this.t*60+sp*20)%110);
+       c.fillStyle='#a7f3d0';c.fillRect(sx,sy,3,3);
+      }
+     }
+     c.restore();
+     return;
+    }
+    if(o.kind==='tent'){
+     c.save();
+     c.fillStyle='#1c1917';c.beginPath();c.ellipse(o.x,o.y,o.r*0.9,o.r*0.35,0,0,TAU);c.fill();
+     c.fillStyle='#44403c';c.strokeStyle='#78716c';c.lineWidth=2;
+     c.beginPath();
+     c.moveTo(o.x-o.r*0.8,o.y);c.lineTo(o.x,o.y-o.r*1.1);c.lineTo(o.x+o.r*0.8,o.y);c.closePath();
+     c.fill();c.stroke();
+     c.fillStyle='#1c1917';
+     c.beginPath();
+     c.moveTo(o.x-o.r*0.25,o.y);c.lineTo(o.x,o.y-o.r*0.7);c.lineTo(o.x+o.r*0.25,o.y);c.closePath();
+     c.fill();
+     c.fillStyle='#f59e0b';c.beginPath();c.arc(o.x+o.r*0.7,o.y-12,4,0,TAU);c.fill();
+     c.restore();
+     return;
+    }
+    if(o.kind==='barrel-pile'){
+     c.save();
+     c.fillStyle='#451a03';c.strokeStyle='#78350f';c.lineWidth=1.5;
+     c.beginPath();c.roundRect(o.x-18,o.y-18,16,20,3);c.fill();c.stroke();
+     c.beginPath();c.roundRect(o.x+2,o.y-18,16,20,3);c.fill();c.stroke();
+     c.beginPath();c.roundRect(o.x-8,o.y-34,16,18,3);c.fill();c.stroke();
+     c.fillStyle='#64748b';
+     c.fillRect(o.x-18,o.y-14,16,2);c.fillRect(o.x-18,o.y-4,16,2);
+     c.fillRect(o.x+2,o.y-14,16,2);c.fillRect(o.x+2,o.y-4,16,2);
+     c.fillRect(o.x-8,o.y-30,16,2);c.fillRect(o.x-8,o.y-22,16,2);
+     c.restore();
+     return;
+    }
+    const sprite=o.kind==='briar-tree'?`${ACT}/briar-tree.png`:o.kind==='tidal-reef'?`${ACT}/mire-reef.png`:`${FRAMES}/${props[o.kind]??'column'}.png`;
     this.draw(sprite,o.x-size*.5,o.y-size,size,size*1.09);
    }});
    const alive=new Set<string>();
@@ -994,6 +1235,48 @@ export class CanvasArena implements ArenaView {
    }
    for(const id of this.entities.keys())if(!alive.has(id))this.entities.delete(id);
    nodes.sort((a,b)=>a.y-b.y).forEach(n=>n.draw());
+
+   // Floating Town Station Proximity Banners above landmarks
+   if(biome==='biome_camp_sanctuary'){
+    const myPos=this.myHeroPosition();
+    const stations=[
+     {id:'forge',name:'神兵铁匠铺',desc:'属性淬炼炉',color:'#f59e0b',x:820,y:520,icon:'🔨'},
+     {id:'mentor',name:'战技导师亭',desc:'极意专职与战技',color:'#38bdf8',x:1280,y:380,icon:'📜'},
+     {id:'merchant',name:'深渊行脚商',desc:'神兵遗物集市',color:'#a855f7',x:1740,y:520,icon:'🎒'},
+     {id:'portal',name:'出征传送阵',desc:'开启下一波挑战',color:'#10b981',x:1280,y:940,icon:'🌀'},
+    ];
+    const isPlayerReady=Boolean(room.state.players.get(room.sessionId)?.ready);
+    for(const st of stations){
+     const dist=myPos?Math.hypot(myPos.x-st.x,myPos.y-(st.y+100)):999;
+     const near=dist<160;
+     const bob=Math.sin(this.t*3.5+st.x)*3;
+     c.save();
+     c.translate(st.x,st.y+bob);
+     const padW=near?180:146;
+     const padH=near?34:26;
+     c.fillStyle=near?'#0a111ce8':'#0c121bd0';
+     c.strokeStyle=near?st.color:st.color+'88';
+     c.lineWidth=near?2.5:1.5;
+     if(near){
+      c.shadowColor=st.color;c.shadowBlur=12;
+     }
+     c.beginPath();c.roundRect(-padW*0.5,-padH*0.5,padW,padH,5);c.fill();c.stroke();
+     c.shadowBlur=0;
+     c.fillStyle=st.color;c.font=near?'bold 12px EchoesSans':'bold 11px EchoesSans';c.textAlign='center';
+     if(st.id==='portal'&&isPlayerReady){
+      c.fillText('🌀 [已就绪] 等待传送出征',0,4);
+     }else if(near){
+      c.fillText(`${st.icon} [E] ${st.name} (按E打开)`,0,st.id==='portal'?4:1);
+      if(st.id!=='portal'){
+       c.fillStyle='#94a3b8';c.font='9.5px EchoesSans';
+       c.fillText(st.desc,0,13);
+      }
+     }else{
+      c.fillText(`${st.icon} ${st.name} [E]`,0,4);
+     }
+     c.restore();
+    }
+   }
    for(const f of this.effects)if(f.evt.kind!=='telegraph')this.fx(f);
   }
   c.restore();

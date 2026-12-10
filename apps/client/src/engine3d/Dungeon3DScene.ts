@@ -496,7 +496,7 @@ export class Dungeon3DScene {
     if (this.currentBiomeId === biomeId) return;
     this.currentBiomeId = biomeId;
     const vis = BIOME_VISUALS[biomeId] ?? BIOME_VISUALS.biome_drowned_necropolis;
-    const surfaces:Record<string,string>={biome_briar_wilds:'forest_floor',biome_bone_forge:'volcanic_rock_tiles',biome_echo_corridor:'monastery_stone_floor',biome_tidal_caverns:'seaworn_stone_tiles',biome_spire_ruins:'mixed_stone_tiles'};
+    const surfaces:Record<string,string>={biome_camp_sanctuary:'monastery_stone_floor',biome_briar_wilds:'forest_floor',biome_bone_forge:'volcanic_rock_tiles',biome_echo_corridor:'monastery_stone_floor',biome_tidal_caverns:'seaworn_stone_tiles',biome_spire_ruins:'mixed_stone_tiles'};
     const key=surfaces[biomeId]??'cobbles';
     let set=this.floorSets.get(key);
     if(!set){
@@ -527,13 +527,102 @@ export class Dungeon3DScene {
       cemeteryProp(this.pillarGroup,'post_lantern',26,48,604,Math.PI/2);
       cemeteryProp(this.pillarGroup,'post_lantern',26,48,756,Math.PI/2);
     }
+    if(this.currentBiomeId==='biome_camp_sanctuary') {
+      cemeteryProp(this.pillarGroup,'post_lantern',26,1050,700,0);
+      cemeteryProp(this.pillarGroup,'post_lantern',26,1510,700,0);
+      cemeteryProp(this.pillarGroup,'post_lantern',26,1280,620,0);
+      cemeteryProp(this.pillarGroup,'post_lantern',26,1280,920,0);
+    }
     const showcase=GameClient.obstacles.some(o=>o.kind==='scan:gothic_statue');
     if(showcase) vaultGate(this.pillarGroup,1244,650,.96);
     this.gaussianScenery.show(false,showcase);
     if(this.currentBiomeId==='biome_echo_corridor')scan(this.pillarGroup,'large_iron_gate',215,102,780,Math.PI*.5);
-    const authored:Record<string,string>={grave:'gothic_statue',crypt:'rock_moss_set_01','briar-tree':'dead_tree_trunk_02','briar-stump':'tree_stump_01','forge-stove':'barrel_stove','forge-pile':'moon_rock_03','echo-pier':'gothic_statue','tidal-reef':'coast_rocks_02','spire-shard':'moon_rock_03'};
+    const authored:Record<string,string>={'camp-fire':'stone_fire_pit',grave:'gothic_statue',crypt:'rock_moss_set_01','briar-tree':'dead_tree_trunk_02','briar-stump':'tree_stump_01','forge-stove':'barrel_stove','forge-pile':'moon_rock_03','echo-pier':'gothic_statue','tidal-reef':'coast_rocks_02','spire-shard':'moon_rock_03'};
     let propIndex = 0;
     for (const obs of GameClient.obstacles) {
+      if (obs.kind === 'camp-forge') {
+        scan(this.pillarGroup, 'barrel_stove', obs.x, obs.y, 80, 0);
+        const fLight = new THREE.PointLight(0xf59e0b, 1000, 180, 1.6);
+        fLight.position.set(obs.x, 32, obs.y);
+        this.pillarGroup.add(fLight);
+        continue;
+      }
+      if (obs.kind === 'camp-mentor') {
+        scan(this.pillarGroup, 'gothic_statue', obs.x, obs.y, 65, 0);
+        const mLight = new THREE.PointLight(0x38bdf8, 800, 160, 1.7);
+        mLight.position.set(obs.x, 36, obs.y);
+        this.pillarGroup.add(mLight);
+        continue;
+      }
+      if (obs.kind === 'camp-merchant') {
+        const stallGroup = new THREE.Group();
+        stallGroup.position.set(obs.x, 0, obs.y);
+        const rug = new THREE.Mesh(
+          new THREE.BoxGeometry(obs.r * 1.8, 2, obs.r * 1.5),
+          new THREE.MeshStandardMaterial({ color: 0x4c1d95, roughness: 0.9 })
+        );
+        rug.position.y = 1;
+        const chest = new THREE.Mesh(
+          new THREE.BoxGeometry(32, 22, 22),
+          new THREE.MeshStandardMaterial({ color: 0x78350f, metalness: 0.3, roughness: 0.6 })
+        );
+        chest.position.set(0, 12, 0);
+        chest.castShadow = true;
+        const chestTrim = new THREE.Mesh(
+          new THREE.BoxGeometry(34, 4, 24),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.8, roughness: 0.3 })
+        );
+        chestTrim.position.set(0, 18, 0);
+        const mLight = new THREE.PointLight(0xa855f7, 600, 140, 1.8);
+        mLight.position.y = 28;
+        stallGroup.add(rug, chest, chestTrim, mLight);
+        this.pillarGroup.add(stallGroup);
+        continue;
+      }
+      if (obs.kind === 'camp-portal') {
+        const portalGroup = new THREE.Group();
+        portalGroup.position.set(obs.x, 0, obs.y);
+        const dais = new THREE.Mesh(
+          new THREE.CylinderGeometry(obs.r, obs.r * 1.08, 12, 32),
+          new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 })
+        );
+        dais.position.y = 6;
+        dais.receiveShadow = true;
+        const outerRing = new THREE.Mesh(
+          new THREE.RingGeometry(obs.r * 0.75, obs.r * 0.95, 32),
+          new THREE.MeshBasicMaterial({ color: 0x10b981, side: THREE.DoubleSide })
+        );
+        outerRing.rotation.x = -Math.PI / 2;
+        outerRing.position.y = 12.5;
+        const innerRing = new THREE.Mesh(
+          new THREE.RingGeometry(obs.r * 0.35, obs.r * 0.65, 32),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide })
+        );
+        innerRing.rotation.x = -Math.PI / 2;
+        innerRing.position.y = 12.8;
+        for (let i = 0; i < 4; i++) {
+          const ang = (i * Math.PI) / 2;
+          const px = Math.cos(ang) * (obs.r + 12);
+          const pz = Math.sin(ang) * (obs.r + 12);
+          const pylon = new THREE.Mesh(
+            new THREE.BoxGeometry(14, 48, 14),
+            new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 })
+          );
+          pylon.position.set(px, 24, pz);
+          pylon.castShadow = true;
+          const gem = new THREE.Mesh(
+            new THREE.OctahedronGeometry(6),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+          );
+          gem.position.set(px, 54, pz);
+          portalGroup.add(pylon, gem);
+        }
+        const pLight = new THREE.PointLight(0x38bdf8, 800, 180, 1.8);
+        pLight.position.y = 35;
+        portalGroup.add(dais, outerRing, innerRing, pLight);
+        this.pillarGroup.add(portalGroup);
+        continue;
+      }
       const model=authored[obs.kind];
       if(model){scan(this.pillarGroup,model,obs.x,obs.y,Math.min(150,obs.r*1.8),Math.sin(obs.x+obs.y)*.68);continue;}
       if (this.currentBiomeId === 'biome_drowned_necropolis' || obs.kind.startsWith('scan:')) {
