@@ -358,6 +358,18 @@
       "oggUrl": "audio/sfx_defeat.ogg"
     },
     {
+      "key": "bgm_pvp_duel",
+      "url": "audio/bgm_pvp_duel.ogg",
+      "oggUrl": "audio/bgm_pvp_duel.ogg",
+      "type": "bgm",
+      "category": "pvp",
+      "loop": true,
+      "volume": 0.65,
+      "durationMs": 126315,
+      "label": "双人巅峰对决 (PVP BO3)",
+      "bpm": 152
+    },
+    {
       "key": "bgm_act_crypt",
       "url": "audio/bgm_act_crypt.ogg",
       "oggUrl": "audio/bgm_act_crypt.ogg",

@@ -43,11 +43,26 @@ export class GameScreen {
         AudioManager.playSfx("sfx_heal", 0.75);
         break;
       case "KeyQ": this.triggerSkillSlot(0); break;
-      case "Digit2": case "KeyE": this.triggerSkillSlot(1); break;
+      case "Digit2": this.triggerSkillSlot(1); break;
       case "Digit3": case "KeyR": this.triggerSkillSlot(2); break;
       case "Digit4": case "KeyF": this.triggerSkillSlot(3); break;
       case "Digit5": case "KeyC": this.triggerSkillSlot(4); break;
-      case "Digit6": case "KeyV": this.triggerSkillSlot(5); break;
+      case "Digit6": this.triggerSkillSlot(5); break;
+      case "KeyV": this.toggleCameraView(); break;
+      case "KeyE":
+        if (GameClient.room?.state.biome === 'biome_camp_sanctuary' || GameClient.room?.state.phase === 'shop') {
+          this.interactNearestCampStation();
+          break;
+        }
+        this.triggerSkillSlot(1);
+        break;
+      case "Escape":
+        if (this.activeCampStation) {
+          this.activeCampStation = null;
+          AudioManager.playSfx("sfx_ui_back");
+          this.renderHud(true);
+        }
+        break;
       case "KeyG": this.triggerActiveItem("item_shuriken"); break;
       case "KeyT": this.triggerActiveItem("item_mine"); break;
       case "KeyY": this.triggerActiveItem("item_turret"); break;
@@ -69,6 +84,12 @@ export class GameScreen {
   private isRightMouseDown = false;
 
   private onMouseDown = (e: MouseEvent) => {
+    if (this.arena3d.getViewMode?.() === "fpv") {
+      const canvas = document.querySelector("#game-container canvas") as HTMLElement;
+      if (canvas && document.pointerLockElement !== canvas && canvas.requestPointerLock) {
+        canvas.requestPointerLock();
+      }
+    }
     if (e.button === 0) {
       this.attackMouseDownTime = performance.now();
       this.attackAimPoint = this.arena3d.groundPointForClick(e) ?? null;
@@ -350,6 +371,13 @@ export class GameScreen {
 
     const held = dx !== 0 || dz !== 0;
     if (held) {
+      if (this.arena3d.getViewMode?.() === "fpv") {
+        const fpvVec = this.arena3d.getFpvMovementDir?.(dx, dz);
+        if (fpvVec) {
+          dx = fpvVec.x;
+          dz = fpvVec.z;
+        }
+      }
       const mag = Math.hypot(dx, dz);
       dx = Number((dx / mag).toFixed(3));
       dz = Number((dz / mag).toFixed(3));
@@ -424,7 +452,9 @@ export class GameScreen {
     const state = GameClient.room?.state;
     if (!state) return;
     let want = 'bgm_combat';
-    if (state.phase === 'shop') {
+    if (state.mode === 'pvp') {
+      want = 'bgm_pvp_duel';
+    } else if (state.phase === 'shop') {
       want = 'bgm_camp';
     } else if (state.bossId) {
       const boss = state.entities.get(state.bossId);
@@ -589,10 +619,20 @@ export class GameScreen {
         </div>`
       : "";
 
+    const isPvP = state.mode === 'pvp';
+    const pvpHeader = isPvP ? `
+      <div class="px-panel" style="display:flex;align-items:center;gap:12px;padding:6px 18px;margin-bottom:6px;border-color:#eab308;background:#181204;">
+        <span style="font-size:13px;font-weight:900;color:#ef4444;">玩家1 🔴 ${state.p1Score ?? 0}</span>
+        <span style="font-family:${TYPOGRAPHY.fontDisplay};font-size:15px;color:#facc15;">VS (BO3 第${state.pvpRound ?? 1}局)</span>
+        <span style="font-size:13px;font-weight:900;color:#38bdf8;">${state.p2Score ?? 0} 🔵 玩家2</span>
+      </div>
+    ` : '';
+
     const topCenter = `
       <div style="display:flex;flex-direction:column;align-items:center;">
+        ${pvpHeader}
         <div class="px-panel" style="display:flex;align-items:center;gap:12px;padding:6px 16px;">
-          <span style="font-family:${TYPOGRAPHY.fontDisplay};font-size:18px;color:${PALETTE.emberHighlight};">${this.flat ? `WAVE ${state.wave} / 100` : `第 ${state.wave} 波`}</span>
+          <span style="font-family:${TYPOGRAPHY.fontDisplay};font-size:18px;color:${PALETTE.emberHighlight};">${isPvP ? `PVP ROUND ${state.pvpRound ?? 1}` : this.flat ? `WAVE ${state.wave} / 100` : `第 ${state.wave} 波`}</span>
           <span style="font-size:12px;color:${PALETTE.bonePale};">${biomeLabel}</span>
           ${state.mode === "duo" ? `<span class="px-tag" style="color:${PALETTE.mossLight};">REVIVES ${me?.reviveCharges ?? 0}</span>` : ""}
         </div>
@@ -602,6 +642,9 @@ export class GameScreen {
 
     const topRight = `
       <div class="interactive" style="display:flex;gap:8px;align-items:flex-start;">
+        <button id="hud-camera-toggle" class="px-btn" style="padding:6px 11px;font-size:12px;border-color:#38bdf8;color:#38bdf8;" title="切换 2.5D / 第一人称视角 [V]">
+          ${this.arena3d.getViewMode?.() === 'fpv' ? '第一人称 · V' : '2.5D · V'}
+        </button>
         <button id="hud-fullscreen" class="px-btn" style="padding:6px 11px;font-size:12px;">
           全屏
         </button>
@@ -685,13 +728,45 @@ export class GameScreen {
         : "";
 
     const upgradeModal = GameClient.pendingUpgrades.length > 0 ? this.renderUpgradeModal(GameClient.pendingUpgrades) : "";
-    const campModal = state.phase === "shop" ? this.renderCampModal() : "";
+    const isCampHub = state.biome === 'biome_camp_sanctuary' || state.phase === 'shop';
+    const campModal = isCampHub && this.activeCampStation ? this.renderCampModal() : "";
     const pauseModal = state.paused ? this.renderPauseModal() : "";
     const gameOverModal = state.phase === "gameover" ? this.renderGameOverModal() : "";
     const toastHtml =
       toastActive
         ? `<div class="px-panel-gold" style="position:absolute;top:88px;left:50%;transform:translateX(-50%);padding:8px 18px;color:${PALETTE.bonePale};font-size:13px;z-index:50;">${this.escape(toastActive)}</div>`
         : "";
+
+    let campStationPrompt = "";
+    if (isCampHub && !this.activeCampStation) {
+      const myHeroPos = this.arena3d.myHeroPosition();
+      if (myHeroPos) {
+        const dForge = Math.hypot(myHeroPos.x - 820, myHeroPos.y - 620);
+        const dMentor = Math.hypot(myHeroPos.x - 1280, myHeroPos.y - 480);
+        const dMerchant = Math.hypot(myHeroPos.x - 1740, myHeroPos.y - 620);
+        const dPortal = Math.hypot(myHeroPos.x - 1280, myHeroPos.y - 1040);
+        const dFire = Math.hypot(myHeroPos.x - 1280, myHeroPos.y - 780);
+
+        if (dForge < 160) {
+          campStationPrompt = `<div class="interactive" style="position:absolute;bottom:85px;left:50%;transform:translateX(-50%);background:#181204;border:2px solid #f59e0b;padding:8px 18px;border-radius:4px;cursor:pointer;" id="camp-prompt-action"><span style="color:#f59e0b;font-weight:900;">[E] 按E或点击 打开【神兵铁匠铺】(属性锻造)</span></div>`;
+        } else if (dMentor < 160) {
+          campStationPrompt = `<div class="interactive" style="position:absolute;bottom:85px;left:50%;transform:translateX(-50%);background:#04141d;border:2px solid #38bdf8;padding:8px 18px;border-radius:4px;cursor:pointer;" id="camp-prompt-action"><span style="color:#38bdf8;font-weight:900;">[E] 按E或点击 打开【战技导师亭】(战技研习与职业进阶)</span></div>`;
+        } else if (dMerchant < 160) {
+          campStationPrompt = `<div class="interactive" style="position:absolute;bottom:85px;left:50%;transform:translateX(-50%);background:#15051e;border:2px solid #a855f7;padding:8px 18px;border-radius:4px;cursor:pointer;" id="camp-prompt-action"><span style="color:#a855f7;font-weight:900;">[E] 按E或点击 打开【深渊行脚商】(神兵道具)</span></div>`;
+        } else if (dPortal < 160) {
+          campStationPrompt = `<div class="interactive" style="position:absolute;bottom:85px;left:50%;transform:translateX(-50%);background:#041a12;border:2px solid #10b981;padding:8px 18px;border-radius:4px;cursor:pointer;" id="camp-prompt-action"><span style="color:#10b981;font-weight:900;">[E] 按E或点击 【准备出征 · 开启下一波！】</span></div>`;
+        } else if (dFire < 140) {
+          campStationPrompt = `<div style="position:absolute;bottom:85px;left:50%;transform:translateX(-50%);background:#1e0d04;border:2px solid #f97316;padding:6px 14px;border-radius:4px;"><span style="color:#f97316;font-weight:800;">🔥 温暖的营火 · 状态全满已恢复</span></div>`;
+        } else {
+          campStationPrompt = `<div class="interactive" style="position:absolute;bottom:85px;left:50%;transform:translateX(-50%);display:flex;gap:10px;">
+            <button data-quick-station="forge" class="px-btn" style="padding:4px 10px;font-size:11px;border-color:#f59e0b;color:#f59e0b;">🔨 铁匠铺 [820]</button>
+            <button data-quick-station="mentor" class="px-btn" style="padding:4px 10px;font-size:11px;border-color:#38bdf8;color:#38bdf8;">📜 导师亭 [1280]</button>
+            <button data-quick-station="merchant" class="px-btn" style="padding:4px 10px;font-size:11px;border-color:#a855f7;color:#a855f7;">🎒 行脚商 [1740]</button>
+            <button data-quick-station="portal" class="px-btn px-btn-cyan" style="padding:4px 10px;font-size:11px;">🌀 出征传送阵</button>
+          </div>`;
+        }
+      }
+    }
 
     this.uiRoot.innerHTML = `
       <div style="position:relative;width:100%;height:100%;pointer-events:none;">
@@ -703,6 +778,7 @@ export class GameScreen {
         ${skillBar}
         ${upgradeModal}
         ${campModal}
+        ${campStationPrompt}
         ${pauseModal}
         ${gameOverModal}
         ${toastHtml}
@@ -1080,6 +1156,9 @@ export class GameScreen {
               <button id="btn-camp-ready" class="px-btn ${me?.ready ? "" : "px-btn-gold"}" style="padding:8px 18px;font-size:13px;font-weight:800;">
                 ${readyText}
               </button>
+              <button id="btn-close-camp-station" class="px-btn px-btn-red" style="padding:8px 14px;font-size:12px;">
+                关闭 [ESC]
+              </button>
             </div>
           </div>
           ${bossTeaser}
@@ -1132,7 +1211,93 @@ export class GameScreen {
     `;
   }
 
+  private activeCampStation: 'forge' | 'mentor' | 'merchant' | null = null;
+
+  private interactNearestCampStation(): void {
+    const room = GameClient.room;
+    if (!room) return;
+    const myHero = this.arena3d.myHeroPosition();
+    if (!myHero) return;
+
+    const distForge = Math.hypot(myHero.x - 820, myHero.y - 620);
+    const distMentor = Math.hypot(myHero.x - 1280, myHero.y - 480);
+    const distMerchant = Math.hypot(myHero.x - 1740, myHero.y - 620);
+    const distPortal = Math.hypot(myHero.x - 1280, myHero.y - 1040);
+
+    if (distPortal < 160) {
+      AudioManager.playSfx("sfx_ui_click");
+      GameClient.toggleReady();
+      this.showToast("出征准备已更新！传送法阵充能中…");
+      return;
+    }
+
+    if (this.activeCampStation) {
+      this.activeCampStation = null;
+      AudioManager.playSfx("sfx_ui_back");
+      this.renderHud(true);
+      return;
+    }
+
+    if (distForge < 160) {
+      this.campTab = "forge";
+      this.activeCampStation = 'forge';
+      AudioManager.playSfx("sfx_ui_click");
+      this.renderHud(true);
+    } else if (distMentor < 160) {
+      this.campTab = "shop";
+      this.activeCampStation = 'mentor';
+      AudioManager.playSfx("sfx_ui_click");
+      this.renderHud(true);
+    } else if (distMerchant < 160) {
+      this.campTab = "gear";
+      this.activeCampStation = 'merchant';
+      AudioManager.playSfx("sfx_ui_click");
+      this.renderHud(true);
+    } else {
+      this.showToast("靠近铁匠炉、导师亭、行脚商或传送阵按 [E] 互动");
+    }
+  }
+
+  private toggleCameraView(): void {
+    if (this.arena3d.toggleViewMode) {
+      const mode = this.arena3d.toggleViewMode();
+      const isFpv = mode === 'fpv';
+      this.showToast(isFpv ? '视角切换: 第一人称沉浸体验 [FPV]' : '视角切换: 2.5D 战术俯视角 [2.5D]');
+      AudioManager.playSfx("sfx_ui_click");
+      this.renderHud(true);
+    }
+  }
+
   private bindHudEvents(): void {
+    document.getElementById("btn-close-camp-station")?.addEventListener("click", () => {
+      this.activeCampStation = null;
+      AudioManager.playSfx("sfx_ui_back");
+      this.renderHud(true);
+    });
+
+    document.getElementById("camp-prompt-action")?.addEventListener("click", () => {
+      this.interactNearestCampStation();
+    });
+
+    document.querySelectorAll("[data-quick-station]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const station = btn.getAttribute("data-quick-station") as 'forge' | 'mentor' | 'merchant' | 'portal';
+        if (station === 'portal') {
+          AudioManager.playSfx("sfx_ui_click");
+          GameClient.toggleReady();
+          this.showToast("出征准备已更新！传送法阵充能中…");
+          return;
+        }
+        this.campTab = station === 'forge' ? 'forge' : station === 'mentor' ? 'shop' : 'gear';
+        this.activeCampStation = station;
+        AudioManager.playSfx("sfx_ui_click");
+        this.renderHud(true);
+      });
+    });
+
+    document.getElementById("hud-camera-toggle")?.addEventListener("click", () => {
+      this.toggleCameraView();
+    });
     document.getElementById("hud-fullscreen")?.addEventListener("click", () => {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => undefined);

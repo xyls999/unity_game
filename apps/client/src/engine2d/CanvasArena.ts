@@ -108,9 +108,26 @@ export class CanvasArena implements ArenaView {
  private readonly assassinGhosts:PhantomGhost[]=[];
  private readonly entities=new Map<string,Motion>();
  private effects:Effect[]=[];
+ public viewMode: 'iso25d' | 'fpv' = 'iso25d';
+ private fpvFacingAngle = 0;
+ private mouseClientX = 640;
+ private mouseClientY = 360;
+
+ toggleViewMode(): 'iso25d' | 'fpv' {
+  this.viewMode = this.viewMode === 'iso25d' ? 'fpv' : 'iso25d';
+  return this.viewMode;
+ }
+
+ getViewMode(): 'iso25d' | 'fpv' {
+  return this.viewMode;
+ }
  constructor(private readonly host:HTMLElement){
   this.surface.dataset.renderer='act-one-2d';
   host.prepend(this.surface);this.resize();
+  window.addEventListener('mousemove', (e) => {
+   this.mouseClientX = e.clientX;
+   this.mouseClientY = e.clientY;
+  }, { passive: true });
   for(let i=1;i<=8;i++)picture(`${FRAMES}/floor_${i}.png`);
   for(let i=0;i<4;i++)picture(`${ACT}/slash_wave_${i}.png`);
   for(let i=0;i<6;i++)picture(`${PVFX}/spark_${i}.png`);
@@ -125,6 +142,11 @@ export class CanvasArena implements ArenaView {
  clearCombatVisuals(){this.effects=[];this.entities.clear();this.stunnedMonsters.clear();this.monsterWindups.clear();this.assassinGhosts.length=0;this.left=0;this.top=0;}
  groundPointForClick(e:MouseEvent){
   const b=this.surface.getBoundingClientRect();if(!b.width||!b.height)return;
+  if (this.viewMode === 'fpv') {
+   const me = this.myHeroPosition() ?? { x: 1280, y: 800 };
+   const aimAng = this.fpvFacingAngle;
+   return { x: Math.round(me.x + Math.cos(aimAng) * 220), y: Math.round(me.y + Math.sin(aimAng) * 220) };
+  }
   return {x:Math.round(this.left+(e.clientX-b.left)*this.width/b.width/this.scale),y:Math.round(this.top+(e.clientY-b.top)*this.height/b.height/this.scale)};
  }
  myHeroPosition(): { x: number; y: number } | undefined {
@@ -219,6 +241,59 @@ export class CanvasArena implements ArenaView {
  }
  private feature(biome:string,x:number,y:number){
   const c=this.ctx;const p=palettes[biome]??palettes.biome_drowned_necropolis;
+  if(biome==='biome_camp_sanctuary'){
+   // Stone paved paths connecting campfire to all 4 town stations
+   c.strokeStyle='#232e3a';c.lineWidth=36;c.lineCap='round';
+   c.beginPath();
+   c.moveTo(1280,780);c.lineTo(820,620); // to Forge
+   c.moveTo(1280,780);c.lineTo(1280,480); // to Mentor
+   c.moveTo(1280,780);c.lineTo(1740,620); // to Merchant
+   c.moveTo(1280,780);c.lineTo(1280,1040); // to Portal
+   c.stroke();
+
+   // Warm ambient campfire illumination glow
+   const campGlow=c.createRadialGradient(1280,780,15,1280,780,185);
+   campGlow.addColorStop(0,'rgba(245, 175, 75, 0.48)');
+   campGlow.addColorStop(0.5,'rgba(230, 115, 40, 0.22)');
+   campGlow.addColorStop(1,'rgba(0, 0, 0, 0)');
+   c.fillStyle=campGlow;
+   c.beginPath();c.arc(1280,780,185,0,TAU);c.fill();
+
+   // Campfire stones & logs
+   c.fillStyle='#334155';
+   c.beginPath();c.arc(1280,780,26,0,TAU);c.fill();
+   c.fillStyle='#0f172a';
+   c.beginPath();c.arc(1280,780,18,0,TAU);c.fill();
+   const fPhase=Math.sin(this.t*14)*4;
+   c.fillStyle='#ea580c';
+   c.beginPath();c.ellipse(1280,776,14,20+fPhase,0,0,TAU);c.fill();
+   c.fillStyle='#fde047';
+   c.beginPath();c.ellipse(1280,778,8,13+fPhase*0.7,0,0,TAU);c.fill();
+   for(let sp=0;sp<6;sp++){
+    const sa=sp*1.04+this.t*2;
+    const sr=10+Math.sin(this.t*6+sp)*12;
+    const sy=765-((this.t*35+sp*18)%45);
+    c.fillStyle='#facc15';
+    c.fillRect(1280+Math.cos(sa)*sr,sy,2.5,2.5);
+   }
+
+   // Floating Town Station Banners
+   const stations=[
+    {name:'神兵铁匠铺 [E]',color:'#f59e0b',x:820,y:548,icon:'🔨'},
+    {name:'战技导师亭 [E]',color:'#38bdf8',x:1280,y:408,icon:'📜'},
+    {name:'深渊行脚商 [E]',color:'#a855f7',x:1740,y:548,icon:'🎒'},
+    {name:'出征传送阵 [E / 踩入]',color:'#10b981',x:1280,y:960,icon:'🌀'},
+   ];
+   for(const st of stations){
+    c.save();
+    c.fillStyle='#0c121bd8';c.strokeStyle=st.color;c.lineWidth=1.5;
+    c.beginPath();c.roundRect(st.x-75,st.y-14,150,26,4);c.fill();c.stroke();
+    c.fillStyle=st.color;c.font='bold 11px EchoesSans';c.textAlign='center';
+    c.fillText(`${st.icon} ${st.name}`,st.x,st.y+4);
+    c.restore();
+   }
+   return;
+  }
   if(biome==='biome_tidal_caverns'){
    for(const [ox,oy] of [[29,-61],[174,137],[376,-44]]){
     c.fillStyle='#263f38';c.strokeStyle='#58766b';c.lineWidth=2;c.beginPath();c.ellipse(x+ox,y+oy,50,29,0,0,TAU);c.fill();c.stroke();
@@ -784,6 +859,11 @@ export class CanvasArena implements ArenaView {
    }
    if(me){localX=me.x;localY=me.y;}
   }
+
+  if (this.mode === 'combat' && this.viewMode === 'fpv' && room) {
+   this.renderFirstPersonView(room, localX, localY, dt, biome, wave);
+   return;
+  }
   const w=this.width/this.scale,h=this.height/this.scale;
   const wantX=clamp(localX-w*.5,0,Math.max(0,WORLD_SIZE.width-w));
   const wantY=clamp(localY-h*.54,0,Math.max(0,WORLD_SIZE.height-h));
@@ -844,11 +924,59 @@ export class CanvasArena implements ArenaView {
    }
    this.effects=this.effects.filter(f=>(f.age+=dt)<f.life);
    for(const f of this.effects)if(f.evt.kind==='telegraph')this.fx(f);
+
+   // Vampire Survivors Walking Blender: Garlic Holy Field Aura
+   const auraRadius = 92 + Math.sin(this.t * 5.5) * 8;
+   c.save();
+   c.strokeStyle = 'rgba(245, 195, 104, 0.45)';
+   c.lineWidth = 2.5;
+   c.beginPath();
+   c.ellipse(localX, localY - 2, auraRadius, auraRadius * 0.48, 0, 0, TAU);
+   c.stroke();
+   c.fillStyle = 'rgba(245, 195, 104, 0.08)';
+   c.fill();
+   c.restore();
+
+   // Vampire Survivors Walking Blender: Orbiting Holy Runes / King Bible
+   const runeCount = 3;
+   for (let i = 0; i < runeCount; i++) {
+    const ang = this.t * 3.4 + i * (TAU / runeCount);
+    const rx = 82, ry = 44;
+    const bx = localX + Math.cos(ang) * rx;
+    const by = localY - 14 + Math.sin(ang) * ry;
+    c.save();
+    c.translate(bx, by);
+    c.rotate(ang + this.t * 2);
+    c.fillStyle = '#f5c368';
+    c.strokeStyle = '#dfaa53';
+    c.lineWidth = 1.5;
+    c.fillRect(-8, -12, 16, 24);
+    c.strokeRect(-8, -12, 16, 24);
+    c.fillStyle = '#ffffff';
+    c.font = 'bold 10px EchoesSans';
+    c.textAlign = 'center';
+    c.fillText('✦', 0, 3);
+    c.restore();
+   }
    const nodes:Array<{y:number;draw:()=>void}>=[];
    for(const o of GameClient.obstacles)nodes.push({y:o.y,draw:()=>{
     c.fillStyle='#0d111ba3';c.beginPath();c.ellipse(o.x,o.y,o.r*.73,o.r*.23,0,0,TAU);c.fill();
     const size=Math.max(28,Math.min(125,o.r*1.5));
-    const sprite=o.kind==='briar-tree'?`${ACT}/briar-tree.png`:o.kind==='tidal-reef'?`${ACT}/mire-reef.png`:`${FRAMES}/${props[o.kind]??'column'}.png`;
+    if(o.kind==='camp-portal'){
+     c.save();
+     c.translate(o.x,o.y);
+     c.strokeStyle='#38bdf8';c.lineWidth=3;
+     c.beginPath();c.ellipse(0,0,o.r,o.r*0.48,this.t*1.8,0,TAU);c.stroke();
+     c.strokeStyle='#f5c368';c.lineWidth=2;
+     c.beginPath();c.ellipse(0,0,o.r*0.7,o.r*0.35,-this.t*2.4,0,TAU);c.stroke();
+     c.fillStyle='rgba(56, 189, 248, 0.18)';c.fill();
+     c.restore();
+     return;
+    }
+    if(o.kind==='camp-fire'){
+     return;
+    }
+    const sprite=o.kind==='briar-tree'?`${ACT}/briar-tree.png`:o.kind==='tidal-reef'?`${ACT}/mire-reef.png`:o.kind==='camp-mentor'?`${FRAMES}/altar.png`:o.kind==='camp-merchant'?`${FRAMES}/chest_full_open_anim_f0.png`:o.kind==='camp-forge'?`${FRAMES}/chest_empty_open_anim_f0.png`:`${FRAMES}/${props[o.kind]??'column'}.png`;
     this.draw(sprite,o.x-size*.5,o.y-size,size,size*1.09);
    }});
    const alive=new Set<string>();
@@ -875,7 +1003,355 @@ export class CanvasArena implements ArenaView {
    const hx=(localX-this.left)*this.scale, hy=(localY-this.top)*this.scale;
    drawBulletTimeScreenDesaturation(c, this.width, this.height, hx, hy, this.bulletTimeAge, this.bulletTimeLife);
   }
+
+  // Mode badge in top corner for 2.5D Isometric Mode
+  c.save();
+  c.fillStyle = '#0c121bd0';
+  c.strokeStyle = '#f5c368';
+  c.lineWidth = 1.5;
+  c.beginPath();
+  c.roundRect(16, 16, 180, 28, 4);
+  c.fill();
+  c.stroke();
+  c.fillStyle = '#f5c368';
+  c.font = 'bold 12px EchoesSans';
+  c.fillText('2.5D 俯视角 [V 切换FPV]', 24, 35);
+  c.restore();
+
   this.surface.dataset.area=firstActStage(wave)?.title??biome;
+ }
+
+ private renderFirstPersonView(room: NonNullable<typeof GameClient.room>, localX: number, localY: number, dt: number, biome: string, wave: number): void {
+  const c = this.ctx;
+  const w = this.width;
+  const h = this.height;
+
+  // 1. Mouse aiming
+  const b = this.surface.getBoundingClientRect();
+  let baseAng = 0;
+  const meEntity = room?.state.entities.get(`hero-${room.sessionId}`);
+  if (meEntity) {
+   baseAng = Math.atan2(meEntity.facingY || 0, meEntity.facingX || 1);
+  }
+  if (b.width > 0) {
+   const mouseNormX = (this.mouseClientX - b.left) / b.width - 0.5;
+   this.fpvFacingAngle = baseAng + mouseNormX * 1.4;
+  } else {
+   this.fpvFacingAngle = baseAng;
+  }
+
+  // 2. Ceiling / Vault gradient
+  const horizonY = h * 0.5;
+  const ceilGrad = c.createLinearGradient(0, 0, 0, horizonY);
+  ceilGrad.addColorStop(0, '#06080d');
+  ceilGrad.addColorStop(1, '#111722');
+  c.fillStyle = ceilGrad;
+  c.fillRect(0, 0, w, horizonY);
+
+  c.strokeStyle = '#1b2434';
+  c.lineWidth = 2;
+  for (let arch = 1; arch <= 8; arch++) {
+   const depthScale = Math.pow(arch / 8, 1.8);
+   const archW = w * depthScale;
+   const archH = horizonY * (1 - depthScale * 0.6);
+   c.strokeRect((w - archW) * 0.5, archH, archW, horizonY - archH);
+  }
+
+  // 3. Floor gradient with perspective depth lines
+  const floorGrad = c.createLinearGradient(0, horizonY, 0, h);
+  floorGrad.addColorStop(0, '#101620');
+  floorGrad.addColorStop(1, '#1a2230');
+  c.fillStyle = floorGrad;
+  c.fillRect(0, horizonY, w, horizonY);
+
+  c.strokeStyle = '#1e293b';
+  c.lineWidth = 1;
+  const vanishingX = w * 0.5;
+  for (let x = -w * 0.5; x <= w * 1.5; x += w * 0.1) {
+   c.beginPath();
+   c.moveTo(vanishingX, horizonY);
+   c.lineTo(x, h);
+   c.stroke();
+  }
+  for (let s = 1; s <= 10; s++) {
+   const seamY = horizonY + horizonY * Math.pow(s / 10, 2.0);
+   c.beginPath();
+   c.moveTo(0, seamY);
+   c.lineTo(w, seamY);
+   c.stroke();
+  }
+
+  // 4. Collect & Project 3D Billboard Objects
+  interface ProjItem {
+   depth: number;
+   draw: () => void;
+  }
+  const projItems: ProjItem[] = [];
+  const fov = 1.32;
+  const focal = w * 0.62;
+
+  // Obstacles
+  for (const o of GameClient.obstacles) {
+   const dx = o.x - localX, dy = o.y - localY;
+   const dist = Math.hypot(dx, dy);
+   if (dist < 15 || dist > 1700) continue;
+   let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
+   while (diff < -Math.PI) diff += TAU;
+   while (diff > Math.PI) diff -= TAU;
+   if (Math.abs(diff) > fov * 0.55) continue;
+   const depth = dist * Math.cos(diff);
+   if (depth <= 12) continue;
+
+   const sx = w * 0.5 + Math.tan(diff) * focal;
+   const baseSize = o.r * 2.2;
+   const projH = (baseSize / depth) * (h * 0.82);
+   const projW = projH * 0.85;
+   const sy = horizonY + (32 / depth) * (h * 0.45);
+
+   projItems.push({
+    depth,
+    draw: () => {
+     c.save();
+     c.globalAlpha = Math.max(0.2, 1 - depth / 1500);
+     const sprite = o.kind === 'briar-tree' ? `${ACT}/briar-tree.png` : o.kind === 'tidal-reef' ? `${ACT}/mire-reef.png` : `${FRAMES}/${props[o.kind] ?? 'column'}.png`;
+     this.draw(sprite, sx - projW * 0.5, sy - projH, projW, projH);
+     c.restore();
+    }
+   });
+  }
+
+  // Drops & XP Gems
+  for (const [id, e] of room.state.entities) {
+   if (e.state === 'dead') continue;
+   if (e.kind === 'drop') {
+    const dx = e.x - localX, dy = e.y - localY;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 15 || dist > 1600) continue;
+    let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
+    while (diff < -Math.PI) diff += TAU;
+    while (diff > Math.PI) diff -= TAU;
+    if (Math.abs(diff) > fov * 0.55) continue;
+    const depth = dist * Math.cos(diff);
+    if (depth <= 10) continue;
+
+    const sx = w * 0.5 + Math.tan(diff) * focal;
+    const dropSize = 28;
+    const projH = (dropSize / depth) * (h * 0.75);
+    const projW = projH;
+    const sy = horizonY + (16 / depth) * (h * 0.42);
+
+    projItems.push({
+     depth,
+     draw: () => {
+      c.save();
+      const bobY = Math.sin(this.t * 8 + e.x * 0.05) * (projH * 0.15);
+      c.globalAlpha = Math.max(0.3, 1 - depth / 1400);
+      this.draw(`${FRAMES}/${drops[e.typeId] ?? 'coin_anim_f1'}.png`, sx - projW * 0.5, sy - projH + bobY, projW, projH);
+      c.strokeStyle = '#38bdf8';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.ellipse(sx, sy + bobY, projW * 0.4, projW * 0.15, 0, 0, TAU);
+      c.stroke();
+      c.restore();
+     }
+    });
+   } else if (e.kind === 'monster' || (e.kind === 'hero' && id !== `hero-${room.sessionId}`)) {
+    const dx = e.x - localX, dy = e.y - localY;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 10 || dist > 1800) continue;
+    let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
+    while (diff < -Math.PI) diff += TAU;
+    while (diff > Math.PI) diff -= TAU;
+    if (Math.abs(diff) > fov * 0.55) continue;
+    const depth = dist * Math.cos(diff);
+    if (depth <= 12) continue;
+
+    const sx = w * 0.5 + Math.tan(diff) * focal;
+    const isEmperor = e.typeId === 'boss_bone_emperor';
+    const isKing = e.typeId === 'boss_king_of_bones';
+    const isBoss = e.typeId.startsWith('boss_');
+    const baseH = isEmperor ? 150 : isKing ? 130 : isBoss ? 120 : e.typeId === 'enemy_charger_brute' ? 70 : 52;
+    const baseW = isEmperor ? 120 : isKing ? 104 : isBoss ? 100 : baseH * 0.72;
+
+    const projH = (baseH / depth) * (h * 0.88);
+    const projW = (baseW / depth) * (h * 0.88);
+    const sy = horizonY + (36 / depth) * (h * 0.45);
+
+    projItems.push({
+     depth,
+     draw: () => {
+      c.save();
+      c.globalAlpha = Math.max(0.25, 1 - depth / 1600);
+      const isStealthed = Boolean((e as unknown as { buffs?: { type: string }[] })?.buffs?.some(b => b.type === 'stealth'));
+      if (isStealthed) c.globalAlpha = 0.35;
+
+      const custom = isEmperor ? 'bone-emperor' : isKing ? 'bone-king' : e.typeId === 'enemy_proliferate_slime' ? 'slime' : e.typeId === 'enemy_sting_jelly' ? 'jelly' : '';
+      const phase = Math.floor(this.t * 8) % 4;
+      const frame = `${character[e.typeId] ?? 'skelet'}_run_anim_f${phase}`;
+      const url = custom ? `${ACT}/${custom}.png` : `${FRAMES}/${frame}.png`;
+
+      c.fillStyle = '#080d14b0';
+      c.beginPath();
+      c.ellipse(sx, sy, projW * 0.45, projH * 0.08, 0, 0, TAU);
+      c.fill();
+
+      this.draw(url, sx - projW * 0.5, sy - projH, projW, projH);
+
+      if (e.kind === 'monster' && depth <= 850) {
+       c.fillStyle = '#ff2222';
+       const eyeY = sy - projH * 0.72;
+       const eyeW = Math.max(2, projW * 0.08);
+       c.fillRect(sx - projW * 0.12, eyeY, eyeW, eyeW);
+       c.fillRect(sx + projW * 0.08, eyeY, eyeW, eyeW);
+      }
+
+      if (e.maxHp > 0 && depth <= 950) {
+       const barW = Math.max(24, Math.min(110, projW * 0.9));
+       const barH = 5;
+       const barX = sx - barW * 0.5;
+       const barY = sy - projH - 12;
+       c.fillStyle = '#0a0d12';
+       c.fillRect(barX - 1, barY - 1, barW + 2, barH + 2);
+       const hpR = Math.max(0, Math.min(1, e.hp / e.maxHp));
+       c.fillStyle = isBoss ? '#e8833a' : '#ef4444';
+       c.fillRect(barX, barY, barW * hpR, barH);
+      }
+      c.restore();
+     }
+    });
+   }
+  }
+
+  // Draw sorted 3D billboards
+  projItems.sort((a, b) => b.depth - a.depth);
+  for (const item of projItems) item.draw();
+
+  // 5. Vampire Survivors Orbiting Runes in FPV
+  const runeCount = 3;
+  for (let i = 0; i < runeCount; i++) {
+   const ang = this.t * 3.4 + i * (TAU / runeCount);
+   const rx = w * 0.5 + Math.cos(ang) * (w * 0.28);
+   const ry = h * 0.62 + Math.sin(ang) * (h * 0.12);
+   const runeScale = 0.8 + Math.sin(ang) * 0.25;
+   c.save();
+   c.translate(rx, ry);
+   c.rotate(ang + this.t * 2);
+   c.fillStyle = '#f5c368';
+   c.strokeStyle = '#dfaa53';
+   c.lineWidth = 2;
+   c.fillRect(-12 * runeScale, -16 * runeScale, 24 * runeScale, 32 * runeScale);
+   c.strokeRect(-12 * runeScale, -16 * runeScale, 24 * runeScale, 32 * runeScale);
+   c.fillStyle = '#ffffff';
+   c.font = `bold ${Math.round(12 * runeScale)}px EchoesSans`;
+   c.textAlign = 'center';
+   c.fillText('✦', 0, 4 * runeScale);
+   c.restore();
+  }
+
+  // 6. First-Person Weapon Viewmodel
+  const mot = this.entities.get(`hero-${room?.sessionId}`);
+  const isGuarding = Boolean((window as unknown as { __guardHeld?: boolean }).__guardHeld);
+  const isSwinging = (mot?.swing ?? 0) > 0;
+  const walkBobX = Math.sin(this.t * 11) * 6;
+  const walkBobY = Math.abs(Math.sin(this.t * 11)) * 9;
+
+  c.save();
+  if (isGuarding) {
+   c.translate(w * 0.5, h * 0.72 + walkBobY * 0.3);
+   c.fillStyle = '#2c3b4c';
+   c.strokeStyle = '#f5c368';
+   c.lineWidth = 4;
+   c.beginPath();
+   c.roundRect(-65, -85, 130, 140, 12);
+   c.fill();
+   c.stroke();
+   c.fillStyle = '#4c5d6e';
+   c.fillRect(-45, -60, 90, 8);
+   c.fillRect(-4, -60, 8, 90);
+  } else {
+   const swingProg = isSwinging ? 1 - ((mot?.swing ?? 0) / 0.29) : 0;
+   const swingAng = isSwinging ? -0.8 + swingProg * 1.6 : 0;
+   const wx = w * 0.72 + walkBobX - (isSwinging ? swingProg * 90 : 0);
+   const wy = h * 0.78 + walkBobY - (isSwinging ? Math.sin(swingProg * Math.PI) * 70 : 0);
+
+   c.translate(wx, wy);
+   c.rotate(0.35 + swingAng);
+   c.fillStyle = '#d4af37';
+   c.fillRect(-10, -140, 20, 140);
+   c.fillStyle = '#fff4cc';
+   c.fillRect(-3, -135, 6, 130);
+   c.fillStyle = '#4a3718';
+   c.fillRect(-28, 0, 56, 12);
+   c.fillRect(-8, 12, 16, 28);
+   c.fillStyle = '#c59b27';
+   c.beginPath();
+   c.arc(0, 44, 9, 0, TAU);
+   c.fill();
+  }
+  c.restore();
+
+  // 7. Center Crosshair Reticle
+  c.save();
+  c.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+  c.lineWidth = 1.5;
+  const cx = w * 0.5, cy = horizonY;
+  c.beginPath();
+  c.moveTo(cx - 9, cy); c.lineTo(cx - 3, cy);
+  c.moveTo(cx + 3, cy); c.lineTo(cx + 9, cy);
+  c.moveTo(cx, cy - 9); c.lineTo(cx, cy - 3);
+  c.moveTo(cx, cy + 3); c.lineTo(cx, cy + 9);
+  c.stroke();
+  c.fillStyle = '#f5c368';
+  c.fillRect(cx - 1, cy - 1, 2, 2);
+  c.restore();
+
+  // 8. Top-Right Tactical Radar Minimap
+  c.save();
+  const mapR = 52;
+  const mapX = w - mapR - 18, mapY = mapR + 18;
+  c.fillStyle = '#080d14cc';
+  c.strokeStyle = '#dfaa53';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.arc(mapX, mapY, mapR, 0, TAU);
+  c.fill();
+  c.stroke();
+
+  c.fillStyle = 'rgba(245, 195, 104, 0.16)';
+  c.beginPath();
+  c.moveTo(mapX, mapY);
+  c.arc(mapX, mapY, mapR, this.fpvFacingAngle - 0.65, this.fpvFacingAngle + 0.65);
+  c.closePath();
+  c.fill();
+
+  for (const e of room.state.entities.values()) {
+   if (e.state === 'dead') continue;
+   const rdx = (e.x - localX) * 0.055;
+   const rdy = (e.y - localY) * 0.055;
+   if (Math.hypot(rdx, rdy) <= mapR - 4) {
+    c.fillStyle = e.kind === 'hero' ? '#38bdf8' : e.typeId.startsWith('boss_') ? '#f59e0b' : '#ef4444';
+    c.fillRect(mapX + rdx - 1.5, mapY + rdy - 1.5, 3, 3);
+   }
+  }
+  c.fillStyle = '#22c55e';
+  c.beginPath();
+  c.arc(mapX, mapY, 3, 0, TAU);
+  c.fill();
+  c.restore();
+
+  // Mode badge in top corner
+  c.save();
+  c.fillStyle = '#0c121bd0';
+  c.strokeStyle = '#38bdf8';
+  c.lineWidth = 1.5;
+  c.beginPath();
+  c.roundRect(16, 16, 180, 28, 4);
+  c.fill();
+  c.stroke();
+  c.fillStyle = '#38bdf8';
+  c.font = 'bold 12px EchoesSans';
+  c.fillText('第一人称视角 · FPV [V]', 24, 35);
+  c.restore();
  }
 
  drawLockOnReticle(cx:number,cy:number,radius:number,age:number,duration=1.0,options?:LockOnReticleOptions):void{

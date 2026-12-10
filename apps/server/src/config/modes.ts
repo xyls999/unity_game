@@ -13,6 +13,8 @@ export interface ModeLayout {
 export const MODE_LAYOUT: Record<Mode, ModeLayout> = {
   solo: { heroes: 1, requiredSlots: 1 },
   duo: { heroes: 2, requiredSlots: 2 },
+  trio: { heroes: 3, requiredSlots: 3 },
+  pvp: { heroes: 2, requiredSlots: 2 },
 };
 
 /**

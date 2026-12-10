@@ -78,11 +78,11 @@ export class MatchRoom extends Room<RoomState> {
     this.state = new RoomState();
     this.state.contractVersion = CONTRACT_VERSION;
     const rawMode = String(options.mode ?? "solo");
-    if (rawMode !== "solo" && rawMode !== "duo") {
+    if (rawMode !== "solo" && rawMode !== "duo" && rawMode !== "trio" && rawMode !== "pvp") {
       throw new Error(`Unsupported mode: ${rawMode}`);
     }
     this.state.mode = rawMode as Mode;
-    this.maxClients = this.state.mode === "duo" ? 2 : 1;
+    this.maxClients = this.state.mode === "trio" ? 3 : (this.state.mode === "duo" || this.state.mode === "pvp") ? 2 : 1;
     this.debug = (options.debug as Record<string, unknown>) ?? {};
     this.arenaSeed=this.reproducibleSeed();
     this.world = new World(this.arenaSeed);
@@ -161,7 +161,7 @@ export class MatchRoom extends Room<RoomState> {
     player.sessionId = client.sessionId;
     player.name = name;
     player.connected = true;
-    player.reviveCharges = this.state.mode === "duo" ? 3 : 0;
+    player.reviveCharges = (this.state.mode === "duo" || this.state.mode === "trio") ? 3 : 0;
     const persisted = (options.persisted ?? {}) as PersistedProfile;
     if (!this.firstActOnly) {
       for (const [b, level] of Object.entries(persisted.buildings ?? {})) {
@@ -171,6 +171,10 @@ export class MatchRoom extends Room<RoomState> {
       }
     }
     this.state.players.set(client.sessionId, player);
+    if (this.state.mode === "pvp") {
+      if (!this.state.p1SessionId) this.state.p1SessionId = client.sessionId;
+      else if (!this.state.p2SessionId) this.state.p2SessionId = client.sessionId;
+    }
     client.send(S2C.ROOM_JOINED, this.joinPayload(false, client.sessionId));
   }
 
@@ -276,12 +280,26 @@ export class MatchRoom extends Room<RoomState> {
     } else if (allReady && this.state.phase === "shop") {
       const director = this.systems.find((s) => s instanceof WaveDirector) as WaveDirector | undefined;
       director?.startNextWave(this);
+    } else if (allReady && this.state.phase === "pvp_prep") {
+      this.startPvPRound();
     }
   }
 
   // ---------------------------------------------------------- match flow
 
   private startMatch(): void {
+    if (this.state.mode === "pvp") {
+      this.state.phase = "pvp_prep";
+      this.state.waveTimer = 15;
+      this.state.banner = "双人PVP决斗 · 开局备战 (15s)";
+      this.configureArena('biome_pvp_colosseum', 1);
+      this.state.biome = 'biome_pvp_colosseum';
+      this.spawnHeroes();
+      this.syncSchema();
+      this.broadcastShopCatalogs();
+      this.emitPhase(this.state.phase, { wave: 1, title: '沉渊血斗场 · PVP DUEL', subtitle: '双人巅峰对决 · 三局两胜 (BO3)' });
+      return;
+    }
     this.state.phase = "playing";
     this.spawnHeroes();
     this.directorStart();
@@ -312,8 +330,12 @@ export class MatchRoom extends Room<RoomState> {
         player.stackCounts.set("passive_crit", 2);
       }
       const panel = this.panelForHero(player);
-      const x = this.crownShowcase ? 1200 : 260 + idx * 160;
-      const y = this.crownShowcase ? 815 : 700 + idx * 80;
+      let x = this.crownShowcase ? 1200 : 260 + idx * 160;
+      let y = this.crownShowcase ? 815 : 700 + idx * 80;
+      if (this.state.mode === "pvp") {
+        x = idx === 0 ? 650 : 1910;
+        y = 780;
+      }
       const hero = new RuntimeEntity({
         id: `hero-${player.sessionId}`,
         kind: "hero",
@@ -340,7 +362,7 @@ export class MatchRoom extends Room<RoomState> {
       player.staminaRechargeTimer = 0;
       this.world.entities.set(hero.id, hero);
       const vaultLvl = this.firstActOnly ? 0 : (player.buildingLevels.get("building_ember_vault") ?? 0);
-      player.heroGold = 20 + vaultLvl * 50 + Number(this.debug.bonusGold ?? 0);
+      player.heroGold = (this.state.mode === "pvp" ? 180 : 20) + vaultLvl * 50 + Number(this.debug.bonusGold ?? 0);
     });
   }
 
@@ -487,12 +509,94 @@ export class MatchRoom extends Room<RoomState> {
   }
 
   private checkEndConditions(): void {
+    if (this.state.mode === "pvp") {
+      this.checkPvPEndConditions();
+      return;
+    }
     const heroes = this.world.heroEntities();
     const alive = heroes.filter((h) => h.state !== "dead");
     this.state.heroesAlive = alive.length;
     if (heroes.length > 0 && alive.length === 0) {
       this.finishGame("defeat", "全灭");
     }
+  }
+
+  private checkPvPEndConditions(): void {
+    if (this.state.phase === "pvp_prep") {
+      this.state.waveTimer = Math.max(0, this.state.waveTimer - (TICK_DT_MS / 1000));
+      if (this.state.waveTimer <= 0) {
+        this.startPvPRound();
+      }
+      return;
+    }
+    if (this.state.phase === "playing") {
+      const h1 = this.world.entities.get(`hero-${this.state.p1SessionId}`);
+      const h2 = this.world.entities.get(`hero-${this.state.p2SessionId}`);
+      if (h1 && h2) {
+        if (h1.hp <= 0 && h2.hp > 0) {
+          this.finishPvPRound(2);
+        } else if (h2.hp <= 0 && h1.hp > 0) {
+          this.finishPvPRound(1);
+        }
+      }
+    }
+  }
+
+  private startPvPRound(): void {
+    this.state.phase = "playing";
+    this.state.banner = `ROUND ${this.state.pvpRound} · FIGHT! [BO3 比分 ${this.state.p1Score} - ${this.state.p2Score}]`;
+    for (const p of this.state.players.values()) p.ready = false;
+    this.syncSchema();
+    this.emitPhase(this.state.phase, { wave: this.state.pvpRound, title: '沉渊血斗场 · PVP DUEL' });
+  }
+
+  private finishPvPRound(winnerIdx: 1 | 2): void {
+    if (winnerIdx === 1) this.state.p1Score += 1;
+    else this.state.p2Score += 1;
+
+    const p1 = this.state.players.get(this.state.p1SessionId);
+    const p2 = this.state.players.get(this.state.p2SessionId);
+    const winnerName = winnerIdx === 1 ? (p1?.name ?? '玩家1') : (p2?.name ?? '玩家2');
+
+    if (this.state.p1Score >= 2 || this.state.p2Score >= 2) {
+      this.finishGame("heroes", `PVP 决斗获胜 · ${winnerName} 夺得冠军！(最终比分 ${this.state.p1Score} - ${this.state.p2Score})`);
+      return;
+    }
+
+    this.state.pvpRound += 1;
+    this.state.phase = "pvp_prep";
+    this.state.waveTimer = 10;
+    this.state.banner = `第 ${this.state.pvpRound - 1} 回合获胜: ${winnerName} · 中场备战 (10s)`;
+
+    const h1 = this.world.entities.get(`hero-${this.state.p1SessionId}`);
+    const h2 = this.world.entities.get(`hero-${this.state.p2SessionId}`);
+    if (h1) {
+      h1.state = "idle";
+      h1.hp = h1.maxHp;
+      h1.x = 650;
+      h1.y = 780;
+      h1.facingX = 1;
+      h1.facingY = 0;
+    }
+    if (h2) {
+      h2.state = "idle";
+      h2.hp = h2.maxHp;
+      h2.x = 1910;
+      h2.y = 780;
+      h2.facingX = -1;
+      h2.facingY = 0;
+    }
+    if (p1) {
+      p1.heroGold += 60;
+      p1.staminaCharges = p1.maxStaminaCharges;
+    }
+    if (p2) {
+      p2.heroGold += 60;
+      p2.staminaCharges = p2.maxStaminaCharges;
+    }
+    this.broadcastShopCatalogs();
+    this.syncSchema();
+    this.emitPhase(this.state.phase, { wave: this.state.pvpRound, title: '沉渊血斗场 · 中场备战' });
   }
 
   finishGame(winner: "heroes" | "defeat", reason: string): void {
@@ -913,7 +1017,7 @@ export class MatchRoom extends Room<RoomState> {
   // ---------------------------------------------------------- helpers
 
   private maxHeroes(): number {
-    return this.state.mode === "duo" ? 2 : 1;
+    return this.state.mode === "trio" ? 3 : (this.state.mode === "duo" || this.state.mode === "pvp") ? 2 : 1;
   }
 
   private heroSlotsTaken(): number {

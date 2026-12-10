@@ -30,6 +30,37 @@ const layouts:Record<string,readonly Placement[]>={
   [525,509,50,'spire-shard'],[590,1021,56,'spire-shard'],[833,348,67,'spire-shard'],[1012,1150,65,'spire-shard'],
   [1320,555,55,'spire-shard'],[1390,995,65,'spire-shard'],[1690,779,74,'spire-shard'],[1960,451,54,'spire-shard'],[2050,1060,64,'spire-shard'],
  ],
+ biome_pvp_colosseum:[
+  [920,540,55,'colosseum-pillar'],[920,1020,55,'colosseum-pillar'],
+  [1640,540,55,'colosseum-pillar'],[1640,1020,55,'colosseum-pillar'],
+  [1280,510,48,'crypt'],[1280,1050,48,'crypt'],
+  [1280,780,42,'altar'],
+  [650,450,40,'barricade'],[650,1110,40,'barricade'],
+  [1910,450,40,'barricade'],[1910,1110,40,'barricade'],
+ ],
+ biome_camp_sanctuary:[
+  [820,620,52,'camp-forge'],
+  [1280,480,52,'camp-mentor'],
+  [1740,620,52,'camp-merchant'],
+  [1280,1040,65,'camp-portal'],
+  [1280,780,36,'camp-fire'],
+  [650,450,42,'tent'],[1910,450,42,'tent'],
+  [650,950,38,'barrel-pile'],[1910,950,38,'barrel-pile'],
+ ],
+ biome_steampunk_fortress:[
+  [520,510,54,'steam-boiler'],[520,1030,54,'steam-boiler'],
+  [850,420,48,'gear-column'],[850,1120,48,'gear-column'],
+  [1280,520,58,'steam-pipe'],[1280,1040,58,'steam-pipe'],
+  [1710,420,48,'gear-column'],[1710,1120,48,'gear-column'],
+  [2040,510,54,'steam-boiler'],[2040,1030,54,'steam-boiler'],
+ ],
+ biome_demon_realm:[
+  [510,480,56,'demon-obelisk'],[510,1060,56,'demon-obelisk'],
+  [880,380,50,'void-altar'],[880,1160,50,'void-altar'],
+  [1280,540,62,'abyssal-rift'],[1280,1020,62,'abyssal-rift'],
+  [1680,380,50,'void-altar'],[1680,1160,50,'void-altar'],
+  [2050,480,56,'demon-obelisk'],[2050,1060,56,'demon-obelisk'],
+ ],
 };
 
 function unit(seed:number,n:number):number {
@@ -39,6 +70,9 @@ function unit(seed:number,n:number):number {
 }
 
 export function buildArenaLayout(biome:string,wave:number,seed:number,players:readonly SafePoint[]):Obstacle[] {
+ if (biome === 'biome_camp_sanctuary') {
+  return layouts.biome_camp_sanctuary.map(([x,y,r,kind]) => ({x,y,r,kind}));
+ }
  const shape=layouts[biome]??layouts.biome_drowned_necropolis;
  const variant=(wave-1)%5;
  const safe=[...players,{x:820,y:740,radius:115},{x:340,y:740,radius:142}];

@@ -24,9 +24,9 @@ export class DropSystem {
       if (!hero) continue;
       const d = dist(drop.x, drop.y, hero.x, hero.y);
       if (!isStaticProp) {
-        const pickupRadius = hero.panel.range + hero.panel.pickupRadiusAdd + 140;
+        const pickupRadius = hero.panel.range + hero.panel.pickupRadiusAdd + 180;
         if (d <= pickupRadius) {
-          const speed = 520;
+          const speed = 680;
           const nx = (hero.x - drop.x) / (d || 1);
           const ny = (hero.y - drop.y) / (d || 1);
           drop.x += nx * speed * dtSec;

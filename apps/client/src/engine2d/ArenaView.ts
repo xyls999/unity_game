@@ -9,4 +9,7 @@ export interface ArenaView {
   groundPointForClick(event:MouseEvent):{x:number;y:number}|undefined;
   myHeroPosition():{x:number;y:number}|undefined;
   handleCombatEvent(event:CombatEvent):void;
+  toggleViewMode?():string;
+  getViewMode?():string;
+  getFpvMovementDir?(inputX: number, inputZ: number): { x: number; z: number } | undefined;
 }

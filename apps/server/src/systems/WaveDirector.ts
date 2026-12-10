@@ -199,12 +199,21 @@ export class WaveDirector {
     room.state.phase = "shop";
     room.state.waveTimer = restSec;
     room.state.bossId = "";
+    room.state.biome = "biome_camp_sanctuary";
+    room.configureArena('biome_camp_sanctuary', 0);
+    const heroes = room.world.heroEntities();
+    heroes.forEach((h, i) => {
+      h.state = "idle";
+      h.hp = h.maxHp;
+      h.x = 1200 + i * 80;
+      h.y = 780;
+    });
     const nextWave = room.state.wave + 1;
     const nextBossId = nextWave % 5 === 0 ? this.bossForWave(room, nextWave) : "";
     const nextBossName = nextBossId ? room.config.boss(nextBossId)?.name_zh ?? nextBossId : "";
-    room.state.banner = nextBossId ? `休息营地 · 下一波 Boss 预警：${nextBossName}` : "休息营地";
+    room.state.banner = nextBossId ? `营地避难所 · 下一波 Boss 预警：${nextBossName}` : "营地避难所 · 走访各摊位休整准备";
     room.onWaveCleared();
-    room.emitPhase("shop", { restSec, nextWave, nextBossId, nextBossName });
+    room.emitPhase("shop", { restSec, nextWave, nextBossId, nextBossName, biome: 'biome_camp_sanctuary', obstacles: room.world.obstacles });
   }
 
   private trackBossPhase(ctx: TickContext): void {
@@ -262,7 +271,8 @@ export class WaveDirector {
   }
 
   private modeFactors(mode: string): { countFactor: number; goldFactor: number } {
-    if (mode === "duo") return { countFactor: 1.8, goldFactor: 1.3 };
+    if (mode === "trio") return { countFactor: 3.0, goldFactor: 2.4 };
+    if (mode === "duo") return { countFactor: 2.0, goldFactor: 1.6 };
     return { countFactor: 1.0, goldFactor: 1.0 };
   }
 

@@ -15,6 +15,10 @@ import { pixelPortraitFor } from "../theme/pixelUi";
 import { BIOME_VISUALS, HEX, PALETTE } from "../theme/tokens";
 import { getVoxelGeometry, VOXEL_SHARED_MAT } from "./VoxelMeshBuilder";
 import { Vfx3DEngine } from "./Vfx3DEngine";
+import { FpvIsoCamera } from "./FpvIsoCamera";
+import { WeaponViewmodel } from "./WeaponViewmodel";
+import { FpvCrosshair } from "./FpvCrosshair";
+import { DepthSortedBillboardSystem } from "./DepthSortedBillboard";
 
 import { OssuarySplats } from './OssuarySplats';
 import { actorRig, attachLoot, cemeteryProp, hasRig, type ActorRig } from './ActorRig';
@@ -99,6 +103,10 @@ export class Dungeon3DScene {
   private torchLights: { light: THREE.PointLight; flame: THREE.Mesh; baseY: number; phase: number }[] = [];
 
   private vfx: Vfx3DEngine;
+  private fpvCamera: FpvIsoCamera;
+  private weaponViewmodel: WeaponViewmodel;
+  private crosshair: FpvCrosshair;
+  private billboardSystem: DepthSortedBillboardSystem;
   private entities = new Map<string, Entity3D>();
   private projectiles: Proj3D[] = [];
   private telegraphs: Telegraph3D[] = [];
@@ -143,6 +151,12 @@ export class Dungeon3DScene {
     this.ultFlashEl.style.cssText =
       "position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 35%,rgba(246,179,86,0.55) 100%);opacity:0;z-index:3;";
     container.appendChild(this.ultFlashEl);
+
+    // FPV & 2.5D Isometric Tilt Camera System, Viewmodel, Crosshair, and Billboard System
+    this.fpvCamera = new FpvIsoCamera(this.camera, this.renderer.domElement);
+    this.weaponViewmodel = new WeaponViewmodel(this.camera);
+    this.crosshair = new FpvCrosshair(this.overlayLayer);
+    this.billboardSystem = new DepthSortedBillboardSystem();
 
     // Post-processing bloom (safe fallback if driver limits EffectComposer)
     try {
@@ -387,6 +401,37 @@ export class Dungeon3DScene {
     const canvas = this.renderer.domElement;
     const bounds = canvas.getBoundingClientRect();
     if(bounds.width <= 0 || bounds.height <= 0) return;
+
+    if (this.fpvCamera.isFpv()) {
+      const entityList = Array.from(this.entities.values()).map((e) => ({
+        id: e.id,
+        x: e.targetX,
+        z: e.targetZ,
+        radius: (e.shadowMesh.geometry as THREE.CircleGeometry)?.parameters?.radius ?? 20,
+        kind: e.kind,
+      }));
+
+      const isLocked = document.pointerLockElement === canvas;
+      const cursor = isLocked
+        ? new THREE.Vector2(0, 0)
+        : new THREE.Vector2(
+            ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
+            1 - ((event.clientY - bounds.top) / bounds.height) * 2
+          );
+
+      const aim = this.fpvCamera.projectAimPoint(cursor, entityList);
+
+      // Trigger first-person viewmodel attack animation & crosshair recoil
+      const isCharged = Boolean(
+        (window as unknown as { __attackCharging?: boolean }).__attackCharging
+      );
+      this.weaponViewmodel.triggerAttack(isCharged);
+      this.crosshair.triggerRecoil(isCharged ? 1.6 : 1.0);
+
+      return { x: aim.x, y: aim.y };
+    }
+
+    // 2.5D Isometric Tilt View raycast to ground plane y=0
     const cursor = new THREE.Vector2(
       ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
       1 - ((event.clientY - bounds.top) / bounds.height) * 2,
@@ -395,6 +440,29 @@ export class Dungeon3DScene {
     ray.setFromCamera(cursor, this.camera);
     const point = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),new THREE.Vector3());
     if(point) return {x:Math.round(point.x),y:Math.round(point.z)};
+  }
+
+  toggleViewMode(): string {
+    const next = this.fpvCamera.toggleMode();
+    const isFpv = next === "fpv";
+    this.crosshair.setVisible(isFpv);
+    this.weaponViewmodel.setVisible(isFpv);
+
+    // Sync camera yaw to hero facing direction upon entering FPV
+    const room = GameClient.room;
+    if (isFpv && room) {
+      const hero = room.state.entities.get(`hero-${room.sessionId}`);
+      if (hero) this.fpvCamera.setFacing(hero.facingX, hero.facingY);
+    }
+    return next;
+  }
+
+  getViewMode(): string {
+    return this.fpvCamera.getMode();
+  }
+
+  getFpvMovementDir(inputX: number, inputZ: number): { x: number; z: number } {
+    return this.fpvCamera.getMovementVector(inputX, inputZ);
   }
 
   myHeroPosition(): { x: number; y: number } | undefined {
@@ -406,7 +474,13 @@ export class Dungeon3DScene {
 
   setMode(mode: "menu" | "combat"): void {
     this.mode = mode;
-    if(mode==='menu'){this.camera.position.set(1305,104,1000);this.camera.lookAt(1280,62,800);}
+    if(mode==='menu'){
+      this.camera.position.set(1305,104,1000);
+      this.camera.lookAt(1280,62,800);
+      this.fpvCamera.setMode("isometric");
+      this.crosshair.setVisible(false);
+      this.weaponViewmodel.setVisible(false);
+    }
     this.dioramaGroup.visible = mode === "menu";
     this.pillarGroup.visible = mode === "combat";
     if (mode === "menu") {
@@ -495,6 +569,7 @@ export class Dungeon3DScene {
   }
 
   private removeEntityVisual(e:Entity3D):void {
+    this.billboardSystem.unregister(e.id);
     e.rig?.dispose();
     e.hudEl?.remove();
     if(e.bodyMesh.geometry!==e.idleGeo&&e.bodyMesh.geometry!==e.runGeo)e.bodyMesh.geometry.dispose();
@@ -507,6 +582,7 @@ export class Dungeon3DScene {
   }
 
   clearCombatVisuals(): void {
+    this.billboardSystem.clear();
     for (const e of this.entities.values()) this.removeEntityVisual(e);
     this.entities.clear();
     for (const p of this.projectiles) this.arenaGroup.remove(p.mesh);
@@ -532,6 +608,10 @@ export class Dungeon3DScene {
       if(evt.amount<=1&&!evt.skillId)return; // sustained floor damage does not retrigger a melee swing each tick
       if (attacker) {
         attacker.swingUntil = now + 220;
+        if (evt.sourceId === myHeroId) {
+          this.crosshair.triggerHit(Boolean(evt.crit));
+          this.weaponViewmodel.triggerAttack(Boolean(evt.crit));
+        }
         if (victim && attacker.kind === "hero") {
           const dx = victim.group.position.x - attacker.group.position.x;
           const dz = victim.group.position.z - attacker.group.position.z;
@@ -569,6 +649,10 @@ export class Dungeon3DScene {
     if (evt.kind === "slash" && evt.x !== undefined && evt.y !== undefined) {
       const attacker = this.entities.get(evt.sourceId);
       if (attacker) attacker.swingUntil = now + 260;
+      if (evt.sourceId === myHeroId) {
+        this.weaponViewmodel.triggerAttack(false);
+        this.crosshair.triggerRecoil(1.2);
+      }
       this.vfx.spawnSlashArc(evt.x, evt.y, evt.dirX ?? 1, evt.dirY ?? 0, evt.length ?? 96, evt.skillId);
       if (evt.sourceId === myHeroId) this.vfx.trauma = Math.min(1, this.vfx.trauma + 0.25);
       return;
@@ -783,12 +867,16 @@ export class Dungeon3DScene {
     if(loot)void loot.then(mesh=>{
       if(!group.parent){mesh.removeFromParent();return;}
       ent.loot=mesh;fallbackMesh.visible=false;
+      this.billboardSystem.register(ent.id, mesh, "cylindrical", 40);
     }).catch(loadFallback);
     else if(hasRig(typeId))void actorRig(typeId,isBoss?98:kind==='hero'?63:46).then(rig=>{
       if(!group.parent){rig.dispose();return;}
       ent.rig=rig;group.add(rig.root);fallbackMesh.visible=false;
     }).catch(loadFallback);
-    else void loadFallback();
+    else {
+      void loadFallback();
+      this.billboardSystem.register(ent.id, fallbackMesh, "cylindrical", 10);
+    }
 
     if (kind === "hero") {
       const isMe = id === `hero-${GameClient.room?.sessionId}`;
@@ -984,13 +1072,28 @@ export class Dungeon3DScene {
           this.camFocus.x = THREE.MathUtils.lerp(this.camFocus.x, ent.group.position.x, 0.14);
           this.camFocus.z = THREE.MathUtils.lerp(this.camFocus.z, ent.group.position.z, 0.14);
           this.heroLight.position.set(this.camFocus.x + 32, 83, this.camFocus.z + 44);
+
+          // Hide hero's own 3D body in FPV so the camera is not blocked by own head
+          ent.group.visible = !this.fpvCamera.isFpv();
+          this.weaponViewmodel.setHeroClass(entity.typeId);
+
+          if (this.fpvCamera.isFpv()) {
+            const yaw = this.fpvCamera.getYaw();
+            ent.facingX = Math.sin(yaw);
+            ent.facingZ = -Math.cos(yaw);
+          }
         }
 
         // Overhead 3D->2D HUD bar
         if (ent.hudEl && ent.hpBarEl && entity.maxHp > 0) {
           const p = new THREE.Vector3(ent.group.position.x, CatalogCache.isBoss(entity.typeId) ? 100 : ent.kind==='hero'?66:50, ent.group.position.z);
           p.project(this.camera);
-          if (p.z > 1 || entity.state === "dead") {
+
+          const camFwd = this.fpvCamera.getForwardVector();
+          const toEnt = new THREE.Vector3(ent.group.position.x - this.camera.position.x, 0, ent.group.position.z - this.camera.position.z);
+          const isBehind = this.fpvCamera.isFpv() && toEnt.dot(camFwd) <= 0;
+
+          if (p.z > 1 || p.z < 0 || isBehind || entity.state === "dead" || (id === myHeroId && this.fpvCamera.isFpv())) {
             ent.hudEl.style.display = "none";
           } else {
             ent.hudEl.style.display = "flex";
@@ -1051,25 +1154,49 @@ export class Dungeon3DScene {
 
     this.vfx.update(dtSec, this.camera, this.width, this.height);
 
-    // Camera position + trauma shake + FOV punch
-    const shakeMag = this.vfx.trauma * this.vfx.trauma * 18;
-    const sx = (Math.random() - 0.5) * shakeMag;
-    const sy = (Math.random() - 0.5) * shakeMag * 0.7;
-    const sz = (Math.random() - 0.5) * shakeMag;
+    // Apply mouse inertia delta to weapon viewmodel
+    const mDelta = this.fpvCamera.consumeMouseDelta();
+    this.weaponViewmodel.applyMouseDelta(mDelta.dx, mDelta.dy);
 
-    const targetFov = 44 - this.vfx.fovPunch;
-    if (Math.abs(this.camera.fov - targetFov) > 0.05) {
-      this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, targetFov, 0.25);
-      this.camera.updateProjectionMatrix();
+    const isGuarding = Boolean((window as unknown as { __guardHeld?: boolean }).__guardHeld);
+    this.weaponViewmodel.setGuarding(isGuarding);
+
+    const myHeroEnt = room ? room.state.entities.get(myHeroId) : undefined;
+    const heroMoving = myHeroEnt ? (myHeroEnt.state === "move" || Math.hypot(myHeroEnt.facingX, myHeroEnt.facingY) > 0.1) : false;
+    const heroSpeed = heroMoving ? 1.0 : 0.0;
+
+    // FPV Target detection for crosshair reticle
+    if (this.fpvCamera.isFpv()) {
+      const entityList = Array.from(this.entities.values()).map(e => ({
+        id: e.id,
+        x: e.targetX,
+        z: e.targetZ,
+        radius: (e.shadowMesh.geometry as THREE.CircleGeometry)?.parameters?.radius ?? 20,
+        kind: e.kind
+      }));
+      const aimTarget = this.fpvCamera.projectAimPoint(null, entityList, 320);
+      const isBoss = Boolean(aimTarget.hitEntityId && CatalogCache.isBoss(aimTarget.hitEntityId));
+      this.crosshair.setTargeting(Boolean(aimTarget.hitEntityId), isBoss);
     }
 
-    const clampedX = Math.max(MAP_BOUNDS.minX + 120, Math.min(MAP_BOUNDS.maxX - 120, this.camFocus.x));
-    const clampedZ = Math.max(MAP_BOUNDS.minY + 100, Math.min(MAP_BOUNDS.maxY - 80, this.camFocus.z));
-    this.camera.position.set(clampedX + 50 + sx, 310 + sy, clampedZ + 318 + sz);
-    this.camera.lookAt(clampedX, 18, clampedZ - 12);
+    // Camera update (handles isometric tilt or FPV, lerp, trauma shake, FOV punch)
+    this.fpvCamera.update(
+      dtSec,
+      tSec,
+      { x: this.camFocus.x, z: this.camFocus.z },
+      heroMoving,
+      heroSpeed,
+      this.vfx.trauma,
+      this.vfx.fovPunch
+    );
 
-    this.dirLight.position.set(clampedX - 355, 460, clampedZ - 225);
-    this.dirLight.target.position.set(clampedX, 0, clampedZ);
+    // Viewmodel & Crosshair & Billboard updates
+    this.weaponViewmodel.update(dtSec, tSec, heroMoving, heroSpeed);
+    this.crosshair.update(dtSec, heroMoving, false);
+    this.billboardSystem.update(this.camera);
+
+    this.dirLight.position.set(this.camFocus.x - 355, 460, this.camFocus.z - 225);
+    this.dirLight.target.position.set(this.camFocus.x, 0, this.camFocus.z);
 
     this.ultFlashEl.style.opacity = String(this.vfx.getUltFlashAlpha());
 
@@ -1083,6 +1210,9 @@ export class Dungeon3DScene {
 
   destroy(): void {
     this.clearCombatVisuals();
+    this.fpvCamera.destroy();
+    this.weaponViewmodel.destroy();
+    this.crosshair.destroy();
     this.disposed=true;this.gaussianScenery.dispose();this.sky?.dispose(); ++this.previewTicket; this.preview?.dispose(); this.renderer.dispose();
   }
 }

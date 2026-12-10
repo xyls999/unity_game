@@ -30,4 +30,12 @@ export class RoomState extends Schema {
   @type("boolean") paused = false;
   /** Human-readable phase reason / banner text for the client HUD. */
   @type("string") banner = "";
+
+  // --- PvP Duel context ---
+  @type("int32") pvpRound = 1;
+  @type("int32") p1Score = 0;
+  @type("int32") p2Score = 0;
+  @type("int32") targetScore = 2;
+  @type("string") p1SessionId = "";
+  @type("string") p2SessionId = "";
 }

@@ -3,8 +3,8 @@
  * String unions plus readonly arrays for server-side whitelist checks.
  */
 
-export type Mode = "solo" | "duo";
-export const ALL_MODES: readonly Mode[] = ["solo", "duo"];
+export type Mode = "solo" | "duo" | "trio" | "pvp";
+export const ALL_MODES: readonly Mode[] = ["solo", "duo", "trio", "pvp"];
 
 export type Phase =
   | "lobby"
@@ -12,14 +12,20 @@ export type Phase =
   | "intermission"
   | "upgrade"
   | "shop"
-  | "gameover";
+  | "camp_hub"
+  | "gameover"
+  | "pvp_prep"
+  | "pvp_round_end";
 export const ALL_PHASES: readonly Phase[] = [
   "lobby",
   "playing",
   "intermission",
   "upgrade",
   "shop",
+  "camp_hub",
   "gameover",
+  "pvp_prep",
+  "pvp_round_end",
 ];
 
 export type Role = "hero";

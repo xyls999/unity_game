@@ -228,6 +228,7 @@ export class MenuScreen {
                   
                   <div id="duo-subpanel" class="pager-subpanel" style="display: ${this.showDuoPanel ? 'flex' : 'none'};">
                     <button id="btn-create-duo" class="pager-btn pager-btn-sm">CREATE ROOM</button>
+                    <button id="btn-create-pvp" class="pager-btn pager-btn-sm" style="border-color:#eab308;color:#facc15;">1V1 PVP DUEL</button>
                     <div class="pager-join-row">
                       <input id="input-room-code" maxlength="6" placeholder="CODE" autocomplete="off" spellcheck="false" />
                       <button id="btn-join-code" class="pager-btn pager-btn-sm">JOIN</button>
@@ -352,14 +353,24 @@ export class MenuScreen {
           <label style="display:block;font-size:11px;color:${PALETTE.slateLight};margin-bottom:4px;">旅人代号</label>
           <input id="input-player-name" class="px-slot" value="${this.escape(profile.playerName)}" maxlength="12" style="width:100%;padding:8px 10px;color:${PALETTE.bonePale};font-size:14px;margin-bottom:14px;outline:none;" />
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-            <button id="btn-create-solo" class="px-btn px-btn-gold" style="padding:12px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;">
-              <span>单人经典无限</span>
-              <span style="font-size:10px;font-weight:500;opacity:0.85;">Solo 1P · 含大招</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px;">
+            <button id="btn-create-solo" class="px-btn px-btn-gold" style="padding:10px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;">
+              <span>单人冒险</span>
+              <span style="font-size:9.5px;font-weight:500;opacity:0.85;">Solo 1P</span>
             </button>
-            <button id="btn-create-duo" class="px-btn px-btn-cyan" style="padding:12px;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:2px;">
-              <span>创建双人合作</span>
-              <span style="font-size:10px;font-weight:500;opacity:0.85;">Duo 2P Co-op</span>
+            <button id="btn-create-duo" class="px-btn px-btn-cyan" style="padding:10px;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;">
+              <span>双人合作</span>
+              <span style="font-size:9.5px;font-weight:500;opacity:0.85;">Duo 2P (双倍怪潮)</span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <button id="btn-create-trio" class="px-btn" style="padding:10px;font-size:13px;border-color:#ef4444;background:#180606;color:#f87171;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;">
+              <span>三人绝境生存</span>
+              <span style="font-size:9.5px;font-weight:500;opacity:0.85;">Trio 3P (三倍高难)</span>
+            </button>
+            <button id="btn-create-pvp-main" class="px-btn" style="padding:10px;font-size:13px;border-color:#eab308;background:#181204;color:#facc15;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px;">
+              <span>双人PVP决斗</span>
+              <span style="font-size:9.5px;font-weight:500;opacity:0.85;">1V1 BO3 血斗场</span>
             </button>
           </div>
 
@@ -788,6 +799,32 @@ export class MenuScreen {
         this.renderUi();
       }
     });
+
+    document.getElementById("btn-create-trio")?.addEventListener("click", async () => {
+      AudioManager.playSfx("sfx_ui_click");
+      const name = syncProfile();
+      try {
+        this.statusBanner = "";
+        await GameClient.createMatch('trio', name, this.flat ? { firstActOnly: true } : undefined);
+      } catch (err) {
+        this.statusBanner = err instanceof Error ? err.message : "创建三人绝境房间失败";
+        this.renderUi();
+      }
+    });
+
+    const onPvPClick = async () => {
+      AudioManager.playSfx("sfx_ui_click");
+      const name = syncProfile();
+      try {
+        this.statusBanner = "";
+        await GameClient.createMatch('pvp',name,this.flat?{firstActOnly:true}:undefined);
+      } catch (err) {
+        this.statusBanner = err instanceof Error ? err.message : "创建PVP决斗房间失败";
+        this.renderUi();
+      }
+    };
+    document.getElementById("btn-create-pvp")?.addEventListener("click", onPvPClick);
+    document.getElementById("btn-create-pvp-main")?.addEventListener("click", onPvPClick);
 
     document.getElementById('select-demo-hero')?.addEventListener('change',e=>{
       this.demoHeroId=(e.target as HTMLSelectElement).value;
