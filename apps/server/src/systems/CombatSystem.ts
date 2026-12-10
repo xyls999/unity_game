@@ -896,12 +896,18 @@ export class CombatSystem {
           });
         }
 
-        if (primary.stateData.isGuarding) {
-          // Elite / Boss successfully blocked player's attack -> STUN THE PLAYER!
-          hero.buffs.push({ type: 'stun', value: 1.0, durationSec: 0.85, sourceId: primary.id });
-          hero.stateData.lockedUntil = ctx.tick + Math.ceil(0.85 / ctx.dtSec);
-          hero.x = Math.max(40, Math.min(2520, hero.x - hero.facingX * 45));
-          hero.y = Math.max(40, Math.min(1560, hero.y - hero.facingY * 45));
+        const toHeroX = hero.x - primary.x;
+        const toHeroY = hero.y - primary.y;
+        const facingX = Number(primary.facingX ?? 1);
+        const facingY = Number(primary.facingY ?? 0);
+        const isFrontal = angleDegDiff(facingX, facingY, toHeroX, toHeroY) <= 80;
+
+        if (primary.stateData.isGuarding && isFrontal) {
+          // Frontal block by monster!
+          hero.buffs.push({ type: 'stun', value: 1.0, durationSec: 0.65, sourceId: primary.id });
+          hero.stateData.lockedUntil = ctx.tick + Math.ceil(0.65 / ctx.dtSec);
+          hero.x = Math.max(40, Math.min(2520, hero.x - hero.facingX * 35));
+          hero.y = Math.max(40, Math.min(1560, hero.y - hero.facingY * 35));
           ctx.room.emitCombat({
             kind: "vfx_burst",
             skillId: "vfx_shield_block",
@@ -909,8 +915,8 @@ export class CombatSystem {
             targetId: hero.id,
             amount: 0,
             crit: true,
-            x: hero.x,
-            y: hero.y,
+            x: primary.x,
+            y: primary.y,
           });
           return;
         }
@@ -2464,7 +2470,17 @@ export class CombatSystem {
       if (ctx.tick > Number(target.stateData.guardUntil ?? 0)) {
         target.stateData.isGuarding = false;
       } else {
-        damage = Math.max(1, Math.round(damage * 0.15));
+        const attacker = ctx.world.entities.get(sourceId);
+        const toAttackerX = attacker ? attacker.x - target.x : 0;
+        const toAttackerY = attacker ? attacker.y - target.y : 0;
+        const isFrontal = attacker ? angleDegDiff(Number(target.facingX ?? 1), Number(target.facingY ?? 0), toAttackerX, toAttackerY) <= 80 : true;
+
+        if (isFrontal) {
+          damage = Math.max(1, Math.round(damage * 0.40));
+        } else {
+          // Attacking from behind or flank: NO GUARD MITIGATION! Full damage + 1.4x backstab bonus!
+          damage = Math.round(damage * 1.4);
+        }
       }
     }
     if (target.kind === "hero" && ctx.tick <= Number(target.stateData.invulnerableUntil ?? -1)) {
@@ -2480,10 +2496,10 @@ export class CombatSystem {
       const facingX = Number(target.facingX ?? 1);
       const facingY = Number(target.facingY ?? 0);
       const isFrontal = attacker
-        ? angleDegDiff(facingX, facingY, toAttackerX, toAttackerY) <= 100
+        ? angleDegDiff(facingX, facingY, toAttackerX, toAttackerY) <= 80
         : true;
 
-      if (inParry) {
+      if (inParry && isFrontal) {
         damage = 0;
         this.handleSuccessfulParry(ctx, target);
         if (attacker && attacker.team !== target.team) {
@@ -2502,7 +2518,7 @@ export class CombatSystem {
         });
         return;
       } else if (isFrontal) {
-        // Standard frontal guard: 50% damage reduction, NO stamina drained, NO free shield!
+        // Standard frontal guard: 50% damage reduction
         damage = Math.max(1, Math.round(damage * 0.5));
         ctx.room.emitCombat({
           kind: "vfx_burst",
@@ -2515,17 +2531,7 @@ export class CombatSystem {
           y: target.y,
         });
       } else {
-        damage = Math.max(1, Math.round(damage * 0.75));
-        ctx.room.emitCombat({
-          kind: "vfx_burst",
-          skillId: "vfx_shield_block",
-          sourceId,
-          targetId: target.id,
-          amount: damage,
-          crit: false,
-          x: target.x,
-          y: target.y,
-        });
+        // Flank / Back: NO GUARD MITIGATION! Full damage!
       }
     }
     if(Number(target.stateData.brokenUntil ?? -1)>=ctx.tick) damage=Math.round(damage*1.5);

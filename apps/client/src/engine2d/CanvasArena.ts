@@ -1350,28 +1350,37 @@ export class CanvasArena implements ArenaView {
    c.strokeRect((w - archW) * 0.5, archH, archW, horizonY - archH);
   }
 
-  // 3. Floor gradient with perspective depth lines
+  // 3. True Textured Stone Floor with Perspective Slabs & Lighting
   const floorGrad = c.createLinearGradient(0, horizonY, 0, h);
-  floorGrad.addColorStop(0, '#101620');
+  floorGrad.addColorStop(0, '#0a0e14');
+  floorGrad.addColorStop(0.4, '#121822');
   floorGrad.addColorStop(1, '#1a2230');
   c.fillStyle = floorGrad;
   c.fillRect(0, horizonY, w, horizonY);
 
-  c.strokeStyle = '#1e293b';
-  c.lineWidth = 1;
-  const vanishingX = w * 0.5;
-  for (let x = -w * 0.5; x <= w * 1.5; x += w * 0.1) {
+  const numSlabs = 16;
+  for (let s = 1; s <= numSlabs; s++) {
+   const slabProgress = s / numSlabs;
+   const slabY = horizonY + horizonY * Math.pow(slabProgress, 2.1);
+   const slabH = horizonY * Math.pow(slabProgress, 1.8) * 0.15;
+   const depthAlpha = Math.pow(slabProgress, 1.3);
+
+   c.strokeStyle = `rgba(56, 75, 98, ${0.15 + 0.45 * depthAlpha})`;
+   c.lineWidth = Math.max(1, slabProgress * 2.2);
    c.beginPath();
-   c.moveTo(vanishingX, horizonY);
-   c.lineTo(x, h);
+   c.moveTo(0, slabY);
+   c.lineTo(w, slabY);
    c.stroke();
-  }
-  for (let s = 1; s <= 10; s++) {
-   const seamY = horizonY + horizonY * Math.pow(s / 10, 2.0);
-   c.beginPath();
-   c.moveTo(0, seamY);
-   c.lineTo(w, seamY);
-   c.stroke();
+
+   const cols = Math.floor(8 + slabProgress * 12);
+   for (let col = -cols; col <= cols; col++) {
+    const slabX = w * 0.5 + col * (w * 0.05 + slabProgress * w * 0.08);
+    if (slabX >= -w * 0.1 && slabX <= w * 1.1) {
+     c.fillStyle = (col + s) % 2 === 0 ? `rgba(32, 46, 62, ${0.1 + 0.25 * depthAlpha})` : `rgba(22, 32, 44, ${0.1 + 0.25 * depthAlpha})`;
+     c.fillRect(slabX, slabY, w * 0.045 * (1 + slabProgress), slabH);
+     c.strokeRect(slabX, slabY, w * 0.045 * (1 + slabProgress), slabH);
+    }
+   }
   }
 
   // 4. Collect & Project 3D Billboard Objects
@@ -1515,6 +1524,98 @@ export class CanvasArena implements ArenaView {
    }
   }
 
+  // Active Projectiles and Combat VFX in 3D FPV Perspective
+  for (const f of this.effects) {
+   const evt = f.evt;
+   if (evt.kind === 'projectile') {
+    const curX = (evt.x ?? localX) + (evt.vx || 0) * f.age;
+    const curY = (evt.y ?? localY) + (evt.vy || 0) * f.age;
+    const dx = curX - localX, dy = curY - localY;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 5 || dist > 1800) continue;
+    let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
+    while (diff < -Math.PI) diff += TAU;
+    while (diff > Math.PI) diff -= TAU;
+    if (Math.abs(diff) > fov * 0.6) continue;
+    const depth = dist * Math.cos(diff);
+    if (depth <= 6) continue;
+
+    const sx = w * 0.5 + Math.tan(diff) * focal;
+    const projSize = Math.max(16, (36 / depth) * (h * 0.72));
+    const sy = horizonY + (18 / depth) * (h * 0.45);
+
+    projItems.push({
+     depth,
+     draw: () => {
+      c.save();
+      c.translate(sx, sy);
+      const isSword = evt.skillId?.includes('sword') || evt.skillId?.includes('pierce');
+      const isLightning = evt.skillId?.includes('lightning') || evt.skillId?.includes('thunder');
+      const isShuriken = evt.skillId?.includes('shuriken') || evt.skillId?.includes('knife');
+      const isFire = evt.skillId?.includes('fire') || evt.skillId?.includes('ember') || evt.skillId?.includes('pyro');
+
+      if (isSword) {
+       c.rotate(Math.atan2(evt.vy || 0, evt.vx || 1) - this.fpvFacingAngle + Math.PI / 2);
+       c.fillStyle = '#fde047';
+       c.fillRect(-projSize * 0.25, -projSize * 0.9, projSize * 0.5, projSize * 1.8);
+       c.fillStyle = '#ffffff';
+       c.fillRect(-projSize * 0.1, -projSize * 0.8, projSize * 0.2, projSize * 1.6);
+       c.shadowColor = '#facc15'; c.shadowBlur = 12;
+      } else if (isLightning) {
+       c.fillStyle = '#38bdf8';
+       c.beginPath(); c.arc(0, 0, projSize * 0.5, 0, TAU); c.fill();
+       c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+       c.shadowColor = '#38bdf8'; c.shadowBlur = 14;
+      } else if (isShuriken) {
+       c.rotate(f.age * 18);
+       this.draw(`${FRAMES}/weapon_knife.png`, -projSize * 0.5, -projSize * 0.5, projSize, projSize);
+      } else {
+       c.fillStyle = isFire ? '#ef4444' : '#f59e0b';
+       c.beginPath(); c.arc(0, 0, projSize * 0.45, 0, TAU); c.fill();
+       c.fillStyle = '#fde047';
+       c.beginPath(); c.arc(0, 0, projSize * 0.25, 0, TAU); c.fill();
+       c.shadowColor = '#ea580c'; c.shadowBlur = 10;
+      }
+      c.restore();
+     }
+    });
+   } else if (evt.kind === 'vfx_burst' && (evt.x !== undefined && evt.y !== undefined)) {
+    const dx = evt.x - localX, dy = evt.y - localY;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 5 || dist > 1800) continue;
+    let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
+    while (diff < -Math.PI) diff += TAU;
+    while (diff > Math.PI) diff -= TAU;
+    if (Math.abs(diff) > fov * 0.6) continue;
+    const depth = dist * Math.cos(diff);
+    if (depth <= 6) continue;
+
+    const sx = w * 0.5 + Math.tan(diff) * focal;
+    const burstSize = Math.max(22, ((evt.radius ?? 60) * 1.8 / depth) * (h * 0.65));
+    const sy = horizonY + (18 / depth) * (h * 0.45);
+    const k = f.age / Math.max(0.01, f.life);
+
+    projItems.push({
+     depth,
+     draw: () => {
+      c.save();
+      c.translate(sx, sy);
+      c.globalAlpha = Math.max(0, 1 - k);
+      if (evt.skillId?.includes('chain_lightning') || evt.skillId?.includes('thunder')) {
+       c.strokeStyle = '#38bdf8'; c.lineWidth = Math.max(2, burstSize * 0.08);
+       c.beginPath(); c.arc(0, 0, burstSize * (0.3 + 0.7 * k), 0, TAU); c.stroke();
+       const spIdx = Math.min(4, Math.floor(k * 5));
+       this.draw(`${PVFX}/electric_${spIdx}.png`, -burstSize * 0.5, -burstSize * 0.5, burstSize, burstSize);
+      } else {
+       const spIdx = Math.min(5, Math.floor(k * 6));
+       this.draw(`${PVFX}/spark_${spIdx}.png`, -burstSize * 0.5, -burstSize * 0.5, burstSize, burstSize);
+      }
+      c.restore();
+     }
+    });
+   }
+  }
+
   // Draw sorted 3D billboards
   projItems.sort((a, b) => b.depth - a.depth);
   for (const item of projItems) item.draw();
@@ -1543,25 +1644,111 @@ export class CanvasArena implements ArenaView {
 
   // 6. First-Person Weapon Viewmodel
   const mot = this.entities.get(`hero-${room?.sessionId}`);
+  const meP = room?.state.players.get(room.sessionId);
+  const heroClass = meP?.heroClass || 'hero_warrior';
+  const isAssassin = heroClass.includes('assassin') || heroClass.includes('nightblade');
+  const isRanger = heroClass.includes('ranger') || heroClass.includes('windwalker') || heroClass.includes('starfall');
+  const isMage = heroClass.includes('mage') || heroClass.includes('priest') || heroClass.includes('warlock');
+
   const isGuarding = Boolean((window as unknown as { __guardHeld?: boolean }).__guardHeld);
+  const isCharging = Boolean((window as unknown as { __attackCharging?: boolean }).__attackCharging);
   const isSwinging = (mot?.swing ?? 0) > 0;
   const walkBobX = Math.sin(this.t * 11) * 6;
   const walkBobY = Math.abs(Math.sin(this.t * 11)) * 9;
 
   c.save();
   if (isGuarding) {
-   c.translate(w * 0.5, h * 0.72 + walkBobY * 0.3);
-   c.fillStyle = '#2c3b4c';
+   // Heavy Tower Greatshield raised in front
+   c.translate(w * 0.5, h * 0.70 + walkBobY * 0.3);
+   c.fillStyle = '#1e293b';
    c.strokeStyle = '#f5c368';
    c.lineWidth = 4;
    c.beginPath();
-   c.roundRect(-65, -85, 130, 140, 12);
+   c.roundRect(-75, -95, 150, 160, 12);
    c.fill();
    c.stroke();
-   c.fillStyle = '#4c5d6e';
-   c.fillRect(-45, -60, 90, 8);
-   c.fillRect(-4, -60, 8, 90);
+   c.fillStyle = '#334155';
+   c.fillRect(-55, -70, 110, 10);
+   c.fillRect(-5, -70, 10, 110);
+   c.fillStyle = '#f5c368';
+   c.font = 'bold 16px EchoesSans';
+   c.textAlign = 'center';
+   c.fillText('🛡️ [RMB] 格挡防线', 0, -20);
+  } else if (isAssassin) {
+   // Dual Shadow Daggers
+   const swingProg = isSwinging ? 1 - ((mot?.swing ?? 0) / 0.29) : 0;
+   const sw1 = isSwinging ? Math.sin(swingProg * Math.PI) * 70 : 0;
+   const sw2 = isSwinging ? Math.sin((swingProg + 0.2) * Math.PI) * 70 : 0;
+
+   // Left Dagger
+   c.save();
+   c.translate(w * 0.32 - walkBobX + sw1, h * 0.82 + walkBobY - sw1 * 0.4);
+   c.rotate(-0.35 + (isSwinging ? swingProg * 0.8 : 0));
+   this.draw(`${FRAMES}/weapon_knife.png`, -18, -110, 36, 110, true);
+   c.restore();
+
+   // Right Dagger
+   c.save();
+   c.translate(w * 0.68 + walkBobX - sw2, h * 0.82 + walkBobY - sw2 * 0.4);
+   c.rotate(0.35 - (isSwinging ? swingProg * 0.8 : 0));
+   this.draw(`${FRAMES}/weapon_knife.png`, -18, -110, 36, 110, false);
+   c.restore();
+  } else if (isRanger) {
+   // Elven Longbow
+   const drawAmt = isCharging ? Math.min(1, 0.4 + Math.sin(this.t * 8) * 0.2) : (isSwinging ? 0.9 : 0.2);
+   c.save();
+   c.translate(w * 0.58 + walkBobX, h * 0.78 + walkBobY);
+   c.rotate(0.18);
+   // Bow frame
+   c.strokeStyle = '#78350f'; c.lineWidth = 6;
+   c.beginPath(); c.arc(0, -60, 90, 0.8, 2.4); c.stroke();
+   // Bowstring
+   c.strokeStyle = '#e2e8f0'; c.lineWidth = 2;
+   c.beginPath();
+   c.moveTo(-75, -15);
+   c.lineTo(-10 * drawAmt, 30 * drawAmt);
+   c.lineTo(55, -75);
+   c.stroke();
+   // Nocked Ethereal Blade Arrow
+   c.fillStyle = '#fde047';
+   c.fillRect(-15 * drawAmt, -100 + 40 * drawAmt, 6, 120);
+   c.restore();
+  } else if (isMage) {
+   // Arcane Lightning Staff
+   c.save();
+   c.translate(w * 0.68 + walkBobX, h * 0.74 + walkBobY);
+   c.rotate(0.24);
+   c.fillStyle = '#78350f';
+   c.fillRect(-6, -120, 12, 140);
+   // Glowing Crystal Orb
+   const pulse = 0.5 + 0.5 * Math.sin(this.t * 12);
+   c.fillStyle = '#38bdf8';
+   c.beginPath(); c.arc(0, -135, 18 + pulse * 4, 0, TAU); c.fill();
+   c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.stroke();
+   c.shadowColor = '#38bdf8'; c.shadowBlur = 18;
+
+   if (isCharging || isSwinging) {
+    // Channeling Lightning Arcs from staff to center crosshair!
+    c.restore();
+    c.save();
+    c.strokeStyle = '#38bdf8'; c.lineWidth = 3;
+    const startX = w * 0.68 + walkBobX - 10, startY = h * 0.74 + walkBobY - 130;
+    const endX = w * 0.5, endY = horizonY;
+    c.beginPath();
+    c.moveTo(startX, startY);
+    const segs = 6;
+    for (let s = 1; s < segs; s++) {
+     const t = s / segs;
+     const jx = (Math.random() - 0.5) * 28;
+     const jy = (Math.random() - 0.5) * 28;
+     c.lineTo(startX + (endX - startX) * t + jx, startY + (endY - startY) * t + jy);
+    }
+    c.lineTo(endX, endY);
+    c.stroke();
+   }
+   c.restore();
   } else {
+   // Warrior Claymore Blade
    const swingProg = isSwinging ? 1 - ((mot?.swing ?? 0) / 0.29) : 0;
    const swingAng = isSwinging ? -0.8 + swingProg * 1.6 : 0;
    const wx = w * 0.72 + walkBobX - (isSwinging ? swingProg * 90 : 0);

@@ -104,6 +104,8 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
     // Step 3: Successful parry (0.35s window) mitigates 100% damage and refunds 1 stamina charge
     // ------------------------------------------------------------------
     player.staminaCharges = 1; // deplete 1 charge to test parry refund
+    hero.stateData.brokenUntil = 0;
+    hero.stateData.invulnerableUntil = 0;
     hero.stateData.guardStartTick = matchRoom.state.tick; // fresh parry window
 
     const parryPrevHp = hero.hp;

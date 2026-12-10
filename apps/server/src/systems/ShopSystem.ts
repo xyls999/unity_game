@@ -278,19 +278,56 @@ export class ShopSystem {
 
     const allAttributeUpgrades = [...attributeUpgrades, ...extraUpgrades];
 
-    const passiveItems = (config.shopPassiveItems ?? []).map((item) => {
-      const uid = String(item.upgradeId);
-      const owned = player.stackCounts.get(uid) ?? 0;
-      const cfg = config.upgrades.get(uid);
-      const maxStack = Number(cfg?.maxStack ?? 3);
-      const basePrice = Number(item.price ?? 80);
+    const heroClass = player.heroClass ?? "hero_warrior";
+    const isW = heroClass.includes("warrior") || heroClass.includes("paladin") || heroClass.includes("berserker");
+    const isA = heroClass.includes("assassin") || heroClass.includes("nightblade");
+    const isR = heroClass.includes("ranger") || heroClass.includes("windwalker") || heroClass.includes("starfall");
+    const isM = heroClass.includes("mage") || heroClass.includes("priest") || heroClass.includes("warlock");
+
+    const classPassiveDefs = isW
+      ? [
+          { id: "passive_warrior_cleave", upgradeId: "passive_thorns", name_zh: "巨刃狂岚", name_en: "Greatsword Cleave", desc: "普攻挥砍范围 +35°，攻击距离 +25px，蓄力击飞强化", price: 80, maxStack: 3 },
+          { id: "passive_warrior_frenzy", upgradeId: "upgrade_attack", name_zh: "千钧重锋", name_en: "Heavy Frenzy", desc: "挥剑攻速 +25%，蓄力重击蓄力时间缩短 35%", price: 85, maxStack: 3 },
+          { id: "passive_warrior_thorns", upgradeId: "passive_thorns", name_zh: "荆棘重甲", name_en: "Spiked Fortress", desc: "受击反震 18 点固伤 + 25% 伤害反弹，格挡反击增伤", price: 75, maxStack: 3 },
+          { id: "passive_warrior_bulwark", upgradeId: "passive_shield_regen", name_zh: "不屈圣壁", name_en: "Unyielding Bulwark", desc: "格挡与蓄力全程霸体免控，重击附带击退眩晕", price: 90, maxStack: 3 },
+          { id: "passive_warrior_lifesteal", upgradeId: "passive_lifesteal", name_zh: "狂战血誓", name_en: "Berserk Lifesteal", desc: "近战命中吸血 +8%，残血时吸血效果翻倍", price: 85, maxStack: 3 },
+        ]
+      : isA
+      ? [
+          { id: "passive_assassin_backstab", upgradeId: "passive_execute", name_zh: "幽魂背刺", name_en: "Shadow Backstab", desc: "从敌人背后攻击触发 100% 暴击并造成 3.5× 处决伤害", price: 90, maxStack: 3 },
+          { id: "passive_assassin_cd_reset", upgradeId: "upgrade_attack", name_zh: "疾影绝杀", name_en: "Fatal Reset", desc: "击杀敌人 50% 概率瞬间刷新所有技能 CD", price: 95, maxStack: 3 },
+          { id: "passive_assassin_stealth_mastery", upgradeId: "upgrade_fleet_boots", name_zh: "虚空匿影", name_en: "Void Shimmer", desc: "大招隐身时长延长 +3 秒，潜行状态移速 +60%", price: 85, maxStack: 3 },
+          { id: "passive_assassin_stamina_refund", upgradeId: "upgrade_fleet_boots", name_zh: "影步连环", name_en: "Stamina Cascade", desc: "每次暴击或处决立即返还 1 格体力，支持无缝连闪", price: 80, maxStack: 3 },
+          { id: "passive_assassin_bleed", upgradeId: "passive_execute", name_zh: "双生剧毒", name_en: "Venomous Daggers", desc: "普攻双刺附加每秒 15 点剧毒撕裂流血，持续 3 秒", price: 75, maxStack: 3 },
+        ]
+      : isR
+      ? [
+          { id: "passive_ranger_multishot", upgradeId: "passive_multishot", name_zh: "万剑归宗", name_en: "Ethereal Multishot", desc: "普攻与飞剑额外分裂 +2 柄独立剑气，散射成扇面", price: 95, maxStack: 3 },
+          { id: "passive_ranger_bounce", upgradeId: "passive_bounce", name_zh: "疾风剑弹", name_en: "Gale Blade Bounce", desc: "剑气命中后额外向周围敌怪弹射 +2 次，扫荡成片怪群", price: 85, maxStack: 3 },
+          { id: "passive_ranger_pierce", upgradeId: "passive_pierce", name_zh: "破虚穿甲", name_en: "Piercing Shard", desc: "重击光剑穿透所有敌人，并撕裂命中目标 35% 护甲", price: 80, maxStack: 3 },
+          { id: "passive_ranger_kiting", upgradeId: "upgrade_fleet_boots", name_zh: "风行羽步", name_en: "Windrunner Step", desc: "翻滚冲刺距离 +40px，翻滚后 2 秒内移速 +35%", price: 75, maxStack: 3 },
+          { id: "passive_ranger_crit", upgradeId: "passive_crit", name_zh: "鹰眼狙杀", name_en: "Eagle Eye Snipe", desc: "暴击率 +18%，远距离（>200px）伤害提升 +40%", price: 85, maxStack: 3 },
+        ]
+      : [
+          { id: "passive_mage_chain", upgradeId: "passive_chain_lightning", name_zh: "雷霆狂涌", name_en: "Lightning Surge", desc: "持续雷电长按连锁目标 +3 个，电弧传播范围 +120px", price: 90, maxStack: 3 },
+          { id: "passive_mage_surge", upgradeId: "upgrade_attack", name_zh: "奥术源泉", name_en: "Arcane Core", desc: "法术纯伤害强度 +40%，雷电暴击几率 +20%", price: 95, maxStack: 3 },
+          { id: "passive_mage_frost", upgradeId: "passive_frost_touch", name_zh: "极寒结界", name_en: "Blizzard Frost", desc: "雷电与法术附带 35% 极寒冰冻与范围减速", price: 80, maxStack: 3 },
+          { id: "passive_mage_cooldown", upgradeId: "passive_cooldown", name_zh: "时间沙漏", name_en: "Chronos Hourglass", desc: "技能与大招天基流星冷却缩减 +25%", price: 85, maxStack: 3 },
+          { id: "passive_mage_arcane_bounce", upgradeId: "passive_bounce", name_zh: "电弧折射", name_en: "Arcane Refraction", desc: "雷电在敌人间反复折射产生感电爆破，范围 100px", price: 80, maxStack: 3 },
+        ];
+
+    const passiveItems = classPassiveDefs.map((item) => {
+      const uid = String(item.upgradeId ?? item.id);
+      const owned = player.stackCounts.get(uid) ?? player.stackCounts.get(item.id) ?? 0;
+      const maxStack = item.maxStack ?? 3;
+      const basePrice = item.price ?? 80;
       const price = basePrice + 20 * owned;
       return {
-        id: item.entryId,
+        id: item.id,
         upgradeId: uid,
-        name: String(item.name_zh),
-        name_en: String((item as Record<string, unknown>).name_en ?? item.name_zh),
-        desc: String((item as Record<string, unknown>).desc ?? ""),
+        name: item.name_zh,
+        name_en: item.name_en,
+        desc: item.desc,
         price,
         owned,
         maxStack,
