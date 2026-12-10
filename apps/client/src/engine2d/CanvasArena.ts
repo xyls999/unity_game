@@ -405,19 +405,33 @@ export class CanvasArena implements ArenaView {
   const custom=isEmperor?'bone-emperor':isKing?'bone-king':slime?'slime':jelly?'jelly':'';
   let url=custom?`${ACT}/${custom}.png`:`${FRAMES}/${frame}.png`;
   if(!custom&&type.startsWith('hero')&&!character[type])url=`${FRAMES}/knight_m_idle_anim_f0.png`;
-  const isStealthed = id.startsWith('hero-') && Boolean((GameClient.room?.state.entities.get(id) as unknown as { buffs?: { type: string }[] })?.buffs?.some((b: { type: string }) => b.type === 'stealth'));
+  const entState = GameClient.room?.state.entities.get(id);
+  const isStealthed = Boolean(entState && entState.visibleAlpha < 0.95);
   if (isStealthed) {
-    c.globalAlpha = 0.45;
+    c.save();
+    c.globalAlpha = 0.38;
     c.strokeStyle = '#c084fc';
-    c.lineWidth = 2;
+    c.lineWidth = 2.5;
     c.beginPath();
-    c.ellipse(x, y - h * 0.5, w * 0.5, h * 0.5, 0, 0, TAU);
+    c.ellipse(x, y - h * 0.5, w * 0.52, h * 0.52, 0, 0, TAU);
     c.stroke();
+    for (let p = 0; p < 3; p++) {
+      const px = x + Math.sin(this.t * 8 + p * 2) * (w * 0.4);
+      const py = y - h * 0.5 - ((this.t * 30 + p * 12) % (h * 0.6));
+      c.fillStyle = '#a855f7';
+      c.fillRect(px, py, 2.5, 2.5);
+    }
   }
   const hit=this.entities.get(id)?.hit??0;
   if(hit)c.filter='brightness(1.55)';
   this.draw(url,x-w*.5,y-h-b,w,h+b*.42,face<0);
-  if (isStealthed) c.globalAlpha = 1.0;
+  if (isStealthed) {
+    c.restore();
+    c.fillStyle = '#c084fc';
+    c.font = 'bold 11px EchoesSans';
+    c.textAlign = 'center';
+    c.fillText('✦ 隐匿中 · 3.0× 伏击', x, y - h - 14);
+  }
   if(type.startsWith('hero')||type.startsWith('adv_')){
    const scale=h/49;
    const mot=this.entities.get(id);
@@ -1327,6 +1341,9 @@ export class CanvasArena implements ArenaView {
   const h = this.height;
 
   // 1. Mouse aiming & sync facing
+  const camX = localX + Math.cos(this.fpvFacingAngle) * 45;
+  const camY = localY + Math.sin(this.fpvFacingAngle) * 45;
+
   const meEntity = room?.state.entities.get(`hero-${room.sessionId}`);
   if (meEntity) {
    meEntity.facingX = Math.cos(this.fpvFacingAngle);
@@ -1350,35 +1367,40 @@ export class CanvasArena implements ArenaView {
    c.strokeRect((w - archW) * 0.5, archH, archW, horizonY - archH);
   }
 
-  // 3. True Textured Stone Floor with Perspective Slabs & Lighting
+  // 3. True Textured Stone Floor with Perspective Depth & Real Floor Sprites
   const floorGrad = c.createLinearGradient(0, horizonY, 0, h);
-  floorGrad.addColorStop(0, '#0a0e14');
-  floorGrad.addColorStop(0.4, '#121822');
-  floorGrad.addColorStop(1, '#1a2230');
+  floorGrad.addColorStop(0, '#06080d');
+  floorGrad.addColorStop(0.3, '#0f1722');
+  floorGrad.addColorStop(1, '#1b2432');
   c.fillStyle = floorGrad;
   c.fillRect(0, horizonY, w, horizonY);
 
-  const numSlabs = 16;
+  const numSlabs = 14;
   for (let s = 1; s <= numSlabs; s++) {
    const slabProgress = s / numSlabs;
-   const slabY = horizonY + horizonY * Math.pow(slabProgress, 2.1);
-   const slabH = horizonY * Math.pow(slabProgress, 1.8) * 0.15;
-   const depthAlpha = Math.pow(slabProgress, 1.3);
+   const slabY = horizonY + horizonY * Math.pow(slabProgress, 2.2);
+   const slabH = Math.max(3, horizonY * Math.pow(slabProgress, 1.9) * 0.22);
+   const depthAlpha = Math.pow(slabProgress, 1.2);
 
-   c.strokeStyle = `rgba(56, 75, 98, ${0.15 + 0.45 * depthAlpha})`;
-   c.lineWidth = Math.max(1, slabProgress * 2.2);
-   c.beginPath();
-   c.moveTo(0, slabY);
-   c.lineTo(w, slabY);
-   c.stroke();
+   const cols = Math.floor(6 + slabProgress * 10);
+   const slabTileW = w * 0.08 * (1 + slabProgress * 1.5);
+   const stoneTex = picture(`${FRAMES}/floor_${(s % 8) + 1}.png`);
 
-   const cols = Math.floor(8 + slabProgress * 12);
    for (let col = -cols; col <= cols; col++) {
-    const slabX = w * 0.5 + col * (w * 0.05 + slabProgress * w * 0.08);
-    if (slabX >= -w * 0.1 && slabX <= w * 1.1) {
-     c.fillStyle = (col + s) % 2 === 0 ? `rgba(32, 46, 62, ${0.1 + 0.25 * depthAlpha})` : `rgba(22, 32, 44, ${0.1 + 0.25 * depthAlpha})`;
-     c.fillRect(slabX, slabY, w * 0.045 * (1 + slabProgress), slabH);
-     c.strokeRect(slabX, slabY, w * 0.045 * (1 + slabProgress), slabH);
+    const slabX = w * 0.5 + col * slabTileW;
+    if (slabX >= -slabTileW && slabX <= w) {
+     if (ready(stoneTex)) {
+      c.save();
+      c.globalAlpha = Math.min(1.0, 0.25 + 0.75 * depthAlpha);
+      c.drawImage(stoneTex, slabX, slabY, slabTileW, slabH);
+      c.strokeStyle = 'rgba(10, 14, 20, 0.65)';
+      c.lineWidth = 1;
+      c.strokeRect(slabX, slabY, slabTileW, slabH);
+      c.restore();
+     } else {
+      c.fillStyle = (col + s) % 2 === 0 ? `rgba(30, 42, 56, ${depthAlpha})` : `rgba(20, 30, 42, ${depthAlpha})`;
+      c.fillRect(slabX, slabY, slabTileW, slabH);
+     }
     }
    }
   }
@@ -1394,7 +1416,7 @@ export class CanvasArena implements ArenaView {
 
   // Obstacles
   for (const o of GameClient.obstacles) {
-   const dx = o.x - localX, dy = o.y - localY;
+   const dx = o.x - camX, dy = o.y - camY;
    const dist = Math.hypot(dx, dy);
    if (dist < 15 || dist > 1700) continue;
    let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
@@ -1426,7 +1448,7 @@ export class CanvasArena implements ArenaView {
   for (const [id, e] of room.state.entities) {
    if (e.state === 'dead') continue;
    if (e.kind === 'drop') {
-    const dx = e.x - localX, dy = e.y - localY;
+    const dx = e.x - camX, dy = e.y - camY;
     const dist = Math.hypot(dx, dy);
     if (dist < 15 || dist > 1600) continue;
     let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
@@ -1458,7 +1480,7 @@ export class CanvasArena implements ArenaView {
      }
     });
    } else if (e.kind === 'monster' || (e.kind === 'hero' && id !== `hero-${room.sessionId}`)) {
-    const dx = e.x - localX, dy = e.y - localY;
+    const dx = e.x - camX, dy = e.y - camY;
     const dist = Math.hypot(dx, dy);
     if (dist < 10 || dist > 1800) continue;
     let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
@@ -1530,7 +1552,7 @@ export class CanvasArena implements ArenaView {
    if (evt.kind === 'projectile') {
     const curX = (evt.x ?? localX) + (evt.vx || 0) * f.age;
     const curY = (evt.y ?? localY) + (evt.vy || 0) * f.age;
-    const dx = curX - localX, dy = curY - localY;
+    const dx = curX - camX, dy = curY - camY;
     const dist = Math.hypot(dx, dy);
     if (dist < 5 || dist > 1800) continue;
     let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;
@@ -1579,8 +1601,32 @@ export class CanvasArena implements ArenaView {
       c.restore();
      }
     });
+   } else if (evt.kind === 'slash') {
+    // 3D Crescent Slash Blade Wave in FPV!
+    const slashDist = 45 + f.age * 550;
+    const slashProgress = f.age / Math.max(0.01, f.life);
+    const waveSize = (1 - slashProgress * 0.3) * (h * 0.35);
+    projItems.push({
+     depth: slashDist,
+     draw: () => {
+      c.save();
+      c.translate(w * 0.5, horizonY + (h * 0.1) * (1 - slashProgress));
+      c.globalAlpha = Math.max(0, 1 - slashProgress);
+      const isAssassin = (evt.heroType ?? '').includes('assassin') || (evt.heroType ?? '').includes('nightblade');
+      const waveColor = isAssassin ? '#c084fc' : '#f5c368';
+      c.strokeStyle = waveColor;
+      c.lineWidth = 6 * (1 - slashProgress);
+      c.beginPath();
+      c.ellipse(0, 0, waveSize * 1.4, waveSize * 0.45, 0, -1.8, 1.8);
+      c.stroke();
+      c.fillStyle = waveColor + '44';
+      c.fill();
+      c.shadowColor = waveColor; c.shadowBlur = 18;
+      c.restore();
+     }
+    });
    } else if (evt.kind === 'vfx_burst' && (evt.x !== undefined && evt.y !== undefined)) {
-    const dx = evt.x - localX, dy = evt.y - localY;
+    const dx = evt.x - camX, dy = evt.y - camY;
     const dist = Math.hypot(dx, dy);
     if (dist < 5 || dist > 1800) continue;
     let diff = Math.atan2(dy, dx) - this.fpvFacingAngle;

@@ -66,6 +66,7 @@ test('guard stamina drain, guard break, parry refund, half attack speed, and mon
     // ------------------------------------------------------------------
     hero.facingX = 1;
     hero.facingY = 0;
+    hero.stateData.invulnerableUntil = 0;
     // Fast-forward guard start tick past 0.35s parry window so it is a standard block
     hero.stateData.guardStartTick = matchRoom.state.tick - 15;
 

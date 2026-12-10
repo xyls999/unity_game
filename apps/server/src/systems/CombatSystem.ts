@@ -816,19 +816,81 @@ export class CombatSystem {
     const stealthMult = isStealthed ? 3.0 : 1.0;
     const dmgMult = (charged ? (isAssassin ? 3.0 : isRanger ? 3.2 : isMage ? 3.0 : 2.5) : 1.0) * promoMult * stealthMult;
 
-    if (skill.projectile?.type && skill.projectile.type !== 'none') {
-      const count = (1 + hero.panel.multishot) * (charged ? (isRanger ? 1 : 2) : 1);
-      if (charged && isRanger) {
-        // Ranger Charged: Supersonic heavy piercing ballista bolt
-        const pSkill = { ...skill, projectile: { ...skill.projectile, speedPxPerSec: 1100, pierce: 99, hitRadius: 14, lifeSec: 1.2 } };
-        this.spawnSpreadProjectiles(ctx, hero, Math.atan2(hero.facingY, hero.facingX), 1, 0, pSkill);
-      } else if (charged && isMage) {
-        // Mage Charged: Giant Apocalyptic Pyro Plasma Sphere
-        const pSkill = { ...skill, projectile: { ...skill.projectile, speedPxPerSec: 420, hitRadius: 28, lifeSec: 1.5 } };
-        this.spawnSpreadProjectiles(ctx, hero, Math.atan2(hero.facingY, hero.facingX), 1, 0, pSkill);
-      } else {
-        this.spawnSpreadProjectiles(ctx, hero, Math.atan2(hero.facingY, hero.facingX), count, charged ? .48 : .34, skill);
+    if (isMage) {
+      // Mage Auto: Continuous Lightning Stream & Channeled Chain Arc!
+      const range = 380;
+      const primaryTargets = this.lineTargets(ctx, hero, hero.facingX, hero.facingY, range, 36);
+      const [primary] = primaryTargets;
+      const hitList: RuntimeEntity[] = [];
+
+      if (primary) {
+        hitList.push(primary);
+        const nearby = this.circleTargets(ctx, "enemy", 220, primary.x, primary.y)
+          .filter(e => e.id !== primary.id)
+          .slice(0, 3 + (hero.panel.chainTargets || 0));
+        hitList.push(...nearby);
       }
+
+      const dmg = Math.max(2, Math.round(hero.panel.atk * (charged ? 2.5 : 0.85)));
+      for (const t of hitList) {
+        this.applyHit(ctx, hero.id, t, dmg, charged, skill);
+        if (charged) {
+          t.buffs.push({ type: "slow", value: 0.45, durationSec: 1.5, sourceId: hero.id });
+        }
+      }
+
+      ctx.room.emitCombat({
+        sourceId: hero.id,
+        targetId: primary?.id ?? "",
+        amount: dmg,
+        crit: charged,
+        kind: "vfx_burst",
+        skillId: "vfx_chain_lightning",
+        x: Math.round(hero.x + hero.facingX * (range * 0.5)),
+        y: Math.round(hero.y + hero.facingY * (range * 0.5)),
+        dirX: hero.facingX,
+        dirY: hero.facingY,
+        length: range,
+      });
+      return;
+    }
+
+    if (isRanger && charged) {
+      // Ranger Charged: 3 Ethereal Piercing Swords that cut through ALL enemies!
+      const pSkill = {
+        ...skill,
+        projectile: {
+          ...skill.projectile,
+          type: "sword",
+          speedPxPerSec: 1350,
+          pierce: 99,
+          hitRadius: 16,
+          lifeSec: 1.2,
+        },
+      };
+      const baseAng = Math.atan2(hero.facingY, hero.facingX);
+      for (const off of [-0.12, 0, 0.12]) {
+        this.spawnSpreadProjectiles(ctx, hero, baseAng + off, 1, 0, pSkill);
+      }
+      ctx.room.emitCombat({
+        sourceId: hero.id,
+        targetId: '',
+        amount: 0,
+        crit: true,
+        kind: 'slash',
+        skillId: 'skl_adv_starfall_charged_shot',
+        x: Math.round(hero.x),
+        y: Math.round(hero.y),
+        dirX: hero.facingX,
+        dirY: hero.facingY,
+        length: 360,
+      });
+      return;
+    }
+
+    if (skill.projectile?.type && skill.projectile.type !== 'none') {
+      const count = (1 + hero.panel.multishot);
+      this.spawnSpreadProjectiles(ctx, hero, Math.atan2(hero.facingY, hero.facingX), count, charged ? .48 : .34, skill);
     } else {
       const range = hero.panel.range * rangeMult;
       const angleDeg = (Number(skill.range.angleDeg ?? 100) + (charged ? 30 : 0)) / 2;

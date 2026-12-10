@@ -82,6 +82,7 @@ export class GameScreen {
   private attackMouseDownTime = 0;
   private attackAimPoint: { x: number; y: number } | null = null;
   private isRightMouseDown = false;
+  private lastMageChannelMs = 0;
 
   private onMouseDown = (e: MouseEvent) => {
     if (this.arena3d.getViewMode?.() === "fpv") {
@@ -244,6 +245,9 @@ export class GameScreen {
         } else if (phase === "playing") {
           AudioManager.playSfx("sfx_wave_start");
           this.nextWaveBossPreview = null;
+          this.activeCampStation = null;
+          this.isRightMouseDown = false;
+          (window as unknown as { __guardHeld?: boolean }).__guardHeld = false;
         }
         this.syncBgm();
         this.renderHud(true);
@@ -312,6 +316,23 @@ export class GameScreen {
     } else if (this.lastSentDir.held) {
       this.lastSentDir = { x: 0, y: 0, held: false };
       GameClient.sendMove(0, 0, false);
+    }
+
+    if ((window as unknown as { __attackCharging?: boolean }).__attackCharging) {
+      if (room.state.phase === "playing" && !room.state.paused) {
+        const hero = room.state.entities.get(`hero-${room.sessionId}`);
+        if (hero && hero.state !== "dead" && (hero.typeId.includes("mage") || hero.typeId.includes("priest") || hero.typeId.includes("warlock"))) {
+          if (nowMs - this.lastMageChannelMs >= 220) {
+            this.lastMageChannelMs = nowMs;
+            const skill = CatalogCache.heroInfo(hero.typeId)?.autoSkill;
+            const point = this.attackAimPoint ?? { x: hero.x + (hero.facingX || 1) * 200, y: hero.y + (hero.facingY || 0) * 200 };
+            if (skill) {
+              GameClient.castSkill(skill, point.x, point.y, false);
+              AudioManager.playSfx("sfx_cast", 0.65);
+            }
+          }
+        }
+      }
     }
 
     if (nowMs - this.lastUiRenderMs >= 120) {
@@ -680,7 +701,7 @@ export class GameScreen {
 
         <div class="px-action-slot" style="border-color:${this.isRightMouseDown ? PALETTE.emberHighlight : '#4a5c6e'};background:${this.isRightMouseDown ? '#2e2619' : '#141a22'};box-shadow:${this.isRightMouseDown ? '0 0 8px rgba(246,179,86,0.45)' : 'none'};" title="Guard [RMB]">
           <span class="px-action-key" style="color:${this.isRightMouseDown ? PALETTE.emberHighlight : '#e2f5f7'};border-color:${this.isRightMouseDown ? PALETTE.emberHighlight : '#384d63'};min-width:20px;">RMB</span>
-          <img src="/ui/glyphs/target.svg" width="20" height="20" style="filter:${this.isRightMouseDown ? 'brightness(1.4)' : 'none'};" />
+          <img src="/assets/art/icons/icon_shield.png" width="20" height="20" style="image-rendering:pixelated;filter:${this.isRightMouseDown ? 'brightness(1.4)' : 'none'};" />
         </div>
 
         <div class="px-action-sep"></div>

@@ -75,11 +75,25 @@ export class WaveDirector {
     this.bossTypeId = "";
     room.state.banner = `第 ${wave} 波`;
     this.queue = [];
-    this.spawnTimer = 0.05;
+    this.spawnTimer = 0.5;
     const biome = this.biomeForWave(room, wave);
     room.state.biome = biome;
     room.world.biome = biome;
     room.configureArena(biome,wave);
+
+    // Reposition heroes safely to the combat staging ground (except in crownShowcase)
+    const heroes = room.world.heroEntities();
+    if (!room.crownShowcase) {
+      heroes.forEach((h, idx) => {
+        h.state = "idle";
+        h.stateData.moveX = 0;
+        h.stateData.moveY = 0;
+        h.x = 260 + idx * 140;
+        h.y = 700 + idx * 70;
+        h.facingX = 1;
+        h.facingY = 0;
+      });
+    }
     room.onWaveStarted();
 
     const act = firstActStage(wave);
