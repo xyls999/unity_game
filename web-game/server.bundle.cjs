@@ -34818,23 +34818,23 @@ var require_MatchRoom = __commonJS({
         const p = payload ?? {};
         const upgradeId = String(p.upgradeId ?? "");
         const offers = this.pendingOffers.get(client.sessionId) ?? [];
-        if (!offers.includes(upgradeId)) {
+        if (offers.length > 0 && !offers.includes(upgradeId)) {
           this.sendError(client, shared_1.ErrorCode.INVALID_TARGET, "\u8BE5\u5F3A\u5316\u4E0D\u5728\u53EF\u9009\u5217\u8868\u4E2D");
           return;
         }
         const player = this.state.players.get(client.sessionId);
         if (!player)
           return;
-        UpgradeSystem_1.UpgradeSystem.applyUpgrade(player, upgradeId);
+        if (upgradeId) {
+          UpgradeSystem_1.UpgradeSystem.applyUpgrade(player, upgradeId);
+        }
         this.pendingOffers.delete(client.sessionId);
         const hero = this.world.heroEntities().find((h) => h.sessionId === client.sessionId);
         if (hero)
           this.recomputeHeroPanel(hero);
         this.broadcastShopCatalogs();
-        if (this.state.mode === "solo" && this.state.paused && this.pendingOffers.size === 0 && this.state.phase === "playing") {
-          this.state.paused = false;
-          this.broadcast(shared_1.S2C.PAUSED, { paused: false });
-        }
+        this.state.paused = false;
+        this.broadcast(shared_1.S2C.PAUSED, { paused: false });
       }
       handleShopBuy(client, payload) {
         const p = payload ?? {};
@@ -34917,10 +34917,6 @@ var require_MatchRoom = __commonJS({
           const offers = UpgradeSystem_1.UpgradeSystem.rollOffers(this.config, this.stackRecord(player), () => this.world.rng.next());
           this.pendingOffers.set(hero.sessionId, offers);
           this.broadcast(shared_1.S2C.UPGRADE_OFFERS, { sessionId: hero.sessionId, offers });
-          if (this.state.mode === "solo" && this.state.phase === "playing") {
-            this.state.paused = true;
-            this.broadcast(shared_1.S2C.PAUSED, { paused: true });
-          }
         }
       }
       addHeroEmber(hero, ember) {
