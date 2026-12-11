@@ -29204,23 +29204,39 @@ var require_formulas = __commonJS({
     }
     function hpMulForWave(wave) {
       if (wave <= 4)
-        return 1 + 0.08 * (wave - 1);
+        return 1 + 0.12 * (wave - 1);
+      const w4 = 1.36;
       if (wave <= 10)
-        return 1.24 * Math.pow(1.05, wave - 4);
+        return w4 * Math.pow(1.08, wave - 4);
+      const w10 = w4 * Math.pow(1.08, 6);
       if (wave <= 20)
-        return 1.8 * Math.pow(1.035, wave - 10);
-      const w20 = 1.8 * Math.pow(1.035, 10);
-      return Math.min(24, w20 * (1 + 0.035 * (wave - 20)));
+        return w10 * Math.pow(1.085, wave - 10);
+      const w20 = w10 * Math.pow(1.085, 10);
+      if (wave <= 30)
+        return w20 * Math.pow(1.075, wave - 20);
+      const w30 = w20 * Math.pow(1.075, 10);
+      if (wave <= 50)
+        return w30 * Math.pow(1.055, wave - 30);
+      const w50 = w30 * Math.pow(1.055, 20);
+      return Math.min(48.5, w50 + 0.35 * (wave - 50));
     }
     function atkMulForWave(wave) {
       if (wave <= 4)
-        return 0.5 + 0.12 * (wave - 1);
+        return 0.6 + 0.11 * (wave - 1);
+      const w4 = 0.93;
       if (wave <= 10)
-        return 1 * Math.pow(1.04, wave - 4);
+        return w4 * Math.pow(1.075, wave - 4);
+      const w10 = w4 * Math.pow(1.075, 6);
       if (wave <= 20)
-        return 1.35 * Math.pow(1.025, wave - 10);
-      const w20 = 1.35 * Math.pow(1.025, 10);
-      return Math.min(3.2, w20 * (1 + 0.01 * (wave - 20)));
+        return w10 * Math.pow(1.05, wave - 10);
+      const w20 = w10 * Math.pow(1.05, 10);
+      if (wave <= 30)
+        return w20 * Math.pow(1.045, wave - 20);
+      const w30 = w20 * Math.pow(1.045, 10);
+      if (wave <= 50)
+        return w30 * Math.pow(1.032, wave - 30);
+      const w50 = w30 * Math.pow(1.032, 20);
+      return Math.min(9.5, w50 + 0.05 * (wave - 50));
     }
     function expMulForWave(wave) {
       return Math.min(4, 1 + 0.12 * (wave - 1));
@@ -29229,18 +29245,32 @@ var require_formulas = __commonJS({
       return Math.min(3, 1 + 0.08 * (wave - 1));
     }
     function bossHpMulForWave(wave) {
+      if (wave <= 5)
+        return 1;
       if (wave <= 10)
         return Math.pow(1.9, (wave - 5) / 5);
-      return 1.9 * (1 + 0.15 * (wave - 10));
+      const w10 = 1.9;
+      if (wave <= 20)
+        return w10 * Math.pow(1.09, wave - 10);
+      const w20 = w10 * Math.pow(1.09, 10);
+      if (wave <= 30)
+        return w20 * Math.pow(1.08, wave - 20);
+      const w30 = w20 * Math.pow(1.08, 10);
+      if (wave <= 50)
+        return w30 * Math.pow(1.05, wave - 30);
+      const w50 = w30 * Math.pow(1.05, 20);
+      return Math.min(38.5, w50 + 0.25 * (wave - 50));
     }
     function countBudget(wave, countFactor) {
-      return roundHalfUp((18 + 5 * (wave - 1)) * countFactor);
+      const baseCount = 18 + 5.2 * (wave - 1) + (wave >= 11 ? (wave - 10) * 1.8 : 0);
+      return roundHalfUp(baseCount * countFactor);
     }
     function concurrentCap(wave, countFactor) {
-      return Math.min(140, roundHalfUp((20 + 4 * (wave - 1)) * Math.pow(countFactor, 0.75)));
+      const baseCap = 20 + 3.5 * (wave - 1) + (wave >= 15 ? (wave - 15) * 1.2 : 0);
+      return Math.min(140, roundHalfUp(baseCap * Math.pow(countFactor, 0.75)));
     }
     function spawnInterval(wave) {
-      return Math.max(0.25, 1.4 - 0.05 * (wave - 1));
+      return Math.max(0.25, 1.35 - 0.038 * (wave - 1));
     }
     function goldBudget(wave, goldFactor) {
       return roundHalfUp((30 + 8 * (wave - 1)) * goldFactor);
@@ -30740,34 +30770,81 @@ var require_CombatSystem = __commonJS({
         const stealthMult = isStealthed ? 3 : 1;
         const dmgMult = (charged ? isAssassin ? 3 : isRanger ? 3.2 : isMage ? 3 : 2.5 : 1) * promoMult * stealthMult;
         if (isMage) {
-          const range = 380;
-          const primaryTargets = this.lineTargets(ctx, hero, hero.facingX, hero.facingY, range, 36);
-          const [primary] = primaryTargets;
-          const hitList = [];
-          if (primary) {
-            hitList.push(primary);
-            const nearby = this.circleTargets(ctx, "enemy", 220, primary.x, primary.y).filter((e) => e.id !== primary.id).slice(0, 3 + (hero.panel.chainTargets || 0));
-            hitList.push(...nearby);
+          if (charged) {
+            const pSkill = {
+              ...skill,
+              projectile: {
+                ...skill.projectile,
+                type: "fireball",
+                speedPxPerSec: 850,
+                pierce: 1,
+                hitRadius: 26,
+                lifeSec: 1.2
+              },
+              damage: { coef: 3.6 }
+            };
+            const targetPoint = { x: hero.x + hero.facingX * 400, y: hero.y + hero.facingY * 400 };
+            this.spawnProjectile(ctx, hero, targetPoint, pSkill);
+            ctx.room.emitCombat({
+              sourceId: hero.id,
+              targetId: "",
+              amount: 0,
+              crit: true,
+              charged: true,
+              kind: "projectile",
+              skillId: "skl_hero_mage_fireball",
+              x: Math.round(hero.x),
+              y: Math.round(hero.y),
+              dirX: hero.facingX,
+              dirY: hero.facingY,
+              length: 400,
+              heroType: hero.typeId
+            });
+            return;
           }
-          const dmg = Math.max(2, Math.round(hero.panel.atk * (charged ? 2.5 : 0.85)));
-          for (const t of hitList) {
-            this.applyHit(ctx, hero.id, t, dmg, charged, skill);
-            if (charged) {
-              t.buffs.push({ type: "slow", value: 0.45, durationSec: 1.5, sourceId: hero.id });
+          const searchRadius = 440;
+          const mobsInRange = this.circleTargets(ctx, "enemy", searchRadius, hero.x, hero.y);
+          let primary;
+          if (mobsInRange.length > 0) {
+            mobsInRange.sort((a, b) => (0, formulas_1.dist)(hero.x, hero.y, a.x, a.y) - (0, formulas_1.dist)(hero.x, hero.y, b.x, b.y));
+            primary = mobsInRange[0];
+          }
+          const hitList = [];
+          const chainPoints = [{ x: Math.round(hero.x), y: Math.round(hero.y - 16) }];
+          if (primary) {
+            const pd = (0, formulas_1.dist)(hero.x, hero.y, primary.x, primary.y) || 1;
+            hero.facingX = (primary.x - hero.x) / pd;
+            hero.facingY = (primary.y - hero.y) / pd;
+            hitList.push(primary);
+            chainPoints.push({ x: Math.round(primary.x), y: Math.round(primary.y - 12) });
+            const maxChains = 3 + (hero.panel.chainTargets || 0) + (isPromoted ? 2 : 0);
+            const nearby = this.circleTargets(ctx, "enemy", 260, primary.x, primary.y).filter((e) => e.id !== primary.id).slice(0, maxChains);
+            for (const nb of nearby) {
+              hitList.push(nb);
+              chainPoints.push({ x: Math.round(nb.x), y: Math.round(nb.y - 12) });
             }
+          } else {
+            chainPoints.push({ x: Math.round(hero.x + hero.facingX * 300), y: Math.round(hero.y + hero.facingY * 300) });
+          }
+          const dmg = Math.max(2, Math.round(hero.panel.atk * 0.92));
+          for (const t of hitList) {
+            this.applyHit(ctx, hero.id, t, dmg, false, skill);
           }
           ctx.room.emitCombat({
             sourceId: hero.id,
             targetId: primary?.id ?? "",
             amount: dmg,
-            crit: charged,
-            kind: "vfx_burst",
+            crit: false,
+            kind: "chain_lightning",
             skillId: "vfx_chain_lightning",
-            x: Math.round(hero.x + hero.facingX * (range * 0.5)),
-            y: Math.round(hero.y + hero.facingY * (range * 0.5)),
+            x: Math.round(hero.x),
+            y: Math.round(hero.y),
             dirX: hero.facingX,
             dirY: hero.facingY,
-            length: range
+            length: searchRadius,
+            extra: {
+              points: chainPoints
+            }
           });
           return;
         }
@@ -30776,15 +30853,15 @@ var require_CombatSystem = __commonJS({
             ...skill,
             projectile: {
               ...skill.projectile,
-              type: "sword",
+              type: "arrow",
               speedPxPerSec: 1350,
               pierce: 99,
-              hitRadius: 16,
-              lifeSec: 1.2
+              hitRadius: 14,
+              lifeSec: 1
             }
           };
           const baseAng = Math.atan2(hero.facingY, hero.facingX);
-          for (const off of [-0.12, 0, 0.12]) {
+          for (const off of [-0.1, 0, 0.1]) {
             this.spawnSpreadProjectiles(ctx, hero, baseAng + off, 1, 0, pSkill);
           }
           ctx.room.emitCombat({
@@ -30792,13 +30869,15 @@ var require_CombatSystem = __commonJS({
             targetId: "",
             amount: 0,
             crit: true,
-            kind: "slash",
-            skillId: "skl_adv_starfall_charged_shot",
+            charged: true,
+            kind: "projectile",
+            skillId: "skl_hero_ranger_piercing_shot",
             x: Math.round(hero.x),
             y: Math.round(hero.y),
             dirX: hero.facingX,
             dirY: hero.facingY,
-            length: 360
+            length: 450,
+            heroType: hero.typeId
           });
           return;
         }
@@ -33345,9 +33424,9 @@ var require_ShopSystem = __commonJS({
           { id: "passive_assassin_stamina_refund", upgradeId: "upgrade_fleet_boots", name_zh: "\u5F71\u6B65\u8FDE\u73AF", name_en: "Stamina Cascade", desc: "\u6BCF\u6B21\u66B4\u51FB\u6216\u5904\u51B3\u7ACB\u5373\u8FD4\u8FD8 1 \u683C\u4F53\u529B\uFF0C\u652F\u6301\u65E0\u7F1D\u8FDE\u95EA", price: 80, maxStack: 3 },
           { id: "passive_assassin_bleed", upgradeId: "passive_execute", name_zh: "\u53CC\u751F\u5267\u6BD2", name_en: "Venomous Daggers", desc: "\u666E\u653B\u53CC\u523A\u9644\u52A0\u6BCF\u79D2 15 \u70B9\u5267\u6BD2\u6495\u88C2\u6D41\u8840\uFF0C\u6301\u7EED 3 \u79D2", price: 75, maxStack: 3 }
         ] : isR ? [
-          { id: "passive_ranger_multishot", upgradeId: "passive_multishot", name_zh: "\u4E07\u5251\u5F52\u5B97", name_en: "Ethereal Multishot", desc: "\u666E\u653B\u4E0E\u98DE\u5251\u989D\u5916\u5206\u88C2 +2 \u67C4\u72EC\u7ACB\u5251\u6C14\uFF0C\u6563\u5C04\u6210\u6247\u9762", price: 95, maxStack: 3 },
-          { id: "passive_ranger_bounce", upgradeId: "passive_bounce", name_zh: "\u75BE\u98CE\u5251\u5F39", name_en: "Gale Blade Bounce", desc: "\u5251\u6C14\u547D\u4E2D\u540E\u989D\u5916\u5411\u5468\u56F4\u654C\u602A\u5F39\u5C04 +2 \u6B21\uFF0C\u626B\u8361\u6210\u7247\u602A\u7FA4", price: 85, maxStack: 3 },
-          { id: "passive_ranger_pierce", upgradeId: "passive_pierce", name_zh: "\u7834\u865A\u7A7F\u7532", name_en: "Piercing Shard", desc: "\u91CD\u51FB\u5149\u5251\u7A7F\u900F\u6240\u6709\u654C\u4EBA\uFF0C\u5E76\u6495\u88C2\u547D\u4E2D\u76EE\u6807 35% \u62A4\u7532", price: 80, maxStack: 3 },
+          { id: "passive_ranger_multishot", upgradeId: "passive_multishot", name_zh: "\u591A\u91CD\u6563\u5C04", name_en: "Multishot Volley", desc: "\u666E\u653B\u4E0E\u7BAD\u77E2\u989D\u5916\u5206\u88C2 +2 \u679A\u72EC\u7ACB\u7BAD\u77E2\uFF0C\u6563\u5C04\u6210\u5BBD\u6247\u9762", price: 95, maxStack: 3 },
+          { id: "passive_ranger_bounce", upgradeId: "passive_bounce", name_zh: "\u98CE\u66B4\u6298\u5C04", name_en: "Storm Arrow Bounce", desc: "\u7BAD\u77E2\u547D\u4E2D\u540E\u5411\u5468\u56F4\u654C\u602A\u5F39\u5C04 +2 \u6B21\uFF0C\u7A7F\u68AD\u8FDE\u51FB\u6210\u7247\u602A\u7FA4", price: 85, maxStack: 3 },
+          { id: "passive_ranger_pierce", upgradeId: "passive_pierce", name_zh: "\u7834\u865A\u7A7F\u7532", name_en: "Piercing Bolt", desc: "\u91CD\u51FB\u8D85\u97F3\u901F\u7BAD\u77E2\u65E0\u9650\u7A7F\u900F\u654C\u4EBA\uFF0C\u5E76\u6495\u88C2\u76EE\u6807 35% \u62A4\u7532", price: 80, maxStack: 3 },
           { id: "passive_ranger_kiting", upgradeId: "upgrade_fleet_boots", name_zh: "\u98CE\u884C\u7FBD\u6B65", name_en: "Windrunner Step", desc: "\u7FFB\u6EDA\u51B2\u523A\u8DDD\u79BB +40px\uFF0C\u7FFB\u6EDA\u540E 2 \u79D2\u5185\u79FB\u901F +35%", price: 75, maxStack: 3 },
           { id: "passive_ranger_crit", upgradeId: "passive_crit", name_zh: "\u9E70\u773C\u72D9\u6740", name_en: "Eagle Eye Snipe", desc: "\u66B4\u51FB\u7387 +18%\uFF0C\u8FDC\u8DDD\u79BB\uFF08>200px\uFF09\u4F24\u5BB3\u63D0\u5347 +40%", price: 85, maxStack: 3 }
         ] : [
@@ -33547,7 +33626,7 @@ var require_WaveDirector = __commonJS({
           const cap = (0, formulas_1.concurrentCap)(ctx.world.wave, this.countFactor(room));
           if (this.queue.length > 0 && this.spawnTimer <= 0 && alive < cap) {
             const headroom = cap - alive;
-            const batchSize = Math.min(this.queue.length, headroom, ctx.world.wave >= 10 ? 5 : ctx.world.wave >= 4 ? 3 : 2);
+            const batchSize = Math.min(this.queue.length, headroom, ctx.world.wave >= 30 ? 8 : ctx.world.wave >= 20 ? 6 : ctx.world.wave >= 10 ? 4 : ctx.world.wave >= 4 ? 3 : 2);
             for (let b = 0; b < batchSize; b++) {
               const entry = this.queue.shift();
               const point = room.spawnPointForLane(entry.lane);
@@ -33650,11 +33729,18 @@ var require_WaveDirector = __commonJS({
               });
             }
             if (act.elite) {
-              const midPoint = Math.floor(this.queue.length * 0.55);
+              const midPoint = Math.floor(this.queue.length * 0.45);
               this.queue.splice(midPoint, 0, { typeId: act.elite, lane: 1, boss: false });
               if (wave >= 3) {
-                const latePoint = Math.floor(this.queue.length * 0.85);
+                const latePoint = Math.floor(this.queue.length * 0.75);
                 this.queue.splice(latePoint, 0, { typeId: act.elite, lane: 2, boss: false });
+              }
+              if (wave >= 10) {
+                const eliteExtra = Math.min(6, Math.floor((wave - 10) / 4));
+                for (let e = 0; e < eliteExtra; e++) {
+                  const pos = Math.floor(this.queue.length * (0.3 + 0.1 * e));
+                  this.queue.splice(pos, 0, { typeId: act.elite, lane: (e + 1) % 3, boss: false });
+                }
               }
             }
           } else {
