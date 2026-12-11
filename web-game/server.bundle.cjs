@@ -34391,6 +34391,8 @@ var require_MatchRoom = __commonJS({
       }
       // ---------------------------------------------------------- match flow
       startMatch() {
+        this.state.paused = false;
+        this.pendingOffers.clear();
         if (this.state.mode === "pvp") {
           this.state.phase = "pvp_prep";
           this.state.waveTimer = 15;
@@ -34553,7 +34555,12 @@ var require_MatchRoom = __commonJS({
         }
       }
       tick() {
-        if (this.state.paused || this.state.phase === "lobby" || this.state.phase === "gameover") {
+        if (this.state.phase === "lobby" || this.state.phase === "gameover") {
+          this.syncSchema();
+          return;
+        }
+        if (this.state.paused) {
+          this.applyMoveIntents();
           this.syncSchema();
           return;
         }
