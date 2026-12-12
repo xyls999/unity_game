@@ -29262,15 +29262,15 @@ var require_formulas = __commonJS({
       return Math.min(38.5, w50 + 0.25 * (wave - 50));
     }
     function countBudget(wave, countFactor) {
-      const baseCount = 18 + 5.2 * (wave - 1) + (wave >= 11 ? (wave - 10) * 1.8 : 0);
+      const baseCount = 24 + 6.2 * (wave - 1) + (wave >= 11 ? (wave - 10) * 2.5 : 0);
       return roundHalfUp(baseCount * countFactor);
     }
     function concurrentCap(wave, countFactor) {
-      const baseCap = 20 + 3.5 * (wave - 1) + (wave >= 15 ? (wave - 15) * 1.2 : 0);
+      const baseCap = 25 + 3.8 * (wave - 1) + (wave >= 15 ? (wave - 15) * 1.5 : 0);
       return Math.min(140, roundHalfUp(baseCap * Math.pow(countFactor, 0.75)));
     }
     function spawnInterval(wave) {
-      return Math.max(0.25, 1.35 - 0.038 * (wave - 1));
+      return Math.max(0.25, 1 - 0.025 * (wave - 1));
     }
     function goldBudget(wave, goldFactor) {
       return roundHalfUp((30 + 8 * (wave - 1)) * goldFactor);
@@ -33294,20 +33294,21 @@ var require_ShopSystem = __commonJS({
         const config = room.config;
         const classChanges = config.shopClassChanges.filter((c) => {
           const base = config.heroBase(player.heroClass);
-          return c.from === player.heroClass || Boolean(base?.advanced.includes(c.entryId));
+          const baseClass2 = base ? player.heroClass : config.heroAdv(player.heroClass)?.from ?? "hero_warrior";
+          return c.from === baseClass2 || c.from === player.heroClass || c.entryId === player.heroClass;
         }).map((c) => {
           const bLevel = !room.firstActOnly && c.discountBuilding ? player.buildingLevels.get(c.discountBuilding) ?? 0 : 0;
           const discount = Math.min(0.6, bLevel * (c.discountPercentPerLevel ?? 0));
           const price = (0, formulas_1.roundHalfUp)(c.price * (1 - discount));
-          const available = Boolean(config.heroBase(player.heroClass));
+          const isCurrent = player.heroClass === c.entryId;
           return {
             id: c.entryId,
-            name: c.name_zh,
+            name: isCurrent ? `${c.name_zh} \xB7 \u6781\u610F\u89C9\u9192` : c.name_zh,
             from: c.from,
-            price: c.price,
-            discountedPrice: price,
+            price: isCurrent ? 180 : c.price,
+            discountedPrice: isCurrent ? 180 : price,
             discount: (0, formulas_1.roundHalfUp)(discount * 100),
-            available
+            available: true
           };
         });
         const baseClass = config.heroBase(player.heroClass) ? player.heroClass : config.heroAdv(player.heroClass)?.from ?? "hero_warrior";
@@ -33575,8 +33576,34 @@ var require_ShopSystem = __commonJS({
           const change = room.config.shopClassChanges.find((c) => c.entryId === entryId);
           if (!change)
             return { ok: false, code: "UNKNOWN_CATALOG_ID", message: "\u672A\u77E5\u8F6C\u804C" };
-          if (!room.config.heroBase(player.heroClass) || change.from !== player.heroClass) {
+          const base = room.config.heroBase(player.heroClass);
+          const baseClass = base ? player.heroClass : room.config.heroAdv(player.heroClass)?.from ?? "hero_warrior";
+          if (change.from !== baseClass && change.from !== player.heroClass && change.entryId !== player.heroClass) {
             return { ok: false, code: "ROLE_NOT_ELIGIBLE", message: "\u5F53\u524D\u804C\u4E1A\u4E0D\u6EE1\u8DB3\u8BE5\u8F6C\u804C\u6761\u4EF6" };
+          }
+          if (player.heroClass === entryId) {
+            const awakenCost = 180;
+            if (player.heroGold < awakenCost)
+              return { ok: false, code: "INSUFFICIENT_FUNDS", message: "\u91D1\u5E01\u4E0D\u8DB3" };
+            player.heroGold -= awakenCost;
+            hero.panel.atk = Math.round(hero.panel.atk * 1.25);
+            hero.panel.maxHp = Math.round(hero.panel.maxHp * 1.3);
+            hero.maxHp = hero.panel.maxHp;
+            hero.hp = Math.min(hero.maxHp, hero.hp + Math.round(hero.maxHp * 0.3));
+            hero.panel.armor += 2;
+            hero.panel.critChance = Math.min(0.75, hero.panel.critChance + 0.08);
+            room.emitCombat({
+              kind: "vfx_burst",
+              sourceId: hero.id,
+              targetId: "",
+              amount: 0,
+              crit: true,
+              skillId: "vfx_ascension",
+              x: Math.round(hero.x),
+              y: Math.round(hero.y),
+              radius: 200
+            });
+            return { ok: true };
           }
           const price = (0, formulas_1.roundHalfUp)(change.price);
           if (player.heroGold < price)
@@ -33591,7 +33618,26 @@ var require_ShopSystem = __commonJS({
           hero.stateData.autoSkill = adv.autoSkill;
           const baseCfg = room.config.heroBase(change.from);
           hero.stateData.activeSkills = [...baseCfg?.activeSkills ?? [], ...adv.activeSkills];
+          const extra = hero.stateData.extraSkills ?? [];
+          for (const sid of adv.activeSkills) {
+            if (!extra.includes(sid))
+              extra.push(sid);
+            if (!player.ownedItems.includes(sid))
+              player.ownedItems.push(sid);
+          }
+          hero.stateData.extraSkills = extra;
           room.recomputeHeroPanel(hero);
+          room.emitCombat({
+            kind: "vfx_burst",
+            sourceId: hero.id,
+            targetId: "",
+            amount: 0,
+            crit: true,
+            skillId: "vfx_ascension",
+            x: Math.round(hero.x),
+            y: Math.round(hero.y),
+            radius: 200
+          });
           return { ok: true };
         }
         return { ok: false, code: "UNKNOWN_CATALOG_ID", message: "\u672A\u77E5\u8D27\u67B6" };
@@ -33626,7 +33672,7 @@ var require_WaveDirector = __commonJS({
           const cap = (0, formulas_1.concurrentCap)(ctx.world.wave, this.countFactor(room));
           if (this.queue.length > 0 && this.spawnTimer <= 0 && alive < cap) {
             const headroom = cap - alive;
-            const batchSize = Math.min(this.queue.length, headroom, ctx.world.wave >= 30 ? 8 : ctx.world.wave >= 20 ? 6 : ctx.world.wave >= 10 ? 4 : ctx.world.wave >= 4 ? 3 : 2);
+            const batchSize = Math.min(this.queue.length, headroom, ctx.world.wave >= 25 ? 10 : ctx.world.wave >= 15 ? 7 : ctx.world.wave >= 5 ? 5 : 4);
             for (let b = 0; b < batchSize; b++) {
               const entry = this.queue.shift();
               const point = room.spawnPointForLane(entry.lane);
@@ -33795,6 +33841,15 @@ var require_WaveDirector = __commonJS({
           });
         } else {
           room.world.zones = [];
+        }
+        if (!room.crownShowcase) {
+          const cap = (0, formulas_1.concurrentCap)(wave, this.countFactor(room));
+          const initialSurge = Math.min(this.queue.length, Math.floor(cap * 0.55), isBoss ? 16 : wave >= 25 ? 35 : wave >= 15 ? 26 : wave >= 5 ? 18 : 12);
+          for (let s = 0; s < initialSurge; s++) {
+            const entry = this.queue.shift();
+            const point = room.spawnPointForLane(entry.lane);
+            room.spawnMonster(entry.typeId, point.x, point.y, "enemy", entry.boss);
+          }
         }
         room.emitPhase("playing", { wave, biome, boss: this.bossTypeId, obstacles: room.world.obstacles, title: act?.title, subtitle: act?.subtitle });
       }
@@ -34522,18 +34577,27 @@ var require_MatchRoom = __commonJS({
         return monster;
       }
       spawnPointForLane(lane) {
+        const heroes = this.world.heroEntities().filter((h2) => h2.state !== "dead");
+        const h = heroes.length > 0 ? heroes[this.world.rng.int(0, heroes.length - 1)] : null;
+        const heroX = h ? h.x : 1280;
+        const heroY = h ? h.y : 800;
+        for (let attempt = 0; attempt < 12; attempt++) {
+          const ang = this.world.rng.next() * Math.PI * 2;
+          const dist = this.world.rng.int(460, 750);
+          const px = Math.max(80, Math.min(2480, Math.round(heroX + Math.cos(ang) * dist)));
+          const py = Math.max(80, Math.min(1520, Math.round(heroY + Math.sin(ang) * dist)));
+          if (this.world.obstacles.every((o) => Math.hypot(o.x - px, o.y - py) > o.r + 58)) {
+            return { x: px, y: py };
+          }
+        }
         const yBands = {
-          0: [420, 580],
-          1: [640, 840],
-          2: [880, 1060]
+          0: [280, 560],
+          1: [640, 960],
+          2: [1040, 1360]
         };
         const [y0, y1] = yBands[lane] ?? yBands[1];
-        for (let attempt = 0; attempt < 10; attempt++) {
-          const point = { x: this.world.rng.int(760, 1180), y: this.world.rng.int(y0, y1) };
-          if (this.world.obstacles.every((o) => Math.hypot(o.x - point.x, o.y - point.y) > o.r + 58))
-            return point;
-        }
-        return { x: 820, y: 740 };
+        const sideX = this.world.rng.next() < 0.5 ? 240 : 2320;
+        return { x: sideX, y: this.world.rng.int(y0, y1) };
       }
       // ---------------------------------------------------------- tick
       applyMoveIntents() {
