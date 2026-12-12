@@ -30815,25 +30815,25 @@ var require_CombatSystem = __commonJS({
             const pd = (0, formulas_1.dist)(hero.x, hero.y, primary.x, primary.y) || 1;
             hero.facingX = (primary.x - hero.x) / pd;
             hero.facingY = (primary.y - hero.y) / pd;
-            hitList.push(primary);
             chainPoints.push({ x: Math.round(primary.x), y: Math.round(primary.y - 12) });
-            const maxChains = 3 + (hero.panel.chainTargets || 0) + (isPromoted ? 2 : 0);
-            const nearby = this.circleTargets(ctx, "enemy", 260, primary.x, primary.y).filter((e) => e.id !== primary.id).slice(0, maxChains);
+            const maxChains = 2 + (hero.panel.chainTargets || 0) + (isPromoted ? 1 : 0);
+            const nearby = this.circleTargets(ctx, "enemy", 200, primary.x, primary.y).filter((e) => e.id !== primary.id).slice(0, maxChains);
             for (const nb of nearby) {
-              hitList.push(nb);
               chainPoints.push({ x: Math.round(nb.x), y: Math.round(nb.y - 12) });
+            }
+            const primaryDmg = Math.max(1, Math.round(hero.panel.atk * 0.36));
+            this.applyHit(ctx, hero.id, primary, primaryDmg, false, skill);
+            const chainDmg = Math.max(1, Math.round(hero.panel.atk * 0.18));
+            for (const nb of nearby) {
+              this.applyHit(ctx, hero.id, nb, chainDmg, false, skill);
             }
           } else {
             chainPoints.push({ x: Math.round(hero.x + hero.facingX * 300), y: Math.round(hero.y + hero.facingY * 300) });
           }
-          const dmg = Math.max(2, Math.round(hero.panel.atk * 0.92));
-          for (const t of hitList) {
-            this.applyHit(ctx, hero.id, t, dmg, false, skill);
-          }
           ctx.room.emitCombat({
             sourceId: hero.id,
             targetId: primary?.id ?? "",
-            amount: dmg,
+            amount: primary ? Math.max(1, Math.round(hero.panel.atk * 0.36)) : 0,
             crit: false,
             kind: "chain_lightning",
             skillId: "vfx_chain_lightning",
